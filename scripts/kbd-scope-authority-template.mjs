@@ -41,7 +41,7 @@ for (let i = 0; i < rest.length; i += 2) {
   if (!['phase', 'contract', 'successor', 'title', 'reason', 'approver', 'details', 'owner-decision'].includes(key)) fail(`unknown argument: ${rest[i]}`);
   opts[key] = rest[i + 1] ?? '';
 }
-if (!['amend-contract', 'start-successor', 'supersede-exit'].includes(action)) fail('action must be amend-contract, supersede-exit or start-successor');
+if (!['amend-contract', 'amend-selected-execution', 'start-successor', 'supersede-exit'].includes(action)) fail('action must be amend-contract, amend-selected-execution, supersede-exit or start-successor');
 if (!opts.phase) fail('--phase is required');
 if (!opts.reason || opts.reason.trim().length < 10) fail('--reason is required (at least 10 characters)');
 const approver = opts.approver || spawnExecutable('git', ['config', 'user.email'])?.stdout?.trim();
@@ -64,7 +64,7 @@ const manifest = {
   nonce: randomBytes(16).toString('hex'),
 };
 
-if (action === 'amend-contract') {
+if (action === 'amend-contract' || action === 'amend-selected-execution') {
   if (!opts.contract) fail('--contract is required for amend-contract');
   const file = path.join(root, opts.contract);
   if (!existsSync(file)) fail(`contract not found: ${file}`);
@@ -77,6 +77,7 @@ if (action === 'amend-contract') {
   const next = scenarioDigests(contract);
   const previous = view.binding.scenarioDigests ?? {};
   const digest = contractDigest(contract);
+  if (action === "amend-selected-execution" && (!contract.boundaryPacket?.selectedExecution || typeof contract.boundaryPacket.selectedExecution !== "object" || stableStringify(next) !== stableStringify(previous))) fail("selected handoff needs selectedExecution and identical scenario digests", 2);
   if (digest === view.binding.contractDigest) fail('contract is unchanged from the bound digest; nothing to amend', 2);
   Object.assign(manifest, {
     contractPath: opts.contract,

@@ -112,7 +112,7 @@
     },
     {
       "path": "lib/kbd/boundary-authorize.mjs",
-      "sha256": "sha256:db0999a11ec1bfee0bbd86982ddeda2ff328598f7b3b650d4a8786a66760ff9b"
+      "sha256": "sha256:46043a582e84f4f0ed6205601562a1d129e0ff1ab5e128cfe5a05bb78c7afb52"
     },
     {
       "path": "lib/kbd/closure-packet/index.mjs",
@@ -200,7 +200,7 @@
     },
     {
       "path": "lib/kbd/phase-close-eval.mjs",
-      "sha256": "sha256:27e95705ea4d08db5800a2a0162f762fdebedbc6dd522a135fb2ce35e0f1195c"
+      "sha256": "sha256:f500612c0f2e0f1fec8dd858cbf5a300137a733964163dc3a15a51e56c19592e"
     },
     {
       "path": "lib/kbd/phase-disposition.mjs",
@@ -265,6 +265,10 @@
     {
       "path": "lib/kbd/waypoint.mjs",
       "sha256": "sha256:1e46e197d87d0b009bfecc686d6d2d4d919c169258544ed8d131a76eee05a263"
+    },
+    {
+      "path": "lib/kbd/worklist.mjs",
+      "sha256": "sha256:250623382173ee728fa602f56462ac60b87daacd29c741a8c8f75e62a84e2158"
     },
     {
       "path": "lib/learning/envelope.mjs",
@@ -356,7 +360,7 @@
     },
     {
       "path": "scripts/kbd-boundary-authorize.mjs",
-      "sha256": "sha256:34af1c7367eedf2fa992ad477824c85e799be4a9003dccb55c12edf0363e4f59"
+      "sha256": "sha256:1f6a72c9aa0e7770aae324499bdfeafe0919b22e407cfbd947801b9e55182bb4"
     },
     {
       "path": "scripts/kbd-child-exit.mjs",
@@ -373,6 +377,10 @@
     {
       "path": "scripts/kbd-handoff.mjs",
       "sha256": "sha256:b091214044991155b1921ab7b84a28f01195e9b2d986ec174e9e12c2bca756ee"
+    },
+    {
+      "path": "scripts/kbd-item-run.mjs",
+      "sha256": "sha256:39b5390c9dbe8e61649a34179eb185b2a7b84981eaf0f07db2657a610b6235c8"
     },
     {
       "path": "scripts/kbd-memory-recall.mjs",
@@ -400,7 +408,7 @@
     },
     {
       "path": "scripts/kbd-phase-close-eval.mjs",
-      "sha256": "sha256:ab343db9dd151b52ec4ffe12c538d4c602e0c6554aaba19b0c57115fe610ef40"
+      "sha256": "sha256:95dbce010db821cfd6bbf62dfe2012f02aa07e81e869db7e726e517793b09794"
     },
     {
       "path": "scripts/kbd-phase-readiness-check.mjs",
@@ -2048,7 +2056,7 @@
     },
     {
       "path": "skills/kbd-execute/SKILL.md",
-      "sha256": "sha256:21a6c0d814d4aa8742c472d86ece28aca211819cefc6be9ac9e7e82b61c13f99"
+      "sha256": "sha256:a4d30fdd6a842653fec6deca9f4b16eb031fdfd9f2d3a15fc4d9532fbdc0fd97"
     },
     {
       "path": "skills/kbd-goal-check/SKILL.md",
@@ -2148,7 +2156,7 @@
     },
     {
       "path": "skills/kbd-process-orchestrator/references/boundaries.md",
-      "sha256": "sha256:99da3c516d1c829a3d678ffe48cf72d1fa159a43e04776cbb568dc535690a94a"
+      "sha256": "sha256:7d9d81116dff8df439570540613b44b31775818138656708fd157b60df11a8fa"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/hooks.md",
@@ -3543,6 +3551,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -3570,6 +3579,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -3594,7 +3604,7 @@
           "skills/adversarial-review/references/model-configuration.md",
           "skills/adversarial-review/references/output-contract.md"
         ],
-        "digest": "sha256:e9f8ad4aa932650b3f8e18995ff23ad8820adc788702d0592d3079aca4e5afe7"
+        "digest": "sha256:ab1025515dc2825a20968488c21eccf443484dc44e19ca8804305c171d7df7cb"
       }
     },
     {
@@ -3680,6 +3690,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -3707,6 +3718,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -3861,7 +3873,7 @@
           "skills/agent-team-creator/tests/models-memory.integration.mjs",
           "skills/agent-team-creator/tests/state.integration.mjs"
         ],
-        "digest": "sha256:150159b8e3ca3f3e5e930e0df96ca00912ffbeb93b90c3a2e093966c6d738413"
+        "digest": "sha256:97ae72f5f10040a6cc84011e2823d59eb1828b58325d945d3e5172e3edad60b0"
       }
     },
     {
@@ -3947,6 +3959,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -3974,6 +3987,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -3990,7 +4004,7 @@
           "skills/agent-team-handoff/SKILL.md",
           "skills/agent-team-handoff/agents/openai.yaml"
         ],
-        "digest": "sha256:cee66a2cca8acc2cb2ddc4beab8f1cb7a585fb66d963b1f589221cd0ea920748"
+        "digest": "sha256:e19c5d7121b84ee9fa4713a6584b3cf31fa7fa29cb49e4c60ea6f342e84b8358"
       }
     },
     {
@@ -4076,6 +4090,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4103,6 +4118,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4119,7 +4135,7 @@
           "skills/agent-team-manage/SKILL.md",
           "skills/agent-team-manage/agents/openai.yaml"
         ],
-        "digest": "sha256:a23a8a3a9f390a71a99a95f48173446b890c9753c47d0911317fd34ddbb8b73c"
+        "digest": "sha256:98069fddb60e1be3cbff49c2451e270ac02e3aa75b27c7f2830b47c7b52d7b82"
       }
     },
     {
@@ -4205,6 +4221,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4232,6 +4249,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4248,7 +4266,7 @@
           "skills/agent-team-models/SKILL.md",
           "skills/agent-team-models/agents/openai.yaml"
         ],
-        "digest": "sha256:90cd27b252bfd72639bc5f6ecfda2e40fcad52cb6888afb0ee75fd8c425713f6"
+        "digest": "sha256:b32136618a43c473e11a86d14a6c8767b5d641f9e7e1e902ac4e3ae270ac3508"
       }
     },
     {
@@ -4334,6 +4352,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4361,6 +4380,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4389,7 +4409,7 @@
           "skills/android-compose-adaptive/references/android/develop/ui/compose/tooling/debug.md",
           "skills/android-compose-adaptive/references/android/guide/navigation/navigation-3/recipes/material-listdetail.md"
         ],
-        "digest": "sha256:ed037b094a40cce56a6001a4a5651c04c5794fdd956045d45770edf668067383"
+        "digest": "sha256:30d2f8569ca81e457228f26cae889a68c39ee82233b8b31bd23444264b5d250e"
       }
     },
     {
@@ -4475,6 +4495,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4502,6 +4523,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4519,7 +4541,7 @@
           "skills/android-edge-to-edge/PROVENANCE.md",
           "skills/android-edge-to-edge/SKILL.md"
         ],
-        "digest": "sha256:339a1963cb8d57f7933f7ecb6599fb87b09227d6f614d306472ed57a5b0a2027"
+        "digest": "sha256:db95242868fde3336a76f9f60b5b15d38409fa4b5f8940d19580d5da7d8373c3"
       }
     },
     {
@@ -4605,6 +4627,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4632,6 +4655,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4647,7 +4671,7 @@
           "scripts/record-progress.mjs",
           "skills/artifact-refiner/SKILL.md"
         ],
-        "digest": "sha256:f718084bf730e5c3c5ce2535b1f46b1100a7a0f23942f60b1e5bcd4306b3144b"
+        "digest": "sha256:18f9aaff59ff5bd77b8157470b33fe3e3a476a3792dfae0cad3bd48e08343b81"
       }
     },
     {
@@ -4733,6 +4757,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4760,6 +4785,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4776,7 +4802,7 @@
           "skills/bdd-cucumber-js/SKILL.md",
           "skills/bdd-cucumber-js/references/author-only.md"
         ],
-        "digest": "sha256:543f1238b0aaab0ad04095679d45f59069cf7a153eac1ca5476f6e72e5db7fba"
+        "digest": "sha256:79462f870f33a4b62f26cf702925eee1ec3ed24f25327cae1df288b1d17a22cc"
       }
     },
     {
@@ -4862,6 +4888,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -4889,6 +4916,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -4913,7 +4941,7 @@
           "skills/better-accessibility/screen-readers.md",
           "skills/better-accessibility/semantics-and-aria.md"
         ],
-        "digest": "sha256:e1d5fcbb7cc803c2cb977e1009f016237e6553903d6636ed232a4b3a98117dd0"
+        "digest": "sha256:4d6aed4a7bc6c51ef57109ddbb11f219fad7ada1bbdf8b3b5af13a3b72c75a72"
       }
     },
     {
@@ -4999,6 +5027,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5026,6 +5055,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5050,7 +5080,7 @@
           "skills/better-colors/palette-structure.md",
           "skills/better-colors/token-naming.md"
         ],
-        "digest": "sha256:9611e67491032454f9dffc8ebbf5cc77d8e75f96c45447b31bf484785629acda"
+        "digest": "sha256:17b09f15a0ee4bdfd707ecbd41e2b8dfcb9de94429bab7435d49a9465e7cec34"
       }
     },
     {
@@ -5136,6 +5166,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5163,6 +5194,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5182,7 +5214,7 @@
           "skills/better-interface/agents/openai.yaml",
           "skills/better-interface/review-format.md"
         ],
-        "digest": "sha256:f5f6855d8a198154b38daa4154ca63556e015bde954c2c5f7f609bcdc0295aeb"
+        "digest": "sha256:b2abf70e2df0bc94c1e51127a47582907b61d588bd1f5155c4f948ed4d507d74"
       }
     },
     {
@@ -5268,6 +5300,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5295,6 +5328,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5315,7 +5349,7 @@
           "skills/better-layout/grouping-and-alignment.md",
           "skills/better-layout/spacing-and-adaptivity.md"
         ],
-        "digest": "sha256:28f928cfd38d76866f174eec3ec6fecb73397e52068945117d71b60096f1ce70"
+        "digest": "sha256:6733a8d140751fd055615c842777f6c70f412a20372c2bacf341f355e1802296"
       }
     },
     {
@@ -5401,6 +5435,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5428,6 +5463,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5452,7 +5488,7 @@
           "skills/better-typography/variable-fonts-and-opentype.md",
           "skills/better-typography/wrapping-and-punctuation.md"
         ],
-        "digest": "sha256:704ff1debc1be30e2bf566d732f703f5e08a7739b9a8b3a64fd97f4212c63ff1"
+        "digest": "sha256:175128bcf13dbd44060b034a1c018f07ac31cf5abdaab41ad2d567869e7348ea"
       }
     },
     {
@@ -5538,6 +5574,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5565,6 +5602,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5589,7 +5627,7 @@
           "skills/better-ui/performance.md",
           "skills/better-ui/surfaces.md"
         ],
-        "digest": "sha256:d35db33b1386982681ecb384bebc417aaef5b6dbb6c50d7c82d918183abcb7f5"
+        "digest": "sha256:6fbe660f70c6bc146279699ae6c21304a20aa537305f1d11f3743ed739634183"
       }
     },
     {
@@ -5675,6 +5713,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5702,6 +5741,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5720,7 +5760,7 @@
           "skills/better-writing/SKILL.md",
           "skills/better-writing/agents/openai.yaml"
         ],
-        "digest": "sha256:8df8c8cb51adbb9131127d66944a00ce71e25303a31e1f0686026e435af674c2"
+        "digest": "sha256:4f31ba97c3f0c823a6c504fa0dd78011cef1f01d4695dd42f73582326e53123a"
       }
     },
     {
@@ -5806,6 +5846,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5833,6 +5874,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5852,7 +5894,7 @@
           "skills/break/agents/openai.yaml",
           "skills/break/scenarios.md"
         ],
-        "digest": "sha256:ba70fed4e9e33bf5b430fd566025e0518374cd4747878c0e1d3603d85a9bff64"
+        "digest": "sha256:579ef80ebd20b57b3cccc69c3fbf5edc1598a1eb367594d06cf8fadcb7d8e0da"
       }
     },
     {
@@ -5938,6 +5980,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -5965,6 +6008,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -5980,7 +6024,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-pdf/SKILL.md"
         ],
-        "digest": "sha256:6ff8c773876652af1d7e676c5f8c02c9a3945b7c6798dbff01f715f4088397e1"
+        "digest": "sha256:9c97eb3de4c9238b1b5d2bd096be85aa6e4dd4c7ec47bac22bc17f86b53f9ecf"
       }
     },
     {
@@ -6066,6 +6110,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6093,6 +6138,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6108,7 +6154,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-react/SKILL.md"
         ],
-        "digest": "sha256:dd9c1bbbdb1c533bebe717050e9b75be6f8911df31d629901bb7edc8b45a7839"
+        "digest": "sha256:db3d7ba37a5af7330df1d6e4f7fcc4d9d18aa2d76a2af17cc047d76eeae147de"
       }
     },
     {
@@ -6194,6 +6240,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6221,6 +6268,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6236,7 +6284,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-md-to-htmx/SKILL.md"
         ],
-        "digest": "sha256:6846c259de63c3f7f9bda889c82f99ec9847b42f20d49155e6807504a39cfd24"
+        "digest": "sha256:24aba88ca310e4df0c8c0dc2bb0ef9f1d2e0fbca4166e31ddb55165eba464422"
       }
     },
     {
@@ -6322,6 +6370,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6349,6 +6398,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6428,7 +6478,7 @@
           "skills/delivery-cadence/scripts/publication-receipt.mjs",
           "skills/delivery-cadence/scripts/sync-mini.mjs"
         ],
-        "digest": "sha256:01415fc96b4fa2512195691c3b6da51418298d61a475f026175bf7ff5ad70f05"
+        "digest": "sha256:2cc1bbb2d2cbc0c395c43d8aa7a93b3530e97bad58fa4788cc16f9e44cce2017"
       }
     },
     {
@@ -6514,6 +6564,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6541,6 +6592,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6556,7 +6608,7 @@
           "scripts/record-progress.mjs",
           "skills/design-svg-logo/SKILL.md"
         ],
-        "digest": "sha256:3582c14c090565aa47da2a5e555181818b22efb40b2b861d179bbb567b1d086d"
+        "digest": "sha256:7576adfd59d70d2e60c143789cb6fe0edca45933a433d479f1121e208b5bb394"
       }
     },
     {
@@ -6642,6 +6694,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6669,6 +6722,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6686,7 +6740,7 @@
           "skills/design-taste-frontend-v1/PROVENANCE.md",
           "skills/design-taste-frontend-v1/SKILL.md"
         ],
-        "digest": "sha256:562cc8d64e9010b156eb875861dd9cf493866828665f266a0ced6ab654008833"
+        "digest": "sha256:4c3202ea79612e235193ed60f44dedd1db842f5ea0f76224ab7f8163ecc87090"
       }
     },
     {
@@ -6772,6 +6826,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6799,6 +6854,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6816,7 +6872,7 @@
           "skills/design-taste-frontend/PROVENANCE.md",
           "skills/design-taste-frontend/SKILL.md"
         ],
-        "digest": "sha256:9d6227ecd09313cf9a388331f1c6db2c43d33c26277d87e1e96c9cb3dd6f8916"
+        "digest": "sha256:c0514641b0c2c42b355e8ed25fe83d23ce950d9a1f66ea56e7caeed07d85dfe5"
       }
     },
     {
@@ -6902,6 +6958,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -6929,6 +6986,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -6944,7 +7002,7 @@
           "scripts/record-progress.mjs",
           "skills/doctor/SKILL.md"
         ],
-        "digest": "sha256:ecb7e317dfb1663b721a0761e8e06580070f875cd1a3d02328803d983966799d"
+        "digest": "sha256:711918d31f31dfaefc09bde23413c33483445886b9d16988ba435d83f3158a1e"
       }
     },
     {
@@ -7030,6 +7088,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7057,6 +7116,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7079,7 +7139,7 @@
           "skills/explain-interface/no-browser.md",
           "skills/explain-interface/read-the-system.md"
         ],
-        "digest": "sha256:0d3bf2de0869d8cfa872162c044f07d01e58a0cfaf4be40d2b190b46a490a692"
+        "digest": "sha256:5e15edabaf9259024856ce6f2eb5f27890eef9e371b36100b1ec625df9ce6d32"
       }
     },
     {
@@ -7165,6 +7225,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7192,6 +7253,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7212,7 +7274,7 @@
           "skills/expo-animation/SKILL.md",
           "skills/expo-animation/agents/openai.yaml"
         ],
-        "digest": "sha256:c91084aa25b33ea9cab0ee0af68c8e0f6684ce6e43f4e9b22accce007e2c2f93"
+        "digest": "sha256:d194e05fcb181a77d0956ffb42093abd8aae6e918958bca3e7a2474cf9c92e07"
       }
     },
     {
@@ -7298,6 +7360,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7325,6 +7388,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7345,7 +7409,7 @@
           "skills/expo-design-system/references/audit.md",
           "skills/expo-design-system/references/native-slop.md"
         ],
-        "digest": "sha256:6409499f86af09a7591417d6008e217d490ca11a4b8b9f44874626b2d6c5867f"
+        "digest": "sha256:8fc255ce35f48ab3ee3257bfdbfdb32688c4c301987b29a324da2da0b5ba93b9"
       }
     },
     {
@@ -7431,6 +7495,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7458,6 +7523,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7483,7 +7549,7 @@
           "skills/expo-native-ui/references/visual-effects.md",
           "skills/expo-native-ui/references/webgpu-three.md"
         ],
-        "digest": "sha256:3157ec676d25b0d1d1de6260ca2d6fddcdcd5bf13073f1cff0ed038f024f346a"
+        "digest": "sha256:9bca5e1219f1a1c18ecef383f146bf5e3355b64cc001f98dc20d20627b2c5941"
       }
     },
     {
@@ -7569,6 +7635,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7596,6 +7663,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7620,7 +7688,7 @@
           "skills/expo-router/references/toolbar-and-headers.md",
           "skills/expo-router/references/zoom-transitions.md"
         ],
-        "digest": "sha256:5dcae12b5c403905e4ae29f8901bb91ea93c5c34a5280a0f99c7467eefe5737d"
+        "digest": "sha256:62571f7b93e468213deca8c5053b852f1eba4e62926e2a181c701f80babcfd6b"
       }
     },
     {
@@ -7706,6 +7774,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7733,6 +7802,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7756,7 +7826,7 @@
           "skills/expo-ui/references/universal.md",
           "skills/expo-ui/scripts/list-components.mjs"
         ],
-        "digest": "sha256:546d8e50e3989cd87e2f6fdc49aed128733b0ba5ce0ba728d1b817e5d6a7b7ae"
+        "digest": "sha256:1d54c86dda031ae35544e56c634bfc2b71d2303f66b9ae5695da18b324cb9189"
       }
     },
     {
@@ -7842,6 +7912,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7869,6 +7940,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -7886,7 +7958,7 @@
           "skills/flutter-build-responsive-layout/PROVENANCE.md",
           "skills/flutter-build-responsive-layout/SKILL.md"
         ],
-        "digest": "sha256:ec4fc66d97203fd4c400396c2148e401b1f38b921bc55b8f10beb5fe8124551b"
+        "digest": "sha256:a01c450e0a88b5b9fadfb81660a844f01663e81d5ad9ed3d7779bb9c92dfdef5"
       }
     },
     {
@@ -7972,6 +8044,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -7999,6 +8072,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8016,7 +8090,7 @@
           "skills/flutter-fix-layout-issues/PROVENANCE.md",
           "skills/flutter-fix-layout-issues/SKILL.md"
         ],
-        "digest": "sha256:9c5eab5104f72fca22b7a2ff796eefd5d8e60e2cbc7b000fee5b522532ccf8a2"
+        "digest": "sha256:a43ea998ab4e6898e40e521b5818fae45e6be17bdf055a6a75e78da29fb940f0"
       }
     },
     {
@@ -8102,6 +8176,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8129,6 +8204,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8146,7 +8222,7 @@
           "skills/flutter-setup-declarative-routing/PROVENANCE.md",
           "skills/flutter-setup-declarative-routing/SKILL.md"
         ],
-        "digest": "sha256:5ec65ff904cbd4f26f0c0e766261bd5c93c3cb098cc9990e74a86d315b2ccfaa"
+        "digest": "sha256:44b0553a9f5a2df324250ac7fb897c8a3262b046837be2acd0b603d0756eb92a"
       }
     },
     {
@@ -8232,6 +8308,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8259,6 +8336,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8276,7 +8354,7 @@
           "skills/flutter-setup-localization/PROVENANCE.md",
           "skills/flutter-setup-localization/SKILL.md"
         ],
-        "digest": "sha256:4ba68b872cef92838dd1951f6e375fbb4ede16a0a96a8902250f177abd4c1d70"
+        "digest": "sha256:ff5eec5dcf91e98f6d6820b66cdff6c487494fcf0151348c90688958a0934110"
       }
     },
     {
@@ -8362,6 +8440,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8389,6 +8468,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8406,7 +8486,7 @@
           "skills/full-output-enforcement/PROVENANCE.md",
           "skills/full-output-enforcement/SKILL.md"
         ],
-        "digest": "sha256:7dae5ea50c03111748c16c42fb9c2f84341291a5e2915d911812547ec6b015ed"
+        "digest": "sha256:e3a4bc4fc19a1c352cb930d954e8abc7d20e6291477b4bd18dc16a028ccd37e3"
       }
     },
     {
@@ -8492,6 +8572,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8519,6 +8600,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8536,7 +8618,7 @@
           "skills/gpt-taste/PROVENANCE.md",
           "skills/gpt-taste/SKILL.md"
         ],
-        "digest": "sha256:217a89b36733a68b9efaba9b2c6fed7759f8edfd505cc4cda45d6d3dd0389b74"
+        "digest": "sha256:a8c5f2b38a3de2ab49cf757097bb14c9d265ab02c33268e3baf3f82620441351"
       }
     },
     {
@@ -8622,6 +8704,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8649,6 +8732,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8666,7 +8750,7 @@
           "skills/high-end-visual-design/PROVENANCE.md",
           "skills/high-end-visual-design/SKILL.md"
         ],
-        "digest": "sha256:c20a7ec8adbb44a17a44ccf4a59e379eb70642031b8d9c90df8fa9b4083bf4a4"
+        "digest": "sha256:a093910bd4cafae3a6b8969e56fb33b635541da7c860041e6a05f8d7244fabbd"
       }
     },
     {
@@ -8752,6 +8836,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8779,6 +8864,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8795,7 +8881,7 @@
           "skills/ideation-mindmap/SKILL.md",
           "skills/ideation-mindmap/references/harness-delivery.md"
         ],
-        "digest": "sha256:1d480a12fd80d21ee6d5a3a28b9b167e650ea731e7bec610986f0054ca4825b4"
+        "digest": "sha256:77fceae38e614b830b932bb342973290bd249f2a382852db4d75f558768afadd"
       }
     },
     {
@@ -8881,6 +8967,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -8908,6 +8995,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -8925,7 +9013,7 @@
           "skills/industrial-brutalist-ui/PROVENANCE.md",
           "skills/industrial-brutalist-ui/SKILL.md"
         ],
-        "digest": "sha256:022cd1d1d64d5eb64b4bb8f8e0244759ff7d40a92801ac9680986a553d92530f"
+        "digest": "sha256:c3d305f332b2b6b67329a4f7c3ab297b911ccc39b35b24565616d1ab1283d38e"
       }
     },
     {
@@ -9011,6 +9099,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9038,6 +9127,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9058,7 +9148,7 @@
           "skills/interface-review/removed-signals.md",
           "skills/interface-review/scope-resolution.md"
         ],
-        "digest": "sha256:d91d1563db3238ded09392b2e00a0c249a7cf3293ee2950526579fc0e15520c2"
+        "digest": "sha256:9c7f88daeda4f43a34cef53d47e8318b77f2afc1c4c19ce914b6941b05f907c8"
       }
     },
     {
@@ -9144,6 +9234,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9171,6 +9262,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9186,7 +9278,7 @@
           "scripts/record-progress.mjs",
           "skills/karpathy-progress-memory/SKILL.md"
         ],
-        "digest": "sha256:f0f76a2ae48d9b162db5edb05392ee16f2290e74148f8dc16afe7413abf3cd84"
+        "digest": "sha256:5aa0214cfcdddf717befa980a49d28e55861554c058825127acf13bb84d9b1a0"
       }
     },
     {
@@ -9272,6 +9364,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9299,6 +9392,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9314,7 +9408,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-analyze/SKILL.md"
         ],
-        "digest": "sha256:61db7226112b30c7cec7d4d0b721efa97b660c5609ff48b3bfc4c5853bf364c5"
+        "digest": "sha256:83dedb558ecd9b9a91111f0e4d9ff53920b285e719367b2cfe33812a758bbd7a"
       }
     },
     {
@@ -9400,6 +9494,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9427,6 +9522,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9442,7 +9538,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-apply/SKILL.md"
         ],
-        "digest": "sha256:5d70e7fa2f977749c0141f7544f44c195f956c8471cff941bd2a66b3ad597baf"
+        "digest": "sha256:1b45356c1be37e378251956b9b6973121d57cb5d8d389617716aecb1f1613975"
       }
     },
     {
@@ -9528,6 +9624,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9555,6 +9652,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9570,7 +9668,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-assess/SKILL.md"
         ],
-        "digest": "sha256:29d3695dceedcc466401ce8af5b9980cd44217a44c8decf930fc5ba61da67fcb"
+        "digest": "sha256:f4a41d5374ea7473bee0bfeb0249d339c3a3a89e85077730d69a00829eceb2c3"
       }
     },
     {
@@ -9656,6 +9754,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9683,6 +9782,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9698,7 +9798,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-audit/SKILL.md"
         ],
-        "digest": "sha256:67d913a1191833276ceda90f3e04afc50579fb813d53e6ba27c12aceaa1607e2"
+        "digest": "sha256:e3579a450e5c00cc7ce0d43ae96a4730470bf91ac77046738336f51c1a4fa3a9"
       }
     },
     {
@@ -9784,6 +9884,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9811,6 +9912,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9826,7 +9928,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-bottleneck-detector/SKILL.md"
         ],
-        "digest": "sha256:09ceb9ea2eed3114c8d1bb5ae6a446244f6fab3c9fcf7bf289bba41a4a2af25d"
+        "digest": "sha256:fe2e8bd3be9110d2e992d71b270a04bb9c2eb01821e3c9c0cbc6f6b7aa48579e"
       }
     },
     {
@@ -9912,6 +10014,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -9939,6 +10042,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -9954,7 +10058,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-cancel/SKILL.md"
         ],
-        "digest": "sha256:1640844d9879366b0d190ba5618a35f98b03f81508ba49d8e10ae950bba10f7d"
+        "digest": "sha256:7eebd2113ad74ff1f6bc6047c459141e97cb7387d5ed6eade44cd84cb31f8cef"
       }
     },
     {
@@ -10040,6 +10144,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10067,6 +10172,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10082,7 +10188,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-child-exit/SKILL.md"
         ],
-        "digest": "sha256:2ed3c77fdfa5fd6518395df457a7b5ecf6abbf9b9c7f02e25bd450b2f76410a2"
+        "digest": "sha256:1b76c8d22aa4b708ceb3fa669a59479b2c75d5d721d1e2f076d1991cd23fa0fb"
       }
     },
     {
@@ -10168,6 +10274,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10195,6 +10302,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10212,7 +10320,7 @@
           "skills/kbd-evolve/references/criteria.md",
           "skills/kbd-evolve/references/landscape-research.md"
         ],
-        "digest": "sha256:15151f47b32b8cdc619af09b08226f640eee6c1de4379f6160e79b0d428282ac"
+        "digest": "sha256:b55e59992f77776b4ddf9f551598b961321edc69e955864c7424814de1482c53"
       }
     },
     {
@@ -10220,7 +10328,7 @@
         "id": null,
         "name": "kbd-execute",
         "version": "1.0.0",
-        "artifactDigest": "sha256:21a6c0d814d4aa8742c472d86ece28aca211819cefc6be9ac9e7e82b61c13f99"
+        "artifactDigest": "sha256:a4d30fdd6a842653fec6deca9f4b16eb031fdfd9f2d3a15fc4d9532fbdc0fd97"
       },
       "entrypoint": "skills/kbd-execute/SKILL.md",
       "roots": [
@@ -10298,6 +10406,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10325,6 +10434,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10340,7 +10450,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-execute/SKILL.md"
         ],
-        "digest": "sha256:2ef8ed3e3eab44a6fd362701784ae3538d9437daee5c65e338d276df89d10316"
+        "digest": "sha256:84fa2ba89ff6170a62677ec5ef05dbd8987db1c3160df9f77d3233e8cbef7675"
       }
     },
     {
@@ -10426,6 +10536,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10453,6 +10564,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10468,7 +10580,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal-check/SKILL.md"
         ],
-        "digest": "sha256:1c8242e74c302fb74ccaa76cf840bc23d78503c2dcbcbcc7aee08a69c44ecfc7"
+        "digest": "sha256:6e2f3b0e05b779ac0593a2a673ee005e487434db3cb6c11e653912af3609ee57"
       }
     },
     {
@@ -10554,6 +10666,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10581,6 +10694,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10596,7 +10710,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal/SKILL.md"
         ],
-        "digest": "sha256:e8bc7e873e910536644b182ba9c403982b759e9cbee73dc0fd59a21e843ffe64"
+        "digest": "sha256:29302de7e9aadb769a94bc1d58f4146b1a3680ddf7b26ee6f3dfb6b5e1268069"
       }
     },
     {
@@ -10682,6 +10796,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10709,6 +10824,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10724,7 +10840,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-handoff/SKILL.md"
         ],
-        "digest": "sha256:6c5666e1cf7306e1a9a3a30c3c6abc8c21531bba5769e6d79fae049857992ce3"
+        "digest": "sha256:6c5708b83af7bb1e3db49134e8296b989a21d62a59f55f248e28b000c77927d2"
       }
     },
     {
@@ -10810,6 +10926,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10837,6 +10954,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10857,7 +10975,7 @@
           "skills/kbd-init/references/workspace-context.md",
           "skills/kbd-init/scripts/kbd-init-validate.mjs"
         ],
-        "digest": "sha256:be66413cce385a31356b9a73964d681d03b2cb7757c7901086157e69a9e40b22"
+        "digest": "sha256:72f6eff2c0b3f83a985a97957c11ec357e8056eb0a8c1e3ab4ed9fb0844fea5c"
       }
     },
     {
@@ -10943,6 +11061,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -10970,6 +11089,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -10989,7 +11109,7 @@
           "skills/kbd-inject-agent-rules/references/template-agent-rules.md",
           "skills/kbd-inject-agent-rules/references/template-uiux-routing.md"
         ],
-        "digest": "sha256:7b6bc7a37d93ba6e27df8d7a38a5fbe89698b49109f23fe97fa5f583c927ff46"
+        "digest": "sha256:299bd7ac88284325cceeeb352e0b262ca9a4ff6144f1ca753b64a437b925384f"
       }
     },
     {
@@ -11075,6 +11195,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11102,6 +11223,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11117,7 +11239,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-loop/SKILL.md"
         ],
-        "digest": "sha256:3b6f4955e6e581d2188e917952dfbd0c744fb3e576abe6def24a5328a8331cf4"
+        "digest": "sha256:31833c61a6a39e764a5e203c99bbd0a4acedb47fb6d2c8de0846e8bfb510d2d3"
       }
     },
     {
@@ -11203,6 +11325,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11230,6 +11353,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11245,7 +11369,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-memory-recall/SKILL.md"
         ],
-        "digest": "sha256:548680605cabee422fd901f554f7b912d185cbef0d793a44adc31fdf156f155e"
+        "digest": "sha256:492c129dd597c611f3ce14bf9f353d58923ac723245fe887141e4a9de87d58c0"
       }
     },
     {
@@ -11331,6 +11455,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11358,6 +11483,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11373,7 +11499,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-child/SKILL.md"
         ],
-        "digest": "sha256:4bed2aaa9a316cd05f11e8e174da20a9f9e4bbd8aa8574ec1dc3c06d05505c03"
+        "digest": "sha256:f53aff217ff0f2b0050494d786bdbf037ea38123ef0fcbcd899acc00ee9279b9"
       }
     },
     {
@@ -11459,6 +11585,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11486,6 +11613,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11501,7 +11629,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-phase/SKILL.md"
         ],
-        "digest": "sha256:a221900e9d69791106e168c12f1e932b7eab0f0f5e9529f191bdf544952a4ec6"
+        "digest": "sha256:a4456537894bf6373507580828e5f2006fd9f3684ddf93e2d53490fe3cbb735c"
       }
     },
     {
@@ -11587,6 +11715,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11614,6 +11743,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11629,7 +11759,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-child/SKILL.md"
         ],
-        "digest": "sha256:f07e770810d177c9b78596d1e5699973a9477b3f684e87c094d413a7953bee92"
+        "digest": "sha256:312a57e7fa01cb8b45f2fbb4e3b2d688c7f9d0a68eb4f45a241ea1b8a266753f"
       }
     },
     {
@@ -11715,6 +11845,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11742,6 +11873,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11757,7 +11889,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-phase/SKILL.md"
         ],
-        "digest": "sha256:acb10bf8881c808e241d482a658ecdef48c7f5413474134b8992b9d8cf7d34c1"
+        "digest": "sha256:17db4fb1035d344f7cec285dfebd6b4c9e0c2d622afb6b32b639afd2660f8f7c"
       }
     },
     {
@@ -11843,6 +11975,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11870,6 +12003,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -11885,7 +12019,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-pause/SKILL.md"
         ],
-        "digest": "sha256:1e88c97b1c1faf10c6b52a1201d45554756ce871a0184de21accae4a1894ad4f"
+        "digest": "sha256:bd5339ca680dd03626c6722e7f2d98aa11ea70cf9e4f6ed6c0482813465da0e8"
       }
     },
     {
@@ -11971,6 +12105,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -11998,6 +12133,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12014,7 +12150,7 @@
           "skills/kbd-plan/SKILL.md",
           "skills/kbd-plan/references/task-model-selection.md"
         ],
-        "digest": "sha256:048bb8f070245553dcd7653e4cf6d271209e7d00f29c7b8f73aa76a86bdd3fbb"
+        "digest": "sha256:d2c1339eae7be073920e3eee5d52ef4d23837d038a80b0128732993c992e64c9"
       }
     },
     {
@@ -12100,6 +12236,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12127,6 +12264,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12151,7 +12289,7 @@
           "skills/kbd-process-orchestrator/references/templates/acceptance.template.md",
           "skills/kbd-process-orchestrator/references/templates/adopted-contract.template.md"
         ],
-        "digest": "sha256:3aa2200e2040da7fdb7ad2a4d100c2379edd01f444c07d491abeddcf9459691d"
+        "digest": "sha256:e5512e0efcc97302857472ed9631b49a580a9c870960baf189640859d249443e"
       }
     },
     {
@@ -12237,6 +12375,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12264,6 +12403,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12279,7 +12419,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-reflect/SKILL.md"
         ],
-        "digest": "sha256:f4a7e2ba822811b5dc377c142711c0036c90349a3782b26e385fe43afb0bec93"
+        "digest": "sha256:35cfd96f0b65259075a742c65357d11e9f5aefd2e63e2adc9ec1c742ceca003b"
       }
     },
     {
@@ -12365,6 +12505,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12392,6 +12533,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12407,7 +12549,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-resume/SKILL.md"
         ],
-        "digest": "sha256:453d0f8a67ef4fcf76f589cb071493c26ee7832f663f85d7092417dea0486ec7"
+        "digest": "sha256:a39acf6167679b64c0478555ff05d558be9df85556a9e3b4bb164cf6d66d1206"
       }
     },
     {
@@ -12493,6 +12635,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12520,6 +12663,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12535,7 +12679,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-spec/SKILL.md"
         ],
-        "digest": "sha256:73be1b66886098184ae062108bd8b4aa90b4cdcde472149b65a876ef949faee7"
+        "digest": "sha256:68bf881cfde3b0230b68b72f2db03c7089481cb60eb34159c75aaa02270cc1fe"
       }
     },
     {
@@ -12621,6 +12765,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12648,6 +12793,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12663,7 +12809,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-status/SKILL.md"
         ],
-        "digest": "sha256:edb9d1a6576993ad82d3d59ff50012432b600f4b19b3249f034fd16b9cf8be95"
+        "digest": "sha256:aecbad8bccb95244d1b17b0ee3b3ccec8a4f5ee5cecc133d3f2779d3d47d04bd"
       }
     },
     {
@@ -12749,6 +12895,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12776,6 +12923,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12793,7 +12941,7 @@
           "skills/minimalist-ui/PROVENANCE.md",
           "skills/minimalist-ui/SKILL.md"
         ],
-        "digest": "sha256:c1935452719ef53aae2269b44adac324a43b03ce74245bc2af4faaa2962d1715"
+        "digest": "sha256:ded4caca99adc7be497d82f670bfa69ac881aa38973ade07f587526c9517c52c"
       }
     },
     {
@@ -12879,6 +13027,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -12906,6 +13055,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -12928,7 +13078,7 @@
           "skills/prometheus-context-bootstrap/scripts/maintain-project.mjs",
           "skills/prometheus-context-bootstrap/scripts/rules-audit.mjs"
         ],
-        "digest": "sha256:4ca4355f4ab6f8f74ab092adf2d5bd5c94c5b51f811040ad35752e7189a51640"
+        "digest": "sha256:bbd2dee1f0e39e57831668e6b61f8e1991c918a770e0c8f078c26a6a4635c465"
       }
     },
     {
@@ -13014,6 +13164,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13041,6 +13192,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13059,7 +13211,7 @@
           "skills/prometheus-impeccable-core/references/impeccable-context-and-modes.md",
           "skills/prometheus-impeccable-core/references/impeccable-craft-floor.md"
         ],
-        "digest": "sha256:7dded72164907de3cacdb63559def48a6b108226fe964c21e63444bdc6f4ee9a"
+        "digest": "sha256:affb6ee7249d9721709c4e7a5a9e811d993ceabfa130a906db294e1df5aa6072"
       }
     },
     {
@@ -13145,6 +13297,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13172,6 +13325,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13189,7 +13343,7 @@
           "skills/prometheus-rust-workspace/references/phase-gated-verification.md",
           "skills/prometheus-rust-workspace/references/skill-routing.md"
         ],
-        "digest": "sha256:5cebd85ff4b885c77812587ee5ded0af0b640405ab8c2e326a4e9d9d21e4b272"
+        "digest": "sha256:ff981f3db8bca2cf9e97d7a12a21cb64a88662c80a4e9addd720e15b8fe6e85d"
       }
     },
     {
@@ -13275,6 +13429,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13302,6 +13457,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13317,7 +13473,7 @@
           "scripts/record-progress.mjs",
           "skills/prometheus-ui-review/SKILL.md"
         ],
-        "digest": "sha256:017bb6700fc7207ecf59b640d815e652f2fa2ecd0f0bdcf41bcc971f0522de8e"
+        "digest": "sha256:af8fbfa7b70cf2f5b7065e6f07f501ca351b6eee821c4cc952400ce38b7d917d"
       }
     },
     {
@@ -13403,6 +13559,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13430,6 +13587,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13458,7 +13616,7 @@
           "skills/prometheus-ui-ux/scripts/install.mjs",
           "skills/prometheus-ui-ux/scripts/routing.mjs"
         ],
-        "digest": "sha256:78985f63b6b15f650588b9c4c502c61c2d113b42b78aef337afef9cb8f60dbf3"
+        "digest": "sha256:0c06b4f55e49874342b3de2ee5a6a2d94caf0c8086533bd5908e91859286a89d"
       }
     },
     {
@@ -13544,6 +13702,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13571,6 +13730,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13586,7 +13746,7 @@
           "scripts/record-progress.mjs",
           "skills/rebrand-artifact/SKILL.md"
         ],
-        "digest": "sha256:231eb54d222fb312da0a5b80e97c42daeb661fc8b82267f8ceb2d913c0a84eae"
+        "digest": "sha256:12f306b4fd2d9c97af30d806f1047020fd416afe37e2c5f2c6ecd9a150c9947b"
       }
     },
     {
@@ -13672,6 +13832,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13699,6 +13860,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13716,7 +13878,7 @@
           "skills/redesign-existing-projects/PROVENANCE.md",
           "skills/redesign-existing-projects/SKILL.md"
         ],
-        "digest": "sha256:dd2926e80073bc008fa526b766af82ba3fc0016e38ca6a03ad52d4d184b5b20d"
+        "digest": "sha256:50128ba3abfc09f5e5fdeed39ddb5e9d72e5f13c4fad9333d16c3efa757a3968"
       }
     },
     {
@@ -13802,6 +13964,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13829,6 +13992,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13844,7 +14008,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-a2ui/SKILL.md"
         ],
-        "digest": "sha256:6888eb2b4ca8917edead739b519207e004ec6f817530a745a2c89130032c5e91"
+        "digest": "sha256:d7e642e50727240cfbc88d4ef7daf23b53edbc4a973b30c798f6ec7ad121369a"
       }
     },
     {
@@ -13930,6 +14094,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -13957,6 +14122,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -13972,7 +14138,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-content/SKILL.md"
         ],
-        "digest": "sha256:8a8fe69adf94e486073218f2c2f5e037ec7c039ea0b06c70c844deb1a2bc6422"
+        "digest": "sha256:f682437402b81e2b68f90d4e540e438f8a1fb85055d3443f91452fb2d5e7c7ca"
       }
     },
     {
@@ -14058,6 +14224,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14085,6 +14252,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14100,7 +14268,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-image/SKILL.md"
         ],
-        "digest": "sha256:7141153599b2ea800f06e8c33bcbbb5211e417d258a613bcf68504b76fc6e3c9"
+        "digest": "sha256:a32a0ea015c74c944060de07ba14444f5eae2dccd6a0440d76db58016a14ca62"
       }
     },
     {
@@ -14186,6 +14354,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14213,6 +14382,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14228,7 +14398,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-logo/SKILL.md"
         ],
-        "digest": "sha256:c13de9a84a0ecfab7ce70c0867214bd38b35bf2f6f5a454877db1409001d2aa2"
+        "digest": "sha256:71c3a4d3e39a55ea5d1dccc7c5fc8c1140863c8bf0214095a62cc694c551cb01"
       }
     },
     {
@@ -14314,6 +14484,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14341,6 +14512,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14356,7 +14528,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-mcp-ui/SKILL.md"
         ],
-        "digest": "sha256:d113c86cae79fa96f33c0dc5c7dcf98fa712818d4a0f2a411a764a0dd1fd2f79"
+        "digest": "sha256:cde68cea48327dd104b8f391128bde9f1769b5f3deb34e9e9ec11fec3c19c5bb"
       }
     },
     {
@@ -14442,6 +14614,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14469,6 +14642,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14484,7 +14658,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-moodboard/SKILL.md"
         ],
-        "digest": "sha256:7e9668aef0283eded5db46eb0aefb081cd6d606d1929b22338664e691e9abe09"
+        "digest": "sha256:3619e190c5ee96212092e05745a6c9956f9e63ee9e4ec1262bc42b3ad9f29c2a"
       }
     },
     {
@@ -14570,6 +14744,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14597,6 +14772,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14612,7 +14788,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-status/SKILL.md"
         ],
-        "digest": "sha256:dbe68f077a8e71c773136e11a9589e555812c036750ccf094769ca5cf4d176ea"
+        "digest": "sha256:3e26389f8d240924f40782ef3bc26dc3cdfe67a5f6c8bc00aa57b794da00921f"
       }
     },
     {
@@ -14698,6 +14874,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14725,6 +14902,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14740,7 +14918,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-ui/SKILL.md"
         ],
-        "digest": "sha256:92fc2f3f58591ef4fa02f9b0fce8571bfb209800fa9d41f3ab0de562334e603c"
+        "digest": "sha256:b5043f2938b8fbd017c672f6315f1b43ddd8236aa0cd32f48c285a615334c198"
       }
     },
     {
@@ -14826,6 +15004,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14853,6 +15032,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14868,7 +15048,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-validate/SKILL.md"
         ],
-        "digest": "sha256:63ac0f6e204ed0fd963653ceae73305131012b1abbbd2457d1b2f71ca9e5a0f2"
+        "digest": "sha256:0e1c7a5343faa0320c14fecbb2dfc6f12aef8119822576354a3551c520dd447f"
       }
     },
     {
@@ -14954,6 +15134,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -14981,6 +15162,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -14997,7 +15179,7 @@
           "skills/rust-async-patterns/SKILL.md",
           "skills/rust-async-patterns/references/details.md"
         ],
-        "digest": "sha256:88fc88e7c540b64ebfe6aae1e3f2f1b95f6c6515c54335d5a530bbbfe1be7390"
+        "digest": "sha256:cc723fe008f69b1c9dd7846ef7539208bb20294f7d974c4c2e7801c119185f0a"
       }
     },
     {
@@ -15083,6 +15265,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15110,6 +15293,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15134,7 +15318,7 @@
           "skills/rust-best-practices/references/chapter_08.md",
           "skills/rust-best-practices/references/chapter_09.md"
         ],
-        "digest": "sha256:dbccb2f8785499758a0dcc029e10218acb68203afade9550674e838fb523a0b1"
+        "digest": "sha256:e58626bc2aca7c02baa2cf5e5688bd4722a9e905c381052b384a57e8e3f76f3c"
       }
     },
     {
@@ -15220,6 +15404,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15247,6 +15432,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15263,7 +15449,7 @@
           "skills/rust-mcp-server-generator/SKILL.md",
           "skills/rust-mcp-server-generator/references/generator.md"
         ],
-        "digest": "sha256:721ac691eb1299745304574296cae736defe494f6a524ce3143dfda5c83f5534"
+        "digest": "sha256:d3532631fba6f934896db319c6816fa3fea58d1eff4c73b1b577d2a2284caeb9"
       }
     },
     {
@@ -15349,6 +15535,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15376,6 +15563,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15391,7 +15579,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-flutter-a2ui/SKILL.md"
         ],
-        "digest": "sha256:2dab319657d80fc49f5e5e5959d3dbc5258a9f5280df9a6170630195f39fc615"
+        "digest": "sha256:9dd7ddb9ed06d59547deb9d28a4ea75abb548b0fd6e7697b38402700a2a4b202"
       }
     },
     {
@@ -15477,6 +15665,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15504,6 +15693,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15519,7 +15709,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-a2ui/SKILL.md"
         ],
-        "digest": "sha256:5247d1d0cca122bdcedda1c11f61769e3e8a81351fd93a9b1804dc6a492a3134"
+        "digest": "sha256:dfe024c091aaabf1852790e26d54abc4f6a3a5ef740419a5bb9096f6d47291e3"
       }
     },
     {
@@ -15605,6 +15795,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15632,6 +15823,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15647,7 +15839,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-agui/SKILL.md"
         ],
-        "digest": "sha256:4061c0ff8aef1e0fce2b4b2d3159958b1f06dcadd02a53e66eaa8fb2c4a72e3c"
+        "digest": "sha256:5dfadfa5c0eae2337272a994eab482229e54a66823df4bbbb85d6a4f647ec8e2"
       }
     },
     {
@@ -15733,6 +15925,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15760,6 +15953,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15775,7 +15969,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-tauri/SKILL.md"
         ],
-        "digest": "sha256:e883dd4049972a5f9f1046b5362f83f053131cf4d0387b3634bad1d6bafef496"
+        "digest": "sha256:6b8722f7fd79bc251976bed5b552430782c0797bc161633ea962fdc520d8bdfd"
       }
     },
     {
@@ -15861,6 +16055,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -15888,6 +16083,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -15903,7 +16099,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite/SKILL.md"
         ],
-        "digest": "sha256:cf18e0b44dca7d4d46e804367417cae904941f988cf21b7bfc92d4282fb0b8c1"
+        "digest": "sha256:b64fc5e6933d387d89b349cfb701ce32e60d6d434a29b9cd19d0c6000fc0fb47"
       }
     },
     {
@@ -15989,6 +16185,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16016,6 +16213,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16040,7 +16238,7 @@
           "skills/skill-certification/scripts/run-evals.mjs",
           "skills/skill-certification/scripts/summarize-evals.mjs"
         ],
-        "digest": "sha256:8653ff1e2d7b47006c42bb0b7f443eec49e86fbdb8fbdcaabb4b0d7874d31c12"
+        "digest": "sha256:93e77f0239c1207e4e3a661aa50ec01b6199ab86ca3e05cf8a3d3b0bde7d843e"
       }
     },
     {
@@ -16126,6 +16324,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16153,6 +16352,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16171,7 +16371,7 @@
           "skills/stitch-design-taste/PROVENANCE.md",
           "skills/stitch-design-taste/SKILL.md"
         ],
-        "digest": "sha256:810eebc97e4719616228d7d8ac20b6301e319190653338dd4411ede2cbfc3801"
+        "digest": "sha256:4e800e3f03dc9e08ed314d32700c7fa07c3efde048d2941865a5761377349ae2"
       }
     },
     {
@@ -16257,6 +16457,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16284,6 +16485,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16313,7 +16515,7 @@
           "skills/swiftui-pro/references/swift.md",
           "skills/swiftui-pro/references/views.md"
         ],
-        "digest": "sha256:3b1ea31d4cfe05b7b1b372fe706d519f631c64dcceab9ae4371e939186528c1b"
+        "digest": "sha256:6e114a9d1f3db500f3b6d4c3e8caeaf8da1db3438616a888fc664976ad7c9cc2"
       }
     },
     {
@@ -16399,6 +16601,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16426,6 +16629,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16507,7 +16711,7 @@
           "skills/ui-ux-pro-max/scripts/reasoning.mjs",
           "skills/ui-ux-pro-max/scripts/search.mjs"
         ],
-        "digest": "sha256:02cf17292db06b3d177585b97c40aaf4473c81d25e886e0af46e6310b4866b67"
+        "digest": "sha256:e89a5a396be97aca3fa036d20e8f6bab41ce18fcd5aab227aaa4d89e47326400"
       }
     },
     {
@@ -16593,6 +16797,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16620,6 +16825,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16635,7 +16841,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-discovery/SKILL.md"
         ],
-        "digest": "sha256:4acbf707d513b94134a2ddaedc04c5e9b405511161c56b56d0ac503fdcaa0a8c"
+        "digest": "sha256:41598ea5d29300bc48ef253b72e674751889fb9c61562f78bcc94374406ec223"
       }
     },
     {
@@ -16721,6 +16927,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16748,6 +16955,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16763,7 +16971,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-verify/SKILL.md"
         ],
-        "digest": "sha256:1b5e205b1064be6cab0b9826d877ba63b40d27aa110f981629ea1b2898944ad6"
+        "digest": "sha256:bffdadc1dde936ebe64851afd203b591191016b4f66d971171c5dd25a4959abc"
       }
     },
     {
@@ -16849,6 +17057,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -16876,6 +17085,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -16895,7 +17105,7 @@
           "skills/variant/agents/openai.yaml",
           "skills/variant/picker.md"
         ],
-        "digest": "sha256:4557f3d49149be20f408c7ec8d7bb151d6457dcaa36fea20948501d9eeab904c"
+        "digest": "sha256:136d16dea277705e657f37ff0183ea6ff497591adcc7a5727580c5b820740974"
       }
     },
     {
@@ -16981,6 +17191,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -17008,6 +17219,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -17038,7 +17250,7 @@
           "skills/vercel-composition-patterns/rules/state-decouple-implementation.md",
           "skills/vercel-composition-patterns/rules/state-lift-state.md"
         ],
-        "digest": "sha256:38c72ad5a84ab1bbfbb2cc9b634f5f4bee963b91a3d7cc0dbccbdc2db344f6c0"
+        "digest": "sha256:ecc197412ed8d475a55cbadadca9a7ebd01dde94d351603b124ecb924b2d3339"
       }
     },
     {
@@ -17124,6 +17336,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -17151,6 +17364,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -17243,7 +17457,7 @@
           "skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
           "skills/vercel-react-best-practices/rules/server-serialization.md"
         ],
-        "digest": "sha256:2d5fd0ca9b8e8649c24a005600afac8c96bea72c651acc4d3068802592780bed"
+        "digest": "sha256:78bf7d9e4565ea4670b67410f52d11aba6917f1b671b9da3f0ebf6cad94c2d54"
       }
     },
     {
@@ -17329,6 +17543,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -17356,6 +17571,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -17414,7 +17630,7 @@
           "skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md",
           "skills/vercel-react-native-skills/rules/ui-styling.md"
         ],
-        "digest": "sha256:12086dc9066c64af13b85a09884f710ee118b9c4b72be0171d452954bdd6a6c0"
+        "digest": "sha256:7d155e0ad5a38b40ad1a782262a0ced2a1f3a95e4ac0c59c41a3da10a3e36767"
       }
     },
     {
@@ -17500,6 +17716,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -17527,6 +17744,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -17545,7 +17763,7 @@
           "skills/vlbv/references/requirements.md",
           "skills/vlbv/references/supersession.template.md"
         ],
-        "digest": "sha256:43ad78c354d924ea8b3c762654ffd9c9f36666a9f33221343af8471b829cf551"
+        "digest": "sha256:44e1c820db20461f4b295396a14e6296e669450c1a226d55c20fb89dce495ee6"
       }
     },
     {
@@ -17631,6 +17849,7 @@
           "lib/kbd/stage-gate.mjs",
           "lib/kbd/task-identity.mjs",
           "lib/kbd/waypoint.mjs",
+          "lib/kbd/worklist.mjs",
           "lib/learning/envelope.mjs",
           "lib/learning/file-tier.mjs",
           "lib/learning/identity.mjs",
@@ -17658,6 +17877,7 @@
           "scripts/kbd-closure-packet.mjs",
           "scripts/kbd-contract-adopt.mjs",
           "scripts/kbd-handoff.mjs",
+          "scripts/kbd-item-run.mjs",
           "scripts/kbd-memory-recall.mjs",
           "scripts/kbd-method-context.mjs",
           "scripts/kbd-new-child.mjs",
@@ -17677,9 +17897,9 @@
           "skills/web-design-guidelines/references/LICENSE.web-interface-guidelines",
           "skills/web-design-guidelines/references/web-interface-guidelines.md"
         ],
-        "digest": "sha256:c762e52fdfc14922b9bd33c017ecdbb748f03fcaad327fe7c1fb5393a9739c70"
+        "digest": "sha256:83db0fc2e4b9dd3ca59400a7674b8e91952e21cb20d7de483e06c9d995a40ede"
       }
     }
   ],
-  "inventoryDigest": "sha256:c1a4d55df3bea55f29b9d68c58d96774f872cc0aeb972741053e5af996b1654e"
+  "inventoryDigest": "sha256:1027a828f34cae58ac78f9214e3fc18595e5296d0843588548c685cd47c43f42"
 }

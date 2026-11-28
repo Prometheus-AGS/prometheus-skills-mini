@@ -4,7 +4,7 @@
 //
 // Usage:
 //   node "<package-root>/scripts/kbd-boundary-authorize.mjs" --phase <id> --authorizer <who>
-//       [--boundary B4|B5] [--reason <text>] [--project <dir>] [--disposition-file <f>]
+//       [--boundary B4|B5] [--item <scenarioId>] [--reason <text>] [--project <dir>] [--disposition-file <f>]
 //
 // --disposition-file substitutes a fixture for `prometheus kbd phase disposition --json`
 // (disclosed scratch-isolation seam, as in the other KBD entry points).
@@ -15,7 +15,7 @@ import { authorizeBoundary } from '../lib/kbd/boundary-authorize.mjs';
 
 const VALUE_FLAGS = {
   '--phase': 'phase', '--authorizer': 'authorizer', '--boundary': 'boundary',
-  '--reason': 'reason', '--project': 'project', '--disposition-file': 'dispositionFile',
+  '--reason': 'reason', '--item': 'item', '--project': 'project', '--disposition-file': 'dispositionFile',
 };
 
 const options = {};

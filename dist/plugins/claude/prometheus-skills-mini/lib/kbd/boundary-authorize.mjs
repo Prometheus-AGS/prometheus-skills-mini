@@ -8,12 +8,14 @@
 // Boundaries: skills/kbd-process-orchestrator/references/boundaries.md.
 //
 // Ordering invariant: contract adopted (phase bound) < implementation complete
-// < B4 authorized <= first attempt. A B4 event is refused once boundary-results.json exists; a B5
-// event needs a prior B4 event and an existing boundary-results.json.
+// < B4 authorized <= first attempt. A B4 event is refused once an attempt is recorded
+// (boundary-results.json or an item-ledger attempt); a B5 event needs a prior B4 event and a
+// recorded attempt. `item` scopes a B5 event to the one scenario whose rerun it authorizes
+// (full #267; scripts/kbd-item-run.mjs).
 //
 // Statuses: 0 recorded or ALREADY-AUTHORIZED; 1 usage/io; 2 phase not bound; 3 ordering violated.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { atomicWrite } from '../platform/atomic-write.mjs';
 import { findKbdRoot } from './contract-adopt.mjs';
@@ -42,10 +44,11 @@ function readRecord(file, phase) {
  * Record one authorization. `options`: { phase, authorizer, boundary = 'B4', reason, project,
  * dispositionFile, spawn, now }. Never throws — returns { status, stdout, stderr }.
  */
-export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', project, dispositionFile, spawn, now = new Date() } = {}) {
+export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', item = '', project, dispositionFile, spawn, now = new Date() } = {}) {
   if (!phase || !PHASE_ID.test(phase)) return fail(1, '--phase <id> is required (kebab-case)');
   if (!authorizer) return fail(1, '--authorizer <who> is required');
   if (!BOUNDARIES.includes(boundary)) return fail(1, '--boundary must be B4 or B5');
+  if (item && boundary !== 'B5') return fail(1, '--item scopes a B5 repair authorization only');
   const start = path.resolve(project ?? process.cwd());
   const root = findKbdRoot(start);
   if (!root) return fail(1, 'no .kbd-orchestrator above the working directory');
@@ -61,7 +64,14 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
   const file = path.join(phaseDir, 'boundary-authorization.json');
   const { record, error } = readRecord(file, phase);
   if (error) return fail(1, error);
-  const resultsExist = existsSync(path.join(phaseDir, 'boundary-results.json'));
+  if (item && !(item in (disposition.json.binding?.scenarioDigests ?? {}))) {
+    return fail(1, `--item ${item} is not a scenario of the bound contract`);
+  }
+  const ledgerDir = path.join(phaseDir, 'evidence', 'items');
+  const ledgerAttempt = existsSync(ledgerDir) && readdirSync(ledgerDir, { withFileTypes: true })
+    .some((scenario) => scenario.isDirectory() && !scenario.name.startsWith('_')
+      && readdirSync(path.join(ledgerDir, scenario.name), { withFileTypes: true }).some((attempt) => attempt.isDirectory()));
+  const resultsExist = existsSync(path.join(phaseDir, 'boundary-results.json')) || ledgerAttempt;
   const priorB4 = record.events.find((e) => e?.boundary === 'B4');
 
   if (boundary === 'B4') {
@@ -72,14 +82,14 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
         stderr: '',
       };
     }
-    if (resultsExist) return fail(3, `boundary-results.json already exists for ${phase}; B4 must be authorized before the first attempt`);
+    if (resultsExist) return fail(3, `an attempt is already recorded for ${phase}; B4 must be authorized before the first attempt`);
   } else {
     if (!priorB4) return fail(3, 'B5 needs a prior B4 authorization');
-    if (!resultsExist) return fail(3, 'B5 repairs a recorded boundary attempt; boundary-results.json is missing');
+    if (!resultsExist) return fail(3, 'B5 repairs a recorded boundary attempt; neither boundary-results.json nor an item attempt exists');
   }
 
   // Millisecond precision: the closure scan compares runner-output mtimes against this instant.
-  const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(reason ? { reason } : {}) };
+  const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(item ? { item } : {}), ...(reason ? { reason } : {}) };
   atomicWrite(file, `${JSON.stringify({ ...record, events: [...record.events, event] }, null, 2)}\n`);
   return { status: 0, stdout: `AUTHORIZED phase=${phase} boundary=${boundary} at=${event.authorizedAt} contract=${digest}\n`, stderr: '' };
 }

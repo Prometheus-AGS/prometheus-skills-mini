@@ -16,7 +16,8 @@
 //                               instead of the canonical writer (scratch isolation; disclosed seam)
 //
 // Exit codes: 0 closed/already-closed; 1 usage/io; 2 BLOCKED refusal; 3 FAIL refusal;
-//             5 canonical writer failed (nothing claimed); 6 closed under a different identity.
+//             5 canonical writer failed (nothing claimed); 6 closed under a different identity;
+//             8 the item ledger has open items (nothing recorded; work one with kbd-item-run.mjs).
 
 import { findKbdRoot } from '../lib/kbd/contract-adopt.mjs';
 import { fireAfter } from '../lib/kbd/after-hooks.mjs';

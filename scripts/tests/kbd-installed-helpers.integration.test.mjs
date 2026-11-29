@@ -31,6 +31,12 @@ function run(exe, args, cwd, env, expected = 0) {
   assert.equal(result.status, expected, `${exe} ${args.join(' ')}\n${result.error ?? ''}\n${result.stdout}\n${result.stderr}`);
   return `${result.stdout}${result.stderr}`;
 }
+// JSON reads take stdout alone: the CLI reports which authority answered a read on stderr.
+function runJson(exe, args, cwd, env) {
+  const result = spawnSync(exe, args, { cwd, env, encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024 });
+  assert.equal(result.status, 0, `${exe} ${args.join(' ')}\n${result.error ?? ''}\n${result.stdout}\n${result.stderr}`);
+  return JSON.parse(result.stdout);
+}
 function isolated(label) {
   const base = path.join(scratch, label), home = path.join(base, 'home with spaces');
   fs.mkdirSync(home, { recursive: true });
@@ -70,12 +76,13 @@ function exercise(label, payload, box, installed = false) {
   const project = path.join(base, 'consumer with spaces'); fs.mkdirSync(project);
   fs.mkdirSync(path.join(project, '.kbd-orchestrator'));
   const native = (...args) => run(prometheus, ['kbd', '--path', project, ...args], project, env);
+  const nativeJson = (...args) => runJson(prometheus, ['kbd', '--path', project, ...args], project, env);
   native('status', '--json');
   native('phase', 'create', '--command-id', 'create', '--id', phase, '--title', 'Packaging regression');
   native('phase', 'activate', '--command-id', 'activate', '--id', phase);
   native('change', 'register', '--command-id', 'change', '--phase', phase, '--id', 'C1', '--title', 'Consumer helpers');
   native('task', 'register', '--command-id', 'task', '--phase', phase, '--change', 'C1', '--id', 'T1', '--title', 'Adopt contract');
-  const status = JSON.parse(native('status', '--json'));
+  const status = nativeJson('status', '--json');
   const phaseDir = path.join(project, '.kbd-orchestrator/phases', phase);
   const relative = `.kbd-orchestrator/phases/${phase}/adopted-contract.json`, file = path.join(project, relative);
   write(file, contract(status));
@@ -102,7 +109,7 @@ function exercise(label, payload, box, installed = false) {
     path.join(payload, 'lib/kbd/stage-gate.mjs'), project, phaseDir, file, action], cwd, env, expected);
   assert.match(ready(2), /BLOCKED missing=adoption/);
   assert.match(adopt(), /^ADOPTED /);
-  const stamped = fs.readFileSync(file), after = JSON.parse(native('status', '--json'));
+  const stamped = fs.readFileSync(file), after = nativeJson('status', '--json');
   assert.equal(Object.keys(after.decisions).length, 1);
   assert.match(Object.values(after.decisions)[0].summary, new RegExp(`ADOPTED-CONTRACT path=${relative}`));
   assert.match(read(file).identity.contractDigest, /^[a-f0-9]{64}$/);
@@ -110,7 +117,7 @@ function exercise(label, payload, box, installed = false) {
   assert.match(adopt(), /^ALREADY-ADOPTED /);
   assert.equal(native('audit', '--json'), journal, 'repeat adoption must not append a canonical event');
   assert.deepEqual(fs.readFileSync(file), stamped);
-  assert.equal(JSON.parse(native('status', '--json')).revision, after.revision);
+  assert.equal(nativeJson('status', '--json').revision, after.revision);
   assert.match(ready(), /^READY /);
   gate(0, 'write'); gate(); gate(0, 'gate', base);
   // Execute the quoted commands printed in the docs as argument arrays: no shell dependency.

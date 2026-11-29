@@ -113,15 +113,18 @@ function fixture(t, mode) {
   const pj = path.join(root, '.kbd-orchestrator', 'project.json');
   const wp = path.join(root, '.kbd-orchestrator', 'current-waypoint.json');
   if (mode === 'runtime') {
-    const initial = JSON.parse(success(cli('status', '--json'), 'register isolated fixture').stdout);
-    assert.ok(initial.runtimePath.startsWith(data + path.sep), 'runtime storage must remain inside fixture');
+    // Reading status never registers a checkout: the first typed mutation does (CLI 1.15 and later).
+    const initial = JSON.parse(success(cli('status', '--json'), 'read uninitialized fixture').stdout);
+    assert.equal(initial.runtimeInitialized, false, 'a fresh fixture must start uninitialized');
+    assert.equal(fs.existsSync(path.join(root, '.prometheus', 'project.json')), false, 'reading status must not register the fixture');
+    success(cli('phase', 'create', '--command-id', 'fixture-create', '--id', 'old-phase', '--title', 'Old phase'), 'initialize real runtime');
+    assert.ok(fs.readdirSync(data).length > 0, 'runtime storage must remain inside fixture');
     const registry = JSON.parse(success(cli('projects', '--json'), 'read fixture registration').stdout);
     const registeredPaths = Object.keys(registry.replicas);
     assert.equal(registeredPaths.length, 1, 'private registry must contain only this fixture');
     assert.equal(fs.realpathSync(registeredPaths[0]), fs.realpathSync(root), 'CLI project discovery must stop at the fixture');
     const fixtureProjectId = read(path.join(root, '.prometheus', 'project.json')).projectId;
     assert.equal(registry.replicas[registeredPaths[0]].projectId, fixtureProjectId);
-    success(cli('phase', 'create', '--command-id', 'fixture-create', '--id', 'old-phase', '--title', 'Old phase'), 'initialize real runtime');
     success(cli('phase', 'activate', '--command-id', 'fixture-activate', '--id', 'old-phase', '--exact-next-work', '/kbd-assess old-phase'), 'activate fixture phase');
     const state = JSON.parse(success(cli('status', '--json'), 'confirm initialized fixture identity').stdout);
     assert.equal(state.projectId, fixtureProjectId, 'canonical state must belong to fixture project');

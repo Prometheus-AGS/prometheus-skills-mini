@@ -20,7 +20,13 @@
 ## 3. Deliver and read back
 
 - [x] 3.1 Validate and archive OpenSpec after verified outcomes. Reconcile current release metadata and latest tag, prepare the next minor version and repeat release-specific local checks against the versioned artifact. Preserve unrelated changes.
-- [ ] 3.2 Review, push and merge the qualified changes. Publish Mini's version tag, platform binaries, checksums and catalogued service images. Verify release and registry identities against merged main.
-- [ ] 3.3 Comment on each issue with its own durable evidence and PR. Close only demonstrated issues, verify GitHub states and fast-forward the existing main checkout.
+- [x] 3.2 Review, push and merge the qualified changes. Publish Mini's version tag, platform binaries, checksums and catalogued service images. Verify release and registry identities against merged main.
+- [x] 3.3 Comment on each issue with its own durable evidence and PR. Close only demonstrated issues, verify GitHub states and fast-forward the existing main checkout.
 
 The 2026-11-30 owner decision moves full #62 acceptance and Windows execution out of this release. Their original obligations are recorded in deferred-62.md and qualification-63.md.
+
+## Publication readback
+
+[PR #110](https://github.com/Prometheus-AGS/prometheus-skills-mini/pull/110) merged at `bde77bc33d26a0bfba0298ec5d8110d5f2ce8456`. The [Mini v1.22.0 release](https://github.com/Prometheus-AGS/prometheus-skills-mini/releases/tag/v1.22.0) points to that commit. All 24 native asset digests matched the published checksums. Anonymous GHCR reads returned HTTP 200 for both version-tagged image indexes. The Linux AMD64 and ARM64 platform descriptors matched the [release image inventory](https://github.com/Prometheus-AGS/prometheus-skills-mini/releases/download/v1.22.0/service-images.json), SHA-256 `a8969645c52619670f6762e0548fe2c6705467f2946cd4b13638c1b94f4367d5`.
+
+GitHub recorded the verified outcomes on [#109](https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/109#issuecomment-7299721492) and [#69](https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/69#issuecomment-7299721919). Both issues closed. [#62](https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/62) remains open for the deferred work.

@@ -26,6 +26,7 @@ import {
   repoRelative,
   validateAdoptedContract,
 } from './adopted-contract.mjs';
+import { readScenarioReadiness } from './scenario-readiness.mjs';
 import { readDisposition } from './phase-disposition.mjs';
 import { findKbdRoot, readCanonicalStatus } from './contract-adopt.mjs';
 import { specDeltaDigest } from './spec-delta-digest.mjs';
@@ -104,6 +105,15 @@ export function phaseReadiness(ctx = {}) {
         'through a signed amendment (kbd-contract-adopt.mjs --supersedes --amendment --signature)\n',
       stderr: '',
     };
+  }
+  // Plan → Execute needs a compatible writer for the adopted mode. Open
+  // behavioral obligations are expected here; the writer selects them at dispatch.
+  if (Object.hasOwn(contract, 'scenarioAdmission') || disposition.json?.binding?.scenarioAdmission != null) {
+    if (!boundDigest || ctx.statusFile || ctx.dispositionFile) {
+      return { status: 2, stdout: 'BLOCKED missing=live-bound-scenario-writer\n', stderr: '' };
+    }
+    const result = readScenarioReadiness({ root: root ?? cwd, phase, contractDigest: boundDigest, spawn: ctx.spawn });
+    if (result.status !== 0) return { status: 2, stdout: '', stderr: result.stderr + '\n' };
   }
   const latest = boundDigest ? { digest: currentDigest } : latestAdoption(statusJson, rel);
   if (latest === 'ambiguous') {

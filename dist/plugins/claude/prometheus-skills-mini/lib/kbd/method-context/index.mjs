@@ -77,15 +77,19 @@ export function unacknowledgedPolicyConflicts(phaseDirectoryAbsolute) {
  */
 export function phaseMethodReferences(root, phaseDirectoryAbsolute) {
   const directory = posix(path.relative(root, phaseDirectoryAbsolute));
-  const references = [INDEX_MARKDOWN, INDEX_JSON, 'adopted-contract.json'].map((name) => fileReference(root, `${directory}/${name}`));
+  const references = [INDEX_MARKDOWN, INDEX_JSON].map((name) => fileReference(root, `${directory}/${name}`));
+  let contractPath = `${directory}/adopted-contract.json`;
   const indexFile = path.join(phaseDirectoryAbsolute, INDEX_JSON);
   if (existsSync(indexFile)) {
     try {
-      const listed = JSON.parse(readFileSync(indexFile, 'utf8')).references;
+      const index = JSON.parse(readFileSync(indexFile, 'utf8'));
+      if (safeReferencePath(index.contract?.path)) contractPath = index.contract.path;
+      const listed = index.references;
       for (const item of Array.isArray(listed) ? listed : []) {
         if (safeReferencePath(item?.path)) references.push(fileReference(root, item.path));
       }
     } catch { /* an unreadable index stays an explicit hashed reference above */ }
   }
+  references.push(fileReference(root, contractPath));
   return references.filter((item, index) => references.findIndex((other) => other.path === item.path) === index);
 }

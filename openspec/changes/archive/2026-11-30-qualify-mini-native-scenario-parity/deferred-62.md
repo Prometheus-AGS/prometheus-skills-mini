@@ -1,0 +1,5 @@
+# Open successor for #62
+
+On 2026-11-30 the owner selected independent Mini delivery and explicitly kept [#62](https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/62) open. Full v1.21.0 accepts operator-submitted cumulative consumption at close. Its contract does not represent an adopted protected reserve, a pre-action allocation, or aggregation of parallel child intervals. Mini cannot enforce those as shared decisions without a change to the signed native contract. The owner deferred Windows execution separately.
+
+The successor retains the two-claim/two-configuration matrix, evaluator variants, authoritative endpoint reacquisition, dirty inputs, diagnosis, rejected 270/240 allocation, protected 75-unit reserve, parallel child accounting, extension continuity, absent optional services, mandatory capability negotiation, elicitation and exit-adapter fixtures, and attributable token telemetry. Native scenario freshness and receipt reuse demonstrated for #109 cover only the specific cases recorded in that report. They do not close #62. Local experimental telemetry work is excluded from the Mini release.

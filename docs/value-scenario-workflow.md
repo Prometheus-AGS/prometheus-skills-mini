@@ -51,7 +51,17 @@ evaluator treats only `PASS` and `FAIL` entries as decided; `BLOCKED` and
 
 ## Closure
 
-Evidence goes to the existing `boundary-results.json` consumed by
+For a contract adopting `scenarioAdmission`, use the enrolled harness to
+capture the positive observation and required control. Submit the checker gate
+receipt through the Mini item adapter and read back native readiness. Full's
+[disposable UAR example](https://github.com/Prometheus-AGS/prometheus-skill-system/blob/v1.21.0/openspec/changes/archive/2026-11-30-admit-kbd-scenario-evidence/verification.md)
+shows why the control matters. Changing the expected run left the client-turn
+check unresolved. A signed repair retained the original positive chat receipt,
+kept the run and saved chat fixed, and started one comparison with a different
+expected turn. The historical PASS was comparison data. For the procedure, see
+[the Mini boundary reference](../skills/kbd-process-orchestrator/references/boundaries.md#working-one-open-item-at-a-time).
+
+For a legacy contract, evidence goes to the existing `boundary-results.json` consumed by
 `scripts/kbd-phase-close-eval.mjs`. Reports keep authored implementation,
 measured acceptance, demonstrated runtime value, unresolved gaps and release
 authority separate. Unsupported closure vocabulary stays refused.

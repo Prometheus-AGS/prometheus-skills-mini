@@ -1,0 +1,37 @@
+{
+  "rawReportSha256": "25b7af3434497b938d6a6f23dd7fb9597b928679be5872b7ebf129281fd3f81d",
+  "versions": {
+    "mini": "1.22.0",
+    "native": "024c5ade8bb74696b0ada90f24cd4b7493ab66173337a0e16ca7c58e120f4566",
+    "legacy": "788bc4a8979530a3b700bb1e08ac3edb83276cb169ab9b4c4da8f1f031abe785",
+    "corpus": "c70e8e3ff7ff6d6afeabc9c3dd25e677cbd9ecf9ffedce1dfe81e7d97d77cfc5",
+    "full": "b15f1aa57e7cb9b2006bf8c75c6dab6bcab3d994"
+  },
+  "suites": {
+    "continuity": {
+      "status": "PASS",
+      "cases": 9,
+      "exit": 0
+    },
+    "proof": {
+      "status": "PASS",
+      "cases": 13,
+      "exit": 0
+    },
+    "concurrency": {
+      "status": "PASS",
+      "cases": 9,
+      "exit": 0
+    }
+  },
+  "mixedVersion": {
+    "exit": 0,
+    "adopterExit": 5,
+    "bound": false,
+    "journalEventsAdded": 0,
+    "reason": "native readiness unavailable"
+  },
+  "concurrentCloseTerminalEvents": 1,
+  "freshReaderEventsAdded": 0,
+  "freshReaderStartsAdded": 0
+}

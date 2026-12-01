@@ -142,6 +142,28 @@ function safetyDefects(contract, ids) {
   });
 }
 
+/** Packet references can be checked offline; the writer verifies the enrolled principals and snapshot. */
+function admissionDefects(policy, scenarios, byId) {
+  const rules = policy?.scenarios;
+  if (policy?.version !== 1 || !rules || typeof rules !== 'object' || Array.isArray(rules)) {
+    return ['scenario-admission: expected a version 1 admission policy with a scenario map'];
+  }
+  const ids = new Set(scenarios.map((scenario) => scenario.id));
+  const defects = Object.keys(rules).filter((id) => !ids.has(id))
+    .map((id) => `scenario-admission: ${id}: outside adopted scenario inventory`);
+  for (const scenario of scenarios) {
+    const rule = rules[scenario.id];
+    const checker = byId.get(rule?.checker?.commandRef);
+    if (checker?.kind !== 'scenario' || !Array.isArray(checker.scenarioIds) || !checker.scenarioIds.includes(scenario.id)) {
+      defects.push(`scenario-admission: ${scenario.id}: checker must reference its adopted scenario command`);
+    }
+    if (!rule?.controlCommandRef || rule.controlCommandRef !== scenario.negativeControl?.commandRef) {
+      defects.push(`scenario-admission: ${scenario.id}: control must match its adopted negative control`);
+    }
+  }
+  return defects;
+}
+
 function versionTwoDefects(contract, scenarios, context) {
   const commands = Array.isArray(contract.boundaryPacket?.commands) ? contract.boundaryPacket.commands : [];
   const byId = new Map(commands.map((c) => [c?.id, c]));
@@ -151,6 +173,9 @@ function versionTwoDefects(contract, scenarios, context) {
   ];
   if (JSON.stringify(contract.statusVocabulary) !== JSON.stringify(VERDICTS)) {
     defects.push(`status-vocabulary: must be exactly ${JSON.stringify(VERDICTS)}`);
+  }
+  if (Object.hasOwn(contract, 'scenarioAdmission')) {
+    defects.push(...admissionDefects(contract.scenarioAdmission, scenarios, byId));
   }
   defects.push(...packetDefects(commands), ...scopeDefects(contract, scenarios));
   for (const s of scenarios) defects.push(...scenarioDefects(s, commands, byId));
@@ -175,6 +200,9 @@ export function lintContract(contract, context = {}) {
   const scenarios = Array.isArray(contract?.scenarioMatrix) ? contract.scenarioMatrix : [];
   const defects = scenarios.filter((s) => !SCENARIO_ID.test(s?.id ?? ''))
     .map((s) => `scenario-id: ${s?.id ?? '<missing>'} does not match ${SCENARIO_ID}`);
+  if (contract && Object.hasOwn(contract, 'scenarioAdmission') && contract.contractVersion !== '2') {
+    defects.push('scenario-admission: opt-in requires contract version 2');
+  }
   if (contract?.contractVersion === '2' || context.requireOwners) {
     defects.push(...ownerTaskDefects(contract, scenarios, context.status));
   }

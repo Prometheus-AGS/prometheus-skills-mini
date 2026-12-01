@@ -5,6 +5,10 @@ All notable changes to prometheus-skills-mini are recorded here. The format foll
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Earlier releases are
 recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
+## [1.23.0] - 2026-12-01
+
+- Native CLI 1.19.0 uses the same Full 1.23.0 receipt and closure implementation. Mini mirrors the scoped admission flow and does not add a Lean runtime or inference dependency.
+
 ## [1.22.0] - 2026-11-30
 
 - Mini builds `prometheus` CLI 1.18.0 from the [Full 1.22.0 source revision](https://github.com/Prometheus-AGS/prometheus-skill-system/commit/96a07b4b41343fc1c613bbeed17531df751f85f4). The signed journal supports scoped evidence admission, readiness, and closure. After a focused prerequisite fails during setup, the operator can authorize one corrected packet when an independent verifier establishes that the runner settled before physical work started. Replay preserves both attempts.

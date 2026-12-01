@@ -58,3 +58,18 @@ Full behavior, the paired full/mini scenario matrix (RC-01…RC-08), evidence bi
 deferred successor requirements (the #59 M1–M6 addendum), and install/rollback notes
 live in the repository document
 [docs/phase-completion-contract.md](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/docs/phase-completion-contract.md).
+
+## Record one scenario at a time
+
+Mini 1.23.0 uses the same native receipt and readiness rules as Full.
+An accepted receipt resolves only its named scenario at its current
+attempt. Use `prometheus kbd phase readiness --id phase-id --json` to
+find outstanding items, resolve them separately, and close only through
+the normal authorized path. Recheck a previously resolved item only if
+its evidence has become stale. A successful item record is not a phase
+certification.
+
+Lean 4 checks narrow predicates extracted from the shared Rust source.
+It is not required to install or use Mini, and does not replace VLBV in
+your actual harness. Install Mini in its own supported location rather
+than over Full.

@@ -30,6 +30,10 @@ const PRESERVE = [
 ];
 
 function readContract(root, contractPath, blockers) {
+  if (!safeReferencePath(contractPath)) {
+    blockers.push('adopted contract path missing or unsafe');
+    return { reference: { path: null, observation: 'unreadable', sha256: null }, contract: null, digest: null };
+  }
   const reference = fileReference(root, contractPath);
   if (reference.observation !== 'observed') {
     blockers.push('adopted contract unavailable');
@@ -173,8 +177,9 @@ export function discoverMethodContext({ project = process.cwd(), phase, status =
   const { phaseId, directory } = resolveTarget(root, { state, phase, fallbackPhasePath });
   const relativeDirectory = posix(path.relative(root, directory));
   const blockers = [];
-  const { reference, contract, digest } = readContract(root, `${relativeDirectory}/adopted-contract.json`, blockers);
   const binding = disposition?.binding ?? null;
+  const contractPath = binding ? binding.contractPath : `${relativeDirectory}/adopted-contract.json`;
+  const { reference, contract, digest } = readContract(root, contractPath, blockers);
   checkBinding({ contract, digest, state, phaseId, binding }, blockers);
 
   const selected = currentSelection({ state, phaseId, digest }, blockers);

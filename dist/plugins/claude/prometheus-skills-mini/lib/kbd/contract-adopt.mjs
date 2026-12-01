@@ -172,6 +172,27 @@ export function adoptContract(contractPath, ctx = {}) {
   const disposition = readDisposition({ root, phase: phaseId, dispositionFile: ctx.dispositionFile, spawn: ctx.spawn });
   if (disposition.status !== 0) return fail(disposition.stderr, 1);
   const binding = disposition.json.binding ?? null;
+  const scenarioMode = Object.hasOwn(contract, 'scenarioAdmission');
+  if (scenarioMode) {
+    if (ctx.decisionSink || ctx.dispositionFile || ctx.statusFile) {
+      return fail('scenario-admission: adoption requires the live native writer and canonical readback', 5);
+    }
+    // An older writer accepts bind-contract but silently drops the new policy. Probe its
+    // read-only native readiness before creating a snapshot or recording a binding.
+    const probe = runPhaseCommand({ root, args: ['readiness', '--id', phaseId, '--json'], spawn: ctx.spawn });
+    let view;
+    if (probe.status === 0) {
+      try { view = JSON.parse(probe.stdout); } catch { /* handled as an incompatible response below */ }
+    }
+    if (!view || view.phaseId !== phaseId || !Number.isSafeInteger(view.revision)
+        || !['legacy', 'scenario-admission'].includes(view.mode)) {
+      return fail(`scenario-admission: native readiness unavailable; use Mini's Full v1.22.0-compatible prometheus binary. ${probe.stderr.trim()}`, 5);
+    }
+    if (binding && (view.mode !== 'scenario-admission' || view.contractDigest !== binding.contractDigest
+        || binding.scenarioAdmission?.version !== 1)) {
+      return fail('scenario-admission: existing binding does not match native readiness; use a fresh opted-in phase or reread the binding', 5);
+    }
+  }
   // The snapshot is content-addressed and immutable. Runtimes up to full pack 1.17 read it beside the
   // contract; 1.18 and later read it from the phase's canonical projection directory, which differs
   // for a nested phase (phases/<parent>/children/<slug>). Both locations hold the same bytes. The
@@ -252,6 +273,13 @@ export function adoptContract(contractPath, ctx = {}) {
     : runPhaseCommand({ root, args: bindArgs, spawn: ctx.spawn });
   if (bound.status !== 0) {
     return fail(`canonical binding refused (exit ${bound.status}): ${bound.stdout}${bound.stderr}`.trim(), bound.status === 7 ? 4 : 5);
+  }
+  if (scenarioMode) {
+    const confirmed = readDisposition({ root, phase: phaseId, spawn: ctx.spawn });
+    const persisted = confirmed.json?.binding;
+    if (persisted?.contractDigest !== digest || persisted.scenarioAdmission?.version !== 1) {
+      return fail('scenario-admission: native binding readback did not confirm the adopted digest and policy; inspect the phase before retrying', 5);
+    }
   }
   if (legacyMatch) {
     return {

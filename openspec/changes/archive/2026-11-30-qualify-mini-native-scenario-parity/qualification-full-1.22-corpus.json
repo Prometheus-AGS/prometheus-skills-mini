@@ -1,0 +1,413 @@
+{
+  "summary": {
+    "versions": {
+      "mini": "1.22.0",
+      "native": "4abc75424a3f12591e6085217e9be42469d1e5de3fddba1808613ce0c4e286be",
+      "legacy": "788bc4a8979530a3b700bb1e08ac3edb83276cb169ab9b4c4da8f1f031abe785",
+      "corpus": "c70e8e3ff7ff6d6afeabc9c3dd25e677cbd9ecf9ffedce1dfe81e7d97d77cfc5",
+      "full": "96a07b4b41343fc1c613bbeed17531df751f85f4"
+    },
+    "results": {
+      "continuity": {
+        "exit": 0,
+        "error": null
+      },
+      "proof": {
+        "exit": 0,
+        "error": null
+      },
+      "concurrency": {
+        "exit": 0,
+        "error": null
+      },
+      "mixedVersion": {
+        "exit": 0,
+        "adopterExit": 5,
+        "bound": false,
+        "journalEventsAdded": 0,
+        "reason": "native readiness unavailable"
+      }
+    }
+  },
+  "continuity": {
+    "schema": "kbd.scenario-continuity-proof/v1",
+    "status": "PASS",
+    "candidateSha256": "4abc75424a3f12591e6085217e9be42469d1e5de3fddba1808613ce0c4e286be",
+    "cases": [
+      {
+        "id": "RECEIPT-EXACT",
+        "revision": 22,
+        "reasons": [],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5",
+          "B-001": "818f0b627569947e83ca241b4161fdd2345b7fea9d6f765ccc09cc211c1d0981"
+        },
+        "originalEventId": "63f141dc-aa93-4f18-bbb8-1e34cbe9e1fc",
+        "laterEventId": "7155dd1f-8b03-4336-87bd-b17d481160fc"
+      },
+      {
+        "id": "DEP-LOCAL",
+        "revision": 22,
+        "reasons": [
+          [
+            "B-001",
+            "dependency-changed"
+          ]
+        ],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5"
+        },
+        "changedPath": "B-001.json",
+        "invalidationRevision": 25,
+        "restoration": {
+          "exit": 0,
+          "reason": null,
+          "view": {
+            "phaseId": "closure-phase",
+            "contractDigest": "0f58a8292a8ba49d51f955f195f8a215e470d73979b7548570c29a19f98081c7",
+            "revision": 26,
+            "unresolvedIds": [],
+            "blockers": [],
+            "acceptedReceipts": {
+              "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5",
+              "B-001": "818f0b627569947e83ca241b4161fdd2345b7fea9d6f765ccc09cc211c1d0981"
+            },
+            "selectedId": null,
+            "nextAction": "close",
+            "gateReasons": [],
+            "terminal": null,
+            "mode": "scenario-admission",
+            "commandId": "scenario:b53ef8270ec2598961b6c94ca83a8730bb13076bd7765e0889959cb85b2c5951",
+            "committedRevision": 26,
+            "duplicate": false
+          }
+        }
+      },
+      {
+        "id": "DEP-SHARED",
+        "revision": 22,
+        "reasons": [
+          [
+            "A-001",
+            "dependency-changed"
+          ],
+          [
+            "B-001",
+            "dependency-changed"
+          ]
+        ],
+        "acceptedReceipts": {},
+        "changedPath": "shared.json"
+      },
+      {
+        "id": "ENV-SHARED",
+        "revision": 22,
+        "reasons": [
+          [
+            "A-001",
+            "dependency-changed"
+          ],
+          [
+            "B-001",
+            "dependency-changed"
+          ]
+        ],
+        "acceptedReceipts": {},
+        "changedPath": "environment.json"
+      },
+      {
+        "id": "IMPACT-UNKNOWN",
+        "revision": 22,
+        "reasons": [
+          [
+            "B-001",
+            "dependency-impact-unknown"
+          ]
+        ],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5"
+        },
+        "changedPath": "B-001.json"
+      },
+      {
+        "id": "RECEIPT-ATTEMPT",
+        "revision": 22,
+        "reasons": [],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5",
+          "B-001": "818f0b627569947e83ca241b4161fdd2345b7fea9d6f765ccc09cc211c1d0981"
+        },
+        "requestedScenario": "A-001",
+        "suppliedReceipt": "818f0b627569947e83ca241b4161fdd2345b7fea9d6f765ccc09cc211c1d0981"
+      },
+      {
+        "id": "RECEIPT-LINEAGE",
+        "revision": 24,
+        "reasons": [],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5",
+          "B-001": "818f0b627569947e83ca241b4161fdd2345b7fea9d6f765ccc09cc211c1d0981"
+        },
+        "unscopedEventId": "05011787-26ef-441a-9cab-b671956251a9"
+      },
+      {
+        "id": "REQUIREMENT-AMENDED",
+        "revision": 28,
+        "reasons": [
+          [
+            "B-001",
+            "adopted-requirement-changed"
+          ]
+        ],
+        "acceptedReceipts": {
+          "A-001": "0c23dd4d988e4b9f59b309ea662e2409169cb72cbd705f18a106b0009f00b2b5"
+        }
+      },
+      {
+        "id": "RECEIPT-CANDIDATE",
+        "revision": 22,
+        "reasons": [
+          [
+            "B-001",
+            "candidate-mismatch"
+          ]
+        ],
+        "acceptedReceipts": {
+          "A-001": "aeb7c331c004843816db2de7de2a837b594e8955fc7dd30c58af183010c8b6d5"
+        },
+        "checkerEventId": "eb15074b-b0c6-4bc1-8404-ebb7b45e85c6",
+        "controlEventId": "25ad7c50-be01-4d89-815a-197d869547ba",
+        "decisionEventId": "89fc0190-e030-439b-8f22-351e220390b2"
+      }
+    ],
+    "disagreements": []
+  },
+  "proof": {
+    "schema": "kbd.scenario-proof/v1",
+    "binarySha256": "4abc75424a3f12591e6085217e9be42469d1e5de3fddba1808613ce0c4e286be",
+    "cases": {
+      "missing-predicate": {
+        "receiptId": "e23e1769aacda51148822eb293f7169ca9928462803b4e4958a1481ef7948d84",
+        "reasonCode": "user-outcome-unproven",
+        "exitCode": 0
+      },
+      "editable-pass": {
+        "reasonCode": "user-outcome-unproven",
+        "receiptId": "e23e1769aacda51148822eb293f7169ca9928462803b4e4958a1481ef7948d84"
+      },
+      "modified-capture": {
+        "reasonCode": "user-outcome-unproven",
+        "signedCaptureSha256": "14773dc6f417597ac52c87faaedf026335bfc8e73eb04445c7490f3794b79936",
+        "editableSha256": "40b14ef285056d31bf69d80b8ff0faaff458453fc4dfd6f692e872fd92a88474"
+      },
+      "narrative-parity": {
+        "reasonCode": "user-outcome-unproven",
+        "receiptId": "e23e1769aacda51148822eb293f7169ca9928462803b4e4958a1481ef7948d84",
+        "extraDispatches": 0
+      },
+      "empty-capture": {
+        "reasonCode": "missing-checker-observation",
+        "receiptId": "fa42469530d2a04b68c85d65f9d58ce76f0b53f31ecf10081545d19367ee19a5",
+        "capturedBytes": 0
+      },
+      "failed-control": {
+        "reasonCode": "control-outcome-failed",
+        "receiptId": "a5862dfae52e232834f256453931aca7073b2883d8f9e418d1f301d5eb25f76a",
+        "controlExit": 0
+      },
+      "missing-reviewer": {
+        "reasonCode": "reviewer-judgment-required",
+        "owner": "ed25519:5582d14bf501f2692c4d784a037e5ebae219c168b20b1d89c67ff3cc63df74f7",
+        "receiptId": "4866040c4b771038c524ee25e70e2f27d17bc924f935ad6ac5b09d471f10076e"
+      },
+      "wrong-reviewer": {
+        "refused": true,
+        "receiptId": "4866040c4b771038c524ee25e70e2f27d17bc924f935ad6ac5b09d471f10076e"
+      },
+      "tampered-judgment": {
+        "reasonCode": "reviewer-judgment-unverified",
+        "receiptId": "4866040c4b771038c524ee25e70e2f27d17bc924f935ad6ac5b09d471f10076e"
+      },
+      "valid-judgment": {
+        "accepted": true,
+        "receiptId": "4866040c4b771038c524ee25e70e2f27d17bc924f935ad6ac5b09d471f10076e",
+        "reviewerKeyId": "ed25519:5582d14bf501f2692c4d784a037e5ebae219c168b20b1d89c67ff3cc63df74f7"
+      },
+      "wrong-checker": {
+        "extraDispatches": 0,
+        "refused": true
+      },
+      "unauthorized-amendments": {
+        "rejected": [
+          "predicate",
+          "checker",
+          "inventory"
+        ],
+        "contractDigest": "1275686000055fb2095425e1a6ce1e78b57d95236acb4287fada54e8beac051b"
+      },
+      "interrupted-checker": {
+        "reasonCode": "checker-unsettled",
+        "receiptId": "e20a3de106c9b6a1bc3c7b7f418a6c021937313d62a6a0339600c3b8445fc70f",
+        "settlements": 0
+      }
+    },
+    "projectId": "95e074f1-bf9a-4916-9f3d-223fbc936586",
+    "phase": "closure-phase",
+    "externalStarts": [
+      {
+        "mode": "missing",
+        "role": "case",
+        "pid": 16919
+      },
+      {
+        "mode": "missing",
+        "role": "control",
+        "pid": 17643
+      },
+      {
+        "mode": "empty",
+        "role": "case",
+        "pid": 18634
+      },
+      {
+        "mode": "empty",
+        "role": "control",
+        "pid": 19541
+      },
+      {
+        "mode": "control",
+        "role": "case",
+        "pid": 20545
+      },
+      {
+        "mode": "control",
+        "role": "control",
+        "pid": 21154
+      },
+      {
+        "mode": "reviewer",
+        "role": "case",
+        "pid": 22113
+      },
+      {
+        "mode": "reviewer",
+        "role": "control",
+        "pid": 24498
+      },
+      {
+        "mode": "interrupted",
+        "role": "case",
+        "pid": 26707
+      }
+    ],
+    "acceptedReceipts": {
+      "PROOF-004": "4866040c4b771038c524ee25e70e2f27d17bc924f935ad6ac5b09d471f10076e"
+    },
+    "status": "PASS"
+  },
+  "concurrency": {
+    "status": "PASS",
+    "candidateSha256": "4abc75424a3f12591e6085217e9be42469d1e5de3fddba1808613ce0c4e286be",
+    "membershipSha256": "cb86960ae2a966474a2b0ae6be2ff1d099305f515ca85dffa7da68dec684c50c",
+    "starts": [
+      {
+        "id": "A-001",
+        "kind": "positive",
+        "pid": 30634
+      },
+      {
+        "id": "A-001",
+        "kind": "control",
+        "pid": 31904
+      },
+      {
+        "id": "B-001",
+        "kind": "positive",
+        "pid": 32673
+      },
+      {
+        "id": "B-001",
+        "kind": "control",
+        "pid": 33847
+      }
+    ],
+    "cases": {
+      "handoff-refusal": {
+        "startsAdded": 0,
+        "eventsAdded": 0,
+        "reasons": [
+          "unattempted",
+          "unattempted"
+        ],
+        "owner": "operator"
+      },
+      "priority-tie": {
+        "selectedId": "A-001",
+        "eventsAdded": 0,
+        "order": [
+          "A-001",
+          "B-001"
+        ]
+      },
+      "competing-admissions": {
+        "admissionEventsAdded": 1,
+        "duplicateResponses": 1,
+        "acceptedReceiptUnchanged": true,
+        "receipt": "7f2fd904926c6d32b326bbcb9dbbd8144b6fd544bf13f88f8f42095bd42781fa",
+        "duplicate": [
+          true,
+          false
+        ]
+      },
+      "stale-conflicting-admission": {
+        "refused": true,
+        "eventsAdded": 0,
+        "reasonCode": "stale-readiness",
+        "acceptedReceiptUnchanged": true
+      },
+      "read-close-race": {
+        "refused": true,
+        "affectedIdsReturned": true,
+        "reasonCode": "dependency-changed",
+        "affectedIds": [
+          "B-001"
+        ],
+        "gateReasons": [
+          "open-run-blocker"
+        ],
+        "terminalEvents": 0
+      },
+      "competing-closes": {
+        "terminalEvents": 1,
+        "pids": [
+          34564,
+          34565
+        ],
+        "eventId": "049c4081-74c5-4a61-a8f8-7f468b6dd7a6"
+      },
+      "ambiguous-response": {
+        "sameClosureKey": true,
+        "acceptedReceiptUnchanged": true,
+        "terminalEvents": 1,
+        "discardedResponses": 2,
+        "closureKey": "3a78846fc3515b756733cc2be47379ffc58ab1a7065bfb661d8080ad079f1fbf"
+      },
+      "conflicting-close-replay": {
+        "terminalEvents": 1,
+        "refused": true,
+        "reasonCode": "conflicting-close-replay",
+        "eventsAdded": 0
+      },
+      "restart-read-only": {
+        "eventsAdded": 0,
+        "startsAdded": 0,
+        "sameNormalizedState": true,
+        "acceptedReceipts": {
+          "A-001": "7f2fd904926c6d32b326bbcb9dbbd8144b6fd544bf13f88f8f42095bd42781fa",
+          "B-001": "3da913be938271bdcb90b475c99ea2c3229a051fb34468e279ba99de133a941a"
+        },
+        "terminalEventId": "049c4081-74c5-4a61-a8f8-7f468b6dd7a6"
+      }
+    }
+  }
+}

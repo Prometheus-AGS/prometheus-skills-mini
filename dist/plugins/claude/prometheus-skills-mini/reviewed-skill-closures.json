@@ -112,7 +112,7 @@
     },
     {
       "path": "lib/kbd/boundary-authorize.mjs",
-      "sha256": "sha256:46043a582e84f4f0ed6205601562a1d129e0ff1ab5e128cfe5a05bb78c7afb52"
+      "sha256": "sha256:dd5ad0699e5e54eb89cf7393ffcc80f82dde3508534d0bc6fefc4e2c89e4a23e"
     },
     {
       "path": "lib/kbd/closure-packet/index.mjs",
@@ -128,11 +128,15 @@
     },
     {
       "path": "lib/kbd/contract-adopt.mjs",
-      "sha256": "sha256:6d8f622e794fad3a34d706a59885c5e920ce5eb8b6243aadb6960a9c8fdb5574"
+      "sha256": "sha256:86980b94fe58038186fa60616949df4ce0a90982bb61b9eab3579842ebc1fde7"
     },
     {
       "path": "lib/kbd/contract-lint.mjs",
-      "sha256": "sha256:4ac88a19e728bebd055e53f80da068de8759e899a8dfdad457a2e1ab8ff1384f"
+      "sha256": "sha256:dbc6366fdd14845b9e3bf83a5fc4237fe7cbcf140d9c824c609f24f1d1b9cc03"
+    },
+    {
+      "path": "lib/kbd/focused-item.mjs",
+      "sha256": "sha256:b530d0f1873440ccd2d00a9f078ba382e0d1f7b70f521ee9f456c638cbaa4dc6"
     },
     {
       "path": "lib/kbd/handoff/checks.mjs",
@@ -156,7 +160,7 @@
     },
     {
       "path": "lib/kbd/handoff/state.mjs",
-      "sha256": "sha256:c9e3a5e86b72168f516667fb4a4d46225b36fe0a60d1ae0c7b2e9a225338fbdc"
+      "sha256": "sha256:4b923010f0788e67c6caf6c0d066d58141984726132bad535b8bcaf4977245b3"
     },
     {
       "path": "lib/kbd/harness-profiles.mjs",
@@ -171,6 +175,14 @@
       "sha256": "sha256:94c40e780bbf2b9470984b24b7cc93f19874957b0d9486b4471de7b57955fe3f"
     },
     {
+      "path": "lib/kbd/item-context.mjs",
+      "sha256": "sha256:32e774234db40eed29f57d4b29d0c9fa030d620fbb10af06649684b72fb80539"
+    },
+    {
+      "path": "lib/kbd/item-contract.mjs",
+      "sha256": "sha256:e73135e8427cf8693fa33a6dfbe9878a105475d425d1fa505e27e1e55482c60a"
+    },
+    {
       "path": "lib/kbd/lifecycle-hooks.json",
       "sha256": "sha256:942e85460c4bd7901c5e979bf6058b9f8e8ee0a004abe91d0695795484ffbf9c"
     },
@@ -180,11 +192,11 @@
     },
     {
       "path": "lib/kbd/method-context/discover.mjs",
-      "sha256": "sha256:bbfbc8bb9696118420888b942a8e8bacd63b1f764bc4d54b6786a1c499469be7"
+      "sha256": "sha256:5e61902667695c70bf08f980a0d91bf387d03a4ec1f3faa41ca2e5c1286458a7"
     },
     {
       "path": "lib/kbd/method-context/index.mjs",
-      "sha256": "sha256:834773d22aa58eff2a0e03a093aa6928ac38b05a3d63ea7ba50be108b9d3cbfe"
+      "sha256": "sha256:9aed98701fe2f063f94dc6a7a1e206d25f9efa217669983456466da2439f9609"
     },
     {
       "path": "lib/kbd/method-context/paths.mjs",
@@ -200,7 +212,7 @@
     },
     {
       "path": "lib/kbd/phase-close-eval.mjs",
-      "sha256": "sha256:f500612c0f2e0f1fec8dd858cbf5a300137a733964163dc3a15a51e56c19592e"
+      "sha256": "sha256:6195e73a285246dbba2d51ce5783909ca225a30eb95227421b81d1ff70037134"
     },
     {
       "path": "lib/kbd/phase-disposition.mjs",
@@ -208,7 +220,7 @@
     },
     {
       "path": "lib/kbd/phase-readiness.mjs",
-      "sha256": "sha256:80c4908a1d84e96dae16eb12ff65f49383764c71e4e7fa19fb3bf5e4c4bf7732"
+      "sha256": "sha256:3a2aaaeb7af85d7679f8a7ee000319cda44b15d072ad45c6fa34e07ec29db661"
     },
     {
       "path": "lib/kbd/progress.mjs",
@@ -247,6 +259,10 @@
       "sha256": "sha256:abb220bbe47725add91928d218beabe7ff9c3200982b689e1e776e4874b77e03"
     },
     {
+      "path": "lib/kbd/scenario-readiness.mjs",
+      "sha256": "sha256:4df904270bbfa03c1177cc058e432a73e255e13efe61d5b640dec0201489db16"
+    },
+    {
       "path": "lib/kbd/spec-backend.mjs",
       "sha256": "sha256:4e53d6828b3815a0686cabfd4ac951a95888f499b6a49891801aa0947536df8f"
     },
@@ -268,7 +284,7 @@
     },
     {
       "path": "lib/kbd/worklist.mjs",
-      "sha256": "sha256:250623382173ee728fa602f56462ac60b87daacd29c741a8c8f75e62a84e2158"
+      "sha256": "sha256:7b323efbc7a49331dcbf74bb80c5132ac382513ce0a591eec3f4758d68920a9a"
     },
     {
       "path": "lib/learning/envelope.mjs",
@@ -380,7 +396,7 @@
     },
     {
       "path": "scripts/kbd-item-run.mjs",
-      "sha256": "sha256:39b5390c9dbe8e61649a34179eb185b2a7b84981eaf0f07db2657a610b6235c8"
+      "sha256": "sha256:8b4cf5bb76173e92fee7fc04cd408a8a7817658662512e3cdee9de12cf41e481"
     },
     {
       "path": "scripts/kbd-memory-recall.mjs",
@@ -408,7 +424,7 @@
     },
     {
       "path": "scripts/kbd-phase-close-eval.mjs",
-      "sha256": "sha256:95dbce010db821cfd6bbf62dfe2012f02aa07e81e869db7e726e517793b09794"
+      "sha256": "sha256:70633d15e866732af955b92b430b4b17c5623a52f0428f6895cc159d94df9b4a"
     },
     {
       "path": "scripts/kbd-phase-readiness-check.mjs",
@@ -1132,7 +1148,7 @@
     },
     {
       "path": "skills/bdd-cucumber-js/SKILL.md",
-      "sha256": "sha256:f14f7be4aae473433db7af7bf235e515641e169db5ae2afece227fe044f9096d"
+      "sha256": "sha256:ad9ff64912dc4bc708895e5964294e272eff23ee32fb648de6ee3244aefa9f54"
     },
     {
       "path": "skills/bdd-cucumber-js/references/author-only.md",
@@ -2056,7 +2072,7 @@
     },
     {
       "path": "skills/kbd-execute/SKILL.md",
-      "sha256": "sha256:a4d30fdd6a842653fec6deca9f4b16eb031fdfd9f2d3a15fc4d9532fbdc0fd97"
+      "sha256": "sha256:011de917955ed8928a4bd0bec6bf5fd57550ce14c5601b0cee0de39986b1221e"
     },
     {
       "path": "skills/kbd-goal-check/SKILL.md",
@@ -2156,7 +2172,7 @@
     },
     {
       "path": "skills/kbd-process-orchestrator/references/boundaries.md",
-      "sha256": "sha256:7d9d81116dff8df439570540613b44b31775818138656708fd157b60df11a8fa"
+      "sha256": "sha256:aab9b3a3970a13dcc6eb88ce83c4b956ebf75a57569b8ecfe1ae9c16910c2a4c"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/hooks.md",
@@ -2176,11 +2192,15 @@
     },
     {
       "path": "skills/kbd-process-orchestrator/references/schemas/adopted-contract.v2.schema.json",
-      "sha256": "sha256:a57dfb5111f30c0110f9f2d7ec5b2c3816707a8ff98cce277f5c28bf07da310c"
+      "sha256": "sha256:f7dc36825d3f4fad0a957675f27be4822c34ad8e9dec18c5642030ef6d724f91"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/schemas/handoff.schema.json",
       "sha256": "sha256:b9191eb7ec08b1e7badd91033c55bd3d60e562a7053c0e1b5b526d89436c1ad0"
+    },
+    {
+      "path": "skills/kbd-process-orchestrator/references/schemas/scenario-admission.v1.schema.json",
+      "sha256": "sha256:6961ef624776ef00539a0d15e819e36503b941af090a9cc0a42f80bdc62e70b6"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/templates/acceptance.template.md",
@@ -2192,7 +2212,7 @@
     },
     {
       "path": "skills/kbd-reflect/SKILL.md",
-      "sha256": "sha256:4503531c691ec01fb2708dab59088ef8b1ba782f61372a2ced342956f2f0c64a"
+      "sha256": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
     },
     {
       "path": "skills/kbd-resume/SKILL.md",
@@ -2856,7 +2876,7 @@
     },
     {
       "path": "skills/value-scenario-verify/SKILL.md",
-      "sha256": "sha256:148441013599041d1202534184ff7f3ebb243c8accb70983202eddaeca6e0c98"
+      "sha256": "sha256:024afac8960ea5dc8536ff9c774e2a2cf6db5e0385f0b64782238236448ace1d"
     },
     {
       "path": "skills/variant/LICENSE",
@@ -3432,7 +3452,7 @@
     },
     {
       "path": "skills/vlbv/SKILL.md",
-      "sha256": "sha256:843776bece75e612eb7c752f8d24f986eb25206193e62b3759bd010bfe789324"
+      "sha256": "sha256:c2f9e1721a012f97576057e16b52e6b91386fd9a01f68f39f12d444f670d4e80"
     },
     {
       "path": "skills/vlbv/references/checklist.md",
@@ -3518,6 +3538,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -3527,6 +3548,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -3546,6 +3569,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -3604,7 +3628,7 @@
           "skills/adversarial-review/references/model-configuration.md",
           "skills/adversarial-review/references/output-contract.md"
         ],
-        "digest": "sha256:7d8dab464b5ee5e4e5ed9de3a05d9840b17ad630dbc5124aafab1af7a1680a4f"
+        "digest": "sha256:144ff15c973a11ae0c508f3ce07702b32d2bbf73c33ab9e877de2fa18b41ec82"
       }
     },
     {
@@ -3657,6 +3681,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -3666,6 +3691,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -3685,6 +3712,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -3873,7 +3901,7 @@
           "skills/agent-team-creator/tests/models-memory.integration.mjs",
           "skills/agent-team-creator/tests/state.integration.mjs"
         ],
-        "digest": "sha256:e6e3e5ebe77190185edc103c75916d6e2c25edb6e709e6d9e11378378c03533a"
+        "digest": "sha256:e90605634a9e75d56a1b1866254fe2564be7c275d41d97b06e3b50daff4450e1"
       }
     },
     {
@@ -3926,6 +3954,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -3935,6 +3964,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -3954,6 +3985,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4004,7 +4036,7 @@
           "skills/agent-team-handoff/SKILL.md",
           "skills/agent-team-handoff/agents/openai.yaml"
         ],
-        "digest": "sha256:7d6981b6886a3722f1f077637074d8779919d0d12a6ad073a89a0cfa1f391a91"
+        "digest": "sha256:e08d9b8a9e15555101e28fa8943b7d3c21a129192e4e73e7a767eb70a25fef78"
       }
     },
     {
@@ -4057,6 +4089,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4066,6 +4099,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4085,6 +4120,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4135,7 +4171,7 @@
           "skills/agent-team-manage/SKILL.md",
           "skills/agent-team-manage/agents/openai.yaml"
         ],
-        "digest": "sha256:847836768bccf84acbf6b65cdffe3d2a4141544eca07beae12ab4caab7600628"
+        "digest": "sha256:052ce2aacb929773ce9684307ae6818827f42280a5b4d0388fd347053ca1e354"
       }
     },
     {
@@ -4188,6 +4224,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4197,6 +4234,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4216,6 +4255,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4266,7 +4306,7 @@
           "skills/agent-team-models/SKILL.md",
           "skills/agent-team-models/agents/openai.yaml"
         ],
-        "digest": "sha256:faebbbc194113f9e5ccddb4b0dcd953dfa510579d5e47a90dbb063d0c6381dae"
+        "digest": "sha256:4ed014dc9eecb4b9637e38744ab9f48342d63b2226178eb9401499344eca1d78"
       }
     },
     {
@@ -4319,6 +4359,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4328,6 +4369,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4347,6 +4390,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4409,7 +4453,7 @@
           "skills/android-compose-adaptive/references/android/develop/ui/compose/tooling/debug.md",
           "skills/android-compose-adaptive/references/android/guide/navigation/navigation-3/recipes/material-listdetail.md"
         ],
-        "digest": "sha256:4217b6154611fd30f75c87134d69a8bcfb0080da634014f9aa176a6b931d2111"
+        "digest": "sha256:53a8d0af85b13c36da2f97ee1a1640bac4afa094d1992b5ea62568dca6d77982"
       }
     },
     {
@@ -4462,6 +4506,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4471,6 +4516,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4490,6 +4537,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4541,7 +4589,7 @@
           "skills/android-edge-to-edge/PROVENANCE.md",
           "skills/android-edge-to-edge/SKILL.md"
         ],
-        "digest": "sha256:1e15acf7c0516889f0a9ab2e22586a879ff46278559bf75cdf75bcf3cccbc60d"
+        "digest": "sha256:107da72de814e1966bedff570495a24d47483f0c59b0877d2f692ccee2decd0e"
       }
     },
     {
@@ -4594,6 +4642,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4603,6 +4652,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4622,6 +4673,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4671,7 +4723,7 @@
           "scripts/record-progress.mjs",
           "skills/artifact-refiner/SKILL.md"
         ],
-        "digest": "sha256:8692b9c550fa4d84ff7a7813c8e833d114aa66fcdf323553933547d90c093568"
+        "digest": "sha256:4390a8604d2b2de8a364e369dc0b5cf30736430d095a158a0adcd278b7d8a76c"
       }
     },
     {
@@ -4679,7 +4731,7 @@
         "id": null,
         "name": "bdd-cucumber-js",
         "version": "1.0.0",
-        "artifactDigest": "sha256:f14f7be4aae473433db7af7bf235e515641e169db5ae2afece227fe044f9096d"
+        "artifactDigest": "sha256:ad9ff64912dc4bc708895e5964294e272eff23ee32fb648de6ee3244aefa9f54"
       },
       "entrypoint": "skills/bdd-cucumber-js/SKILL.md",
       "roots": [
@@ -4724,6 +4776,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4733,6 +4786,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4752,6 +4807,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4802,7 +4858,7 @@
           "skills/bdd-cucumber-js/SKILL.md",
           "skills/bdd-cucumber-js/references/author-only.md"
         ],
-        "digest": "sha256:b480dba4298379d6859f2c11afeaae32d3ed925235e4b2a50407f16f1423f17e"
+        "digest": "sha256:045217d21bb828b82a26e5b15466097fca545505b9f1cbcca8f2b67550815bce"
       }
     },
     {
@@ -4855,6 +4911,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -4864,6 +4921,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -4883,6 +4942,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -4941,7 +5001,7 @@
           "skills/better-accessibility/screen-readers.md",
           "skills/better-accessibility/semantics-and-aria.md"
         ],
-        "digest": "sha256:bab768b6a0a80f4a4a81c840fbb0246647776ba77e91cb323976217e51f9eb11"
+        "digest": "sha256:062f3328c8b04b0ca206d5faa894824756367fa2189b6663e3d52dc4cce5280f"
       }
     },
     {
@@ -4994,6 +5054,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5003,6 +5064,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5022,6 +5085,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5080,7 +5144,7 @@
           "skills/better-colors/palette-structure.md",
           "skills/better-colors/token-naming.md"
         ],
-        "digest": "sha256:7a23fe5055894a3591b3bdd3e46b3a4899fb4f35bb8cc026734c91e1bd367754"
+        "digest": "sha256:669d18a1612799091bba9a4c5df6057214b4742343abe4e061d37be667c1d8c2"
       }
     },
     {
@@ -5133,6 +5197,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5142,6 +5207,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5161,6 +5228,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5214,7 +5282,7 @@
           "skills/better-interface/agents/openai.yaml",
           "skills/better-interface/review-format.md"
         ],
-        "digest": "sha256:49f4f70a0d3552bb749f8147a25c3bb22715e02a6f2201c98e0755bef68b7738"
+        "digest": "sha256:c7a846b7dcbed4c56686b36048f09cbf683befe7a4081129c0f498f1aa982e3b"
       }
     },
     {
@@ -5267,6 +5335,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5276,6 +5345,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5295,6 +5366,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5349,7 +5421,7 @@
           "skills/better-layout/grouping-and-alignment.md",
           "skills/better-layout/spacing-and-adaptivity.md"
         ],
-        "digest": "sha256:655c783eb35b8e4fc67e050613a4dfc741bf1c7dcc615f5c3473523d64a7d36b"
+        "digest": "sha256:7f4c59e5618c8620bc712a83bbdab8d4b90f3bc39bf23400f9c11761d2e8a7b7"
       }
     },
     {
@@ -5402,6 +5474,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5411,6 +5484,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5430,6 +5505,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5488,7 +5564,7 @@
           "skills/better-typography/variable-fonts-and-opentype.md",
           "skills/better-typography/wrapping-and-punctuation.md"
         ],
-        "digest": "sha256:3c692210332908e7dfc398de13b03687129858de52085163c00de3e75c90aedd"
+        "digest": "sha256:75613138497b8c319b399ab32eb1f033afc57ae0ad94f17612e8d21aad5377ce"
       }
     },
     {
@@ -5541,6 +5617,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5550,6 +5627,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5569,6 +5648,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5627,7 +5707,7 @@
           "skills/better-ui/performance.md",
           "skills/better-ui/surfaces.md"
         ],
-        "digest": "sha256:69fd03ac20a58937253d8bc8b6f4431b5c0ff98d98f1f064d5d5963963cb71b5"
+        "digest": "sha256:ac45dbfa454cba57c2befae42eb300e6b3503284f9cc55f87557047f16e948ae"
       }
     },
     {
@@ -5680,6 +5760,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5689,6 +5770,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5708,6 +5791,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5760,7 +5844,7 @@
           "skills/better-writing/SKILL.md",
           "skills/better-writing/agents/openai.yaml"
         ],
-        "digest": "sha256:72b5e618b4a1fbdd17a3bfe72b806ba1bb28e5260ca0722a9ee24759e2ba2303"
+        "digest": "sha256:ed0e282994049d814b2efcdeedd6693f7b2d4870f61e89a1e204976245a660a2"
       }
     },
     {
@@ -5813,6 +5897,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5822,6 +5907,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5841,6 +5928,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -5894,7 +5982,7 @@
           "skills/break/agents/openai.yaml",
           "skills/break/scenarios.md"
         ],
-        "digest": "sha256:cd89819774771318872501beef3851b2911ee1b4da3e75385acde431dc77c4d0"
+        "digest": "sha256:33223d9e80ade132e4a7d57f1f91bca763240b07b5fe367f7627c7209ac61ec4"
       }
     },
     {
@@ -5947,6 +6035,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -5956,6 +6045,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -5975,6 +6066,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6024,7 +6116,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-pdf/SKILL.md"
         ],
-        "digest": "sha256:87106e07be8645ba43491e1463bada844f8c9ed76f948edd0ed55411c49818c1"
+        "digest": "sha256:7f58a47fe4e99fb580f4ce503cc7dbc7ed5e0831ff0a70d09073dd3f372ed888"
       }
     },
     {
@@ -6077,6 +6169,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6086,6 +6179,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6105,6 +6200,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6154,7 +6250,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-react/SKILL.md"
         ],
-        "digest": "sha256:f710b8e5483eb03ab546a7aa8f0a488d021c97a7b0501c141283ae1355d17c64"
+        "digest": "sha256:3efbd43578829b1ffcb37c3ca44dc10c6fc4f4ee1b8361aa2278372f54b5691b"
       }
     },
     {
@@ -6207,6 +6303,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6216,6 +6313,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6235,6 +6334,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6284,7 +6384,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-md-to-htmx/SKILL.md"
         ],
-        "digest": "sha256:beba82ec300d5e4675e21f883a3a6a3d2539f29ed63a95ca6444e81e1638b22e"
+        "digest": "sha256:5fd5c7e03407760a1adc2c634235da5501e41661bfd546ce366335e572245cc9"
       }
     },
     {
@@ -6337,6 +6437,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6346,6 +6447,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6365,6 +6468,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6478,7 +6582,7 @@
           "skills/delivery-cadence/scripts/publication-receipt.mjs",
           "skills/delivery-cadence/scripts/sync-mini.mjs"
         ],
-        "digest": "sha256:2af9b91cb7438a1ed1e6449a670626537d4eeb44e48ed44baaa7cd2d38f51ae0"
+        "digest": "sha256:9228aef5d76c8f885a7b693204f4b1761c54bb39b4cf9c2ef8112471007eb581"
       }
     },
     {
@@ -6531,6 +6635,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6540,6 +6645,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6559,6 +6666,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6608,7 +6716,7 @@
           "scripts/record-progress.mjs",
           "skills/design-svg-logo/SKILL.md"
         ],
-        "digest": "sha256:392152c4914e9359d3bc35c38f3885d8683b716317f9865ade5f37029b89167d"
+        "digest": "sha256:e18d6cdcc6c92eeaa14ce7e45018ab70cafe4e5deac6bd66081db4f6416705e0"
       }
     },
     {
@@ -6661,6 +6769,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6670,6 +6779,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6689,6 +6800,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6740,7 +6852,7 @@
           "skills/design-taste-frontend-v1/PROVENANCE.md",
           "skills/design-taste-frontend-v1/SKILL.md"
         ],
-        "digest": "sha256:20e6cbd337b7714b8911f013aaf23fb49ea0c3222822e8091f82fd30d7483dac"
+        "digest": "sha256:2332404722d5a954943318cb1a8a9fc8ea90ef0fc1eae77734d06a591097150a"
       }
     },
     {
@@ -6793,6 +6905,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6802,6 +6915,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6821,6 +6936,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -6872,7 +6988,7 @@
           "skills/design-taste-frontend/PROVENANCE.md",
           "skills/design-taste-frontend/SKILL.md"
         ],
-        "digest": "sha256:93f42faad25df73dc6efdeb5bd93556e57fc0a4d3873a945a1881d4a6c630b11"
+        "digest": "sha256:fa9bb234c9998630f3a68d58f8234d89cbeb3b6ab86fe181b76c3f2d5366debb"
       }
     },
     {
@@ -6925,6 +7041,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -6934,6 +7051,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -6953,6 +7072,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7002,7 +7122,7 @@
           "scripts/record-progress.mjs",
           "skills/doctor/SKILL.md"
         ],
-        "digest": "sha256:6776c6df3a72c8514f4dc58a6114463378311195398367214bf4b5506fbc37d4"
+        "digest": "sha256:a4e1b969ec1d79881bc03174123fbfa32ec6e023fc467bc71880bac3dcc8a5ed"
       }
     },
     {
@@ -7055,6 +7175,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7064,6 +7185,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7083,6 +7206,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7139,7 +7263,7 @@
           "skills/explain-interface/no-browser.md",
           "skills/explain-interface/read-the-system.md"
         ],
-        "digest": "sha256:6c065531f960fbc49a2d6d8cca42b0d676d68b4d5ffd6a33c23df6aecd96c391"
+        "digest": "sha256:fab05dd21ff0b8787855cc9323382cb4a36e36e311aff0a0fdf4efd2aa9d567b"
       }
     },
     {
@@ -7192,6 +7316,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7201,6 +7326,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7220,6 +7347,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7274,7 +7402,7 @@
           "skills/expo-animation/SKILL.md",
           "skills/expo-animation/agents/openai.yaml"
         ],
-        "digest": "sha256:48f98af0f9602ad4d7449a99e614f2d51d794b867893b9cd6933d786dcafc375"
+        "digest": "sha256:066f0ed27904e46fce0a119c8870d4cb858dc6310d825c165fa8b2365ae1199a"
       }
     },
     {
@@ -7327,6 +7455,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7336,6 +7465,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7355,6 +7486,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7409,7 +7541,7 @@
           "skills/expo-design-system/references/audit.md",
           "skills/expo-design-system/references/native-slop.md"
         ],
-        "digest": "sha256:7ae13a3f1d13f03152df4138ce86167b24432e3a2ccd84a44f669913911a72bc"
+        "digest": "sha256:3250bc876f4540cff62e923f10a3d7c31c5260ccf5dd17a75eecfec06ea484b6"
       }
     },
     {
@@ -7462,6 +7594,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7471,6 +7604,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7490,6 +7625,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7549,7 +7685,7 @@
           "skills/expo-native-ui/references/visual-effects.md",
           "skills/expo-native-ui/references/webgpu-three.md"
         ],
-        "digest": "sha256:13ba118b62757c4402d41983c7c7481f5a17af2667d3f2c8d6b4cabd59529820"
+        "digest": "sha256:002dd85d664001166d45adecdb14de9d7d068162c5f28d7c79a068c58c643008"
       }
     },
     {
@@ -7602,6 +7738,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7611,6 +7748,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7630,6 +7769,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7688,7 +7828,7 @@
           "skills/expo-router/references/toolbar-and-headers.md",
           "skills/expo-router/references/zoom-transitions.md"
         ],
-        "digest": "sha256:2ece7c99bc46582bb5a9a7c50c836bca2e1c4ae3a1710603321ca6d573a43229"
+        "digest": "sha256:45749090d1803bdc1ae8d24a169b84c13acc2a1b5de20efcf597d83889a2a540"
       }
     },
     {
@@ -7741,6 +7881,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7750,6 +7891,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7769,6 +7912,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7826,7 +7970,7 @@
           "skills/expo-ui/references/universal.md",
           "skills/expo-ui/scripts/list-components.mjs"
         ],
-        "digest": "sha256:5481d8b21ae86b902af6566f0ee154bf2649ef8afbfb4153dea17674e0c422e9"
+        "digest": "sha256:fe0c3fab71c6e5baf81300a7e41de48c43a2ddeb9c90ef175e2197a9b3761b63"
       }
     },
     {
@@ -7879,6 +8023,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -7888,6 +8033,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -7907,6 +8054,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -7958,7 +8106,7 @@
           "skills/flutter-build-responsive-layout/PROVENANCE.md",
           "skills/flutter-build-responsive-layout/SKILL.md"
         ],
-        "digest": "sha256:9c862f2f677453171af00f3a184baa8003667121da90c28314954d057e19947b"
+        "digest": "sha256:27a2b8334212fe2c84ce7302f7b75e45ee77fda3fcbf5327dcebd11c3f88f1a5"
       }
     },
     {
@@ -8011,6 +8159,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8020,6 +8169,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8039,6 +8190,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8090,7 +8242,7 @@
           "skills/flutter-fix-layout-issues/PROVENANCE.md",
           "skills/flutter-fix-layout-issues/SKILL.md"
         ],
-        "digest": "sha256:0dba2fc0a19acc9411a1b9ffdd2b57760e044bdf4c684dea7b02d2a8d3c00536"
+        "digest": "sha256:06ddb99cbe6b03cc27d6049a59f0a76724da4da4c1e89a172ba3d144af71781b"
       }
     },
     {
@@ -8143,6 +8295,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8152,6 +8305,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8171,6 +8326,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8222,7 +8378,7 @@
           "skills/flutter-setup-declarative-routing/PROVENANCE.md",
           "skills/flutter-setup-declarative-routing/SKILL.md"
         ],
-        "digest": "sha256:68a6cbeb0e93cdc0095e470d7463a5c65708315ed175ab66764994d95f7b7d92"
+        "digest": "sha256:9f2985a38be59d65152d9698b315fe8e80beac1ef3d18d6b58608c29c12ec3a1"
       }
     },
     {
@@ -8275,6 +8431,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8284,6 +8441,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8303,6 +8462,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8354,7 +8514,7 @@
           "skills/flutter-setup-localization/PROVENANCE.md",
           "skills/flutter-setup-localization/SKILL.md"
         ],
-        "digest": "sha256:d2bb09fb26166ea9a3145990fc13f42015d7dbe9e12d0ab3b2e752533f6d4f75"
+        "digest": "sha256:0b1a8fd27234408e56d510811fac1f14cc69bd81495211480dd3259f569d8451"
       }
     },
     {
@@ -8407,6 +8567,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8416,6 +8577,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8435,6 +8598,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8486,7 +8650,7 @@
           "skills/full-output-enforcement/PROVENANCE.md",
           "skills/full-output-enforcement/SKILL.md"
         ],
-        "digest": "sha256:0894b6296b4c8dc05c155203d14111b4fb6f7de91dee9c1e0057f87a46d84c03"
+        "digest": "sha256:695072d365c7facf4c527d740340db51be8eca860d77fbdc861b741d6c43f85d"
       }
     },
     {
@@ -8539,6 +8703,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8548,6 +8713,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8567,6 +8734,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8618,7 +8786,7 @@
           "skills/gpt-taste/PROVENANCE.md",
           "skills/gpt-taste/SKILL.md"
         ],
-        "digest": "sha256:4cd634a0eb9f1cd09c8c5c54f94bd41be609719cc09a5398b5e7c7acffb041b2"
+        "digest": "sha256:5cdea4c28198d6a03ec7e7c81ac7c2d163444b4f635668d0b57a29e574a468cc"
       }
     },
     {
@@ -8671,6 +8839,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8680,6 +8849,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8699,6 +8870,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8750,7 +8922,7 @@
           "skills/high-end-visual-design/PROVENANCE.md",
           "skills/high-end-visual-design/SKILL.md"
         ],
-        "digest": "sha256:4aa14daa2e7eaef46e11a52df5fd85ed1e17db458022da6fac430efe60bb0e2f"
+        "digest": "sha256:57ee6d8e4162e5595d2aec652b9b8d52c2fcde2ec7fd3f20e0a5acbb3f6ecb1a"
       }
     },
     {
@@ -8803,6 +8975,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8812,6 +8985,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8831,6 +9006,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -8881,7 +9057,7 @@
           "skills/ideation-mindmap/SKILL.md",
           "skills/ideation-mindmap/references/harness-delivery.md"
         ],
-        "digest": "sha256:15e6af6ac8c81ca8ed5a3fc9c9e2d0f0cbf7d131ff080d2a52fa55150272ca62"
+        "digest": "sha256:6e5964808c6d7df33825fb0441b96a8fc09ae60e88f81ae6c7494d4ecd31dff8"
       }
     },
     {
@@ -8934,6 +9110,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -8943,6 +9120,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -8962,6 +9141,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9013,7 +9193,7 @@
           "skills/industrial-brutalist-ui/PROVENANCE.md",
           "skills/industrial-brutalist-ui/SKILL.md"
         ],
-        "digest": "sha256:6eddb17619b0d543241d1a6838b7bfb7602785d81c5049b11dcfb3d3f569b172"
+        "digest": "sha256:c7c2d12956d4238877a1a760389592f3e47beaaf91e754911d44b4ced3eafef3"
       }
     },
     {
@@ -9066,6 +9246,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9075,6 +9256,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9094,6 +9277,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9148,7 +9332,7 @@
           "skills/interface-review/removed-signals.md",
           "skills/interface-review/scope-resolution.md"
         ],
-        "digest": "sha256:e4072081703fdfdfe777d78857cb13f9c29be63d3de3ab36adbe2272ed1d88b3"
+        "digest": "sha256:60ecb62bd7d2c1e97de11fee533fac2236dad5de721406f827506d07d07fe85e"
       }
     },
     {
@@ -9201,6 +9385,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9210,6 +9395,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9229,6 +9416,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9278,7 +9466,7 @@
           "scripts/record-progress.mjs",
           "skills/karpathy-progress-memory/SKILL.md"
         ],
-        "digest": "sha256:2c932ef19da07bea38042e720290e2f1e8fe0a521a12f8a7e9944d139d07ad25"
+        "digest": "sha256:f8d880e63172a1799f6f071c6a9e0bc8601b069e34885e2ea6863f5dc77c8b7f"
       }
     },
     {
@@ -9331,6 +9519,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9340,6 +9529,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9359,6 +9550,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9408,7 +9600,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-analyze/SKILL.md"
         ],
-        "digest": "sha256:07ac2c23819c367d57a95530643419de0ca3761f97e32d5ea20ff4bf31b2141e"
+        "digest": "sha256:8404c67679b9adc4424430367f7ca58ebeb4c0465838ec7afb609fa3d0984fa2"
       }
     },
     {
@@ -9461,6 +9653,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9470,6 +9663,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9489,6 +9684,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9538,7 +9734,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-apply/SKILL.md"
         ],
-        "digest": "sha256:765d6e5e4f7e07af6018f18d98b7bc79067475a37e95a59cd7940ccb73d9e599"
+        "digest": "sha256:6507b5a3c7c0f8cca64e3391531277dbcc041f9105f67c66b283db267de13108"
       }
     },
     {
@@ -9591,6 +9787,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9600,6 +9797,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9619,6 +9818,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9668,7 +9868,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-assess/SKILL.md"
         ],
-        "digest": "sha256:8f037d93e4a4a556add46c7836deddf4145fe5b16bdf0cba9df9ff8fa69151bd"
+        "digest": "sha256:bb7d3d4790798f48df308b94fb964ef83616725b2ab41d950f184cc0b23b5393"
       }
     },
     {
@@ -9721,6 +9921,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9730,6 +9931,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9749,6 +9952,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9798,7 +10002,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-audit/SKILL.md"
         ],
-        "digest": "sha256:f34c33a1b1849f5f9b31ccc57cbff728b130c0bf1a4b755ffc4c08459d871cce"
+        "digest": "sha256:ace5cab9382fb4733d46157a0a395625820d23d383b66d080e31aa4d69e53ddd"
       }
     },
     {
@@ -9851,6 +10055,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9860,6 +10065,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -9879,6 +10086,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -9928,7 +10136,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-bottleneck-detector/SKILL.md"
         ],
-        "digest": "sha256:7b7be6eb255ed4eea7b7b9f4b96f4aac6f04864a1a8a492357bf3aeb0f36bc54"
+        "digest": "sha256:de699ae63f357382bceea29563b2dcf8dfbf14f46db107572f4efce815bc9eda"
       }
     },
     {
@@ -9981,6 +10189,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -9990,6 +10199,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10009,6 +10220,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10058,7 +10270,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-cancel/SKILL.md"
         ],
-        "digest": "sha256:f64d22ffe38d232c96c435003dfce87aa8975f91f62518e2f6cfc866ecc45f54"
+        "digest": "sha256:25be45e751bb68e3c4079d643633eb56041db68d90deef37c2708df3f1ef99e5"
       }
     },
     {
@@ -10111,6 +10323,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10120,6 +10333,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10139,6 +10354,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10188,7 +10404,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-child-exit/SKILL.md"
         ],
-        "digest": "sha256:ab5b3dff2c30758edd141e8333712b26c5a236f7d19e56f78f92118c9df5f58c"
+        "digest": "sha256:2b2c67c907b8ea8894cc84358d1265af03592120e9125150d40d6aa3fa8277ee"
       }
     },
     {
@@ -10241,6 +10457,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10250,6 +10467,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10269,6 +10488,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10320,7 +10540,7 @@
           "skills/kbd-evolve/references/criteria.md",
           "skills/kbd-evolve/references/landscape-research.md"
         ],
-        "digest": "sha256:cb943716d6c3c269304c5a991edea00cdb25aac55fbbd2875c0c0d686de97d90"
+        "digest": "sha256:d0fea65dab1112be3576cbdf25c4dc45d19bf28e47c174ddaa83b0d0e16ee00b"
       }
     },
     {
@@ -10328,7 +10548,7 @@
         "id": null,
         "name": "kbd-execute",
         "version": "1.0.0",
-        "artifactDigest": "sha256:a4d30fdd6a842653fec6deca9f4b16eb031fdfd9f2d3a15fc4d9532fbdc0fd97"
+        "artifactDigest": "sha256:011de917955ed8928a4bd0bec6bf5fd57550ce14c5601b0cee0de39986b1221e"
       },
       "entrypoint": "skills/kbd-execute/SKILL.md",
       "roots": [
@@ -10373,6 +10593,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10382,6 +10603,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10401,6 +10624,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10450,7 +10674,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-execute/SKILL.md"
         ],
-        "digest": "sha256:5dd3b23e38f9d6ec635c2a1afd3ea096c7266969d0af6ad022758ff9a74b3699"
+        "digest": "sha256:7a33e06f7b005ee51e8bacd471a69ae2167ccc70c9d5190d9d5766b5fa385fef"
       }
     },
     {
@@ -10503,6 +10727,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10512,6 +10737,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10531,6 +10758,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10580,7 +10808,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal-check/SKILL.md"
         ],
-        "digest": "sha256:f41fd8dbba5904c2a2caa902839345938c79d789c9f0268b3817c4ccf2b97128"
+        "digest": "sha256:13836c630271f60b29fe1d19d49bcf077667449fc62f9ab69cfc49bcfe52dd68"
       }
     },
     {
@@ -10633,6 +10861,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10642,6 +10871,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10661,6 +10892,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10710,7 +10942,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal/SKILL.md"
         ],
-        "digest": "sha256:f6273bc9ff7dd7a9073472eb75d036dad769524909bacee8a3f4b2905f25de76"
+        "digest": "sha256:8a7e2e81817474ead9eb6080ce381f906fecdb536253a3fa6efb126491825dd8"
       }
     },
     {
@@ -10763,6 +10995,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10772,6 +11005,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10791,6 +11026,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10840,7 +11076,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-handoff/SKILL.md"
         ],
-        "digest": "sha256:914457eae480848bacad071f8c5a3025ee504fd5711ca0499025430412297c72"
+        "digest": "sha256:744ed26b8e15751923dd583b85857fc0fd996e188e27b9e692af9124482c24fb"
       }
     },
     {
@@ -10893,6 +11129,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -10902,6 +11139,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -10921,6 +11160,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -10975,7 +11215,7 @@
           "skills/kbd-init/references/workspace-context.md",
           "skills/kbd-init/scripts/kbd-init-validate.mjs"
         ],
-        "digest": "sha256:0f7814e62089b3cc20b9a7bf42a7d681638fbb8d839e2f5fce522db6e68ab97b"
+        "digest": "sha256:24c69804159355a6db9ea33049c074457c2cad2711461c59c91d31d014eb896f"
       }
     },
     {
@@ -11028,6 +11268,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11037,6 +11278,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11056,6 +11299,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11109,7 +11353,7 @@
           "skills/kbd-inject-agent-rules/references/template-agent-rules.md",
           "skills/kbd-inject-agent-rules/references/template-uiux-routing.md"
         ],
-        "digest": "sha256:7a5a70c718321a1256227777d8610d2924bbbfd18fde160c7c8725b7f958c43b"
+        "digest": "sha256:611aeb989e86f8de589b0b383569081e587afce91ee7e3235baae11faa3bdb9c"
       }
     },
     {
@@ -11162,6 +11406,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11171,6 +11416,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11190,6 +11437,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11239,7 +11487,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-loop/SKILL.md"
         ],
-        "digest": "sha256:448e5315b297cd58a9a18d1babf627f839e06c7900772f4fda228ab9c94cd5e7"
+        "digest": "sha256:eb29bf27f510554c9bf37afffebcf781b83dfafc360246bf2b8d0ee9ce768f2b"
       }
     },
     {
@@ -11292,6 +11540,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11301,6 +11550,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11320,6 +11571,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11369,7 +11621,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-memory-recall/SKILL.md"
         ],
-        "digest": "sha256:c9fa335d8e191540852590352eaf27580d06b94755d56726333baba3d7a5991f"
+        "digest": "sha256:03c4aa79ea55c6a49cde8e73fd1d1d8c52b18f93faec667da07ca0f554487eb9"
       }
     },
     {
@@ -11422,6 +11674,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11431,6 +11684,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11450,6 +11705,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11499,7 +11755,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-child/SKILL.md"
         ],
-        "digest": "sha256:60e373283067b21c8c0c7c424dbd25add3fc0954eb541c2dd9d37a2734f3ee69"
+        "digest": "sha256:255d2664c52c85cf3dbea870b6fd665591a9772eccdab0ba3f9d80c44ecf7733"
       }
     },
     {
@@ -11552,6 +11808,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11561,6 +11818,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11580,6 +11839,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11629,7 +11889,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-phase/SKILL.md"
         ],
-        "digest": "sha256:4f733fba0b41769113573cb613414d5c68081705492edae401090b99b52c0b2e"
+        "digest": "sha256:a9240062d429d7b0476ea64b0542f69c1ed9019bf51cd25c9ad91b51f089ad23"
       }
     },
     {
@@ -11682,6 +11942,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11691,6 +11952,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11710,6 +11973,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11759,7 +12023,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-child/SKILL.md"
         ],
-        "digest": "sha256:870393ff9fa170794a86a59b9af5b6ddaf898eb5038fef2fb9fccdd1d27ecfc3"
+        "digest": "sha256:46ff68c19d2e5c40eb7db859c336c2c81595456ec23d6b9539cd2daf10db9c46"
       }
     },
     {
@@ -11812,6 +12076,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11821,6 +12086,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11840,6 +12107,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -11889,7 +12157,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-phase/SKILL.md"
         ],
-        "digest": "sha256:ec089f99106ee1e9fb546409aaf0725b498d9775284376af08107be3f40ded7b"
+        "digest": "sha256:6e6b637e8f8fc5b9e4448c9ddb8781eeb74b78afe2c797a43cfd6806681c053d"
       }
     },
     {
@@ -11942,6 +12210,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -11951,6 +12220,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -11970,6 +12241,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12019,7 +12291,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-pause/SKILL.md"
         ],
-        "digest": "sha256:b412aaadc70e5572072addd2af4e947d399c5c6195686ae82bce697eed9296d2"
+        "digest": "sha256:a23735286eb75872e0b16feb7255eff50de90c233414970e8284b7bd9193503b"
       }
     },
     {
@@ -12072,6 +12344,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12081,6 +12354,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12100,6 +12375,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12150,7 +12426,7 @@
           "skills/kbd-plan/SKILL.md",
           "skills/kbd-plan/references/task-model-selection.md"
         ],
-        "digest": "sha256:0f0d44e4f4799902437f4ff941c4c5f04f26c7d26552bc09b07f7f71bd154d1d"
+        "digest": "sha256:78602e501bd7e0fd3cea9b823c74fcc32823e0294856e2630945b07b80bcf7e8"
       }
     },
     {
@@ -12203,6 +12479,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12212,6 +12489,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12231,6 +12510,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12286,10 +12566,11 @@
           "skills/kbd-process-orchestrator/references/schemas/adopted-contract.v1.schema.json",
           "skills/kbd-process-orchestrator/references/schemas/adopted-contract.v2.schema.json",
           "skills/kbd-process-orchestrator/references/schemas/handoff.schema.json",
+          "skills/kbd-process-orchestrator/references/schemas/scenario-admission.v1.schema.json",
           "skills/kbd-process-orchestrator/references/templates/acceptance.template.md",
           "skills/kbd-process-orchestrator/references/templates/adopted-contract.template.md"
         ],
-        "digest": "sha256:063fddd757b755db3e373a5ea01d3b404412fba6e1a983b348c0082f46742c18"
+        "digest": "sha256:671b450c98c6d4fa4b1fe6b0b50ed0a2f9265c864fe1b5156e73cbff6bd7fa6d"
       }
     },
     {
@@ -12297,7 +12578,7 @@
         "id": null,
         "name": "kbd-reflect",
         "version": "1.2.0",
-        "artifactDigest": "sha256:4503531c691ec01fb2708dab59088ef8b1ba782f61372a2ced342956f2f0c64a"
+        "artifactDigest": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
       },
       "entrypoint": "skills/kbd-reflect/SKILL.md",
       "roots": [
@@ -12342,6 +12623,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12351,6 +12633,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12370,6 +12654,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12419,7 +12704,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-reflect/SKILL.md"
         ],
-        "digest": "sha256:7efdf4a774361e9c8bd7b14c3dc7af85610c2bf3d8670033842074843f60adc2"
+        "digest": "sha256:b8597994693c003e8dc9c3181cd51cb0870393c3e87953c44adc64c74d087485"
       }
     },
     {
@@ -12472,6 +12757,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12481,6 +12767,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12500,6 +12788,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12549,7 +12838,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-resume/SKILL.md"
         ],
-        "digest": "sha256:0f13521659790695d2ef9e25937c9f393e3e9d5c6714eb8ecb96533c4ad53a17"
+        "digest": "sha256:ec238b91cf76e5e7bb13bbabbf42299d61adc294c11c4d4f8bd2109d7e5e7141"
       }
     },
     {
@@ -12602,6 +12891,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12611,6 +12901,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12630,6 +12922,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12679,7 +12972,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-spec/SKILL.md"
         ],
-        "digest": "sha256:49880b0e25d219c5b2abe0140cba091856856e4cfce5a19df081079118fbb2bc"
+        "digest": "sha256:969d9e379b66aeff70e5316fe251c4dca331c2e244779333405230b2751e858e"
       }
     },
     {
@@ -12732,6 +13025,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12741,6 +13035,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12760,6 +13056,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12809,7 +13106,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-status/SKILL.md"
         ],
-        "digest": "sha256:f750abe33608dbe96254cdadb336b189d4fd6cb928f0ec20753468cb2af365d0"
+        "digest": "sha256:3ff20546b2396bb5e503b153e723452a1314eb92cc985555e66d1b9a4cd70127"
       }
     },
     {
@@ -12862,6 +13159,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -12871,6 +13169,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -12890,6 +13190,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -12941,7 +13242,7 @@
           "skills/minimalist-ui/PROVENANCE.md",
           "skills/minimalist-ui/SKILL.md"
         ],
-        "digest": "sha256:2f7b9759f37881fb9d8a893b0c6c26e4a43543bf6618566a5747502008645498"
+        "digest": "sha256:95e63772ff6aa91bff395444219dd78a4adc66e350c94310ac69392aacd7e518"
       }
     },
     {
@@ -12994,6 +13295,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13003,6 +13305,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13022,6 +13326,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13078,7 +13383,7 @@
           "skills/prometheus-context-bootstrap/scripts/maintain-project.mjs",
           "skills/prometheus-context-bootstrap/scripts/rules-audit.mjs"
         ],
-        "digest": "sha256:ae32b699543b9471365218ef180f126ab7996b0aeb23ec5ad1660e7d10562e1f"
+        "digest": "sha256:68529f5f4622942bb143b7a521c80337befb463cc7b9d957cac6f7272ea0450d"
       }
     },
     {
@@ -13131,6 +13436,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13140,6 +13446,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13159,6 +13467,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13211,7 +13520,7 @@
           "skills/prometheus-impeccable-core/references/impeccable-context-and-modes.md",
           "skills/prometheus-impeccable-core/references/impeccable-craft-floor.md"
         ],
-        "digest": "sha256:fb6afc6fe0c4d58ed8d5f9fb855bd5abce0e6ff879a4230d6b2e04cc12a48105"
+        "digest": "sha256:034c7672aa7781bcc10193687a5d917565c893f49477889aadad11759309dff8"
       }
     },
     {
@@ -13264,6 +13573,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13273,6 +13583,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13292,6 +13604,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13343,7 +13656,7 @@
           "skills/prometheus-rust-workspace/references/phase-gated-verification.md",
           "skills/prometheus-rust-workspace/references/skill-routing.md"
         ],
-        "digest": "sha256:8ce087db1669083dcb3f218bcd5e19227b805e52aa3e1a5359416169527aa22e"
+        "digest": "sha256:e06326f8d8f90f96d8b85f47b7173981f7b693b345e27358d9f6cd16b5efb164"
       }
     },
     {
@@ -13396,6 +13709,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13405,6 +13719,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13424,6 +13740,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13473,7 +13790,7 @@
           "scripts/record-progress.mjs",
           "skills/prometheus-ui-review/SKILL.md"
         ],
-        "digest": "sha256:e98d14648074c1ad628a4539e38fe7ff834beb37241eaa9aa855c8ccd2c11d07"
+        "digest": "sha256:2757589779a237af859fdb60dc399822c2b37062a7be98d2ec6328697ae84f48"
       }
     },
     {
@@ -13526,6 +13843,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13535,6 +13853,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13554,6 +13874,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13616,7 +13937,7 @@
           "skills/prometheus-ui-ux/scripts/install.mjs",
           "skills/prometheus-ui-ux/scripts/routing.mjs"
         ],
-        "digest": "sha256:ab50e06beb6a2c388deb0fb4c114b30f6fe2e4556b14f520b8d47fe41ebf1376"
+        "digest": "sha256:db7d2cedef7b5506f03f5fb3aa818c4f73424a614f2b60c8907d88c410309b31"
       }
     },
     {
@@ -13669,6 +13990,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13678,6 +14000,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13697,6 +14021,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13746,7 +14071,7 @@
           "scripts/record-progress.mjs",
           "skills/rebrand-artifact/SKILL.md"
         ],
-        "digest": "sha256:52a63e59f05091068f74aac43aa6fb4ae87880a6d938bac2a6537df722fb8fa0"
+        "digest": "sha256:6bb4b57454fcc5d714a05db0793014cec414b97c8ad7a326fa97b909ee89eb4f"
       }
     },
     {
@@ -13799,6 +14124,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13808,6 +14134,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13827,6 +14155,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -13878,7 +14207,7 @@
           "skills/redesign-existing-projects/PROVENANCE.md",
           "skills/redesign-existing-projects/SKILL.md"
         ],
-        "digest": "sha256:273e2bc8d7ea7b4dd035ee4fb27c74c5267f7fc3319d6a36d8489e6597600cdd"
+        "digest": "sha256:fab5c9d89add0e9cb6593e058f58f5048dc03c3887d4c385f4cebdef898155e2"
       }
     },
     {
@@ -13931,6 +14260,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -13940,6 +14270,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -13959,6 +14291,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14008,7 +14341,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-a2ui/SKILL.md"
         ],
-        "digest": "sha256:d4e64c95aa8892fc447a5bd2d09052f39feac4b656e6a4397e88a161f2bf79a2"
+        "digest": "sha256:4e4468e28d174099a3314803c526ff3de517846a04913f1f42011fce000ebb85"
       }
     },
     {
@@ -14061,6 +14394,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14070,6 +14404,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14089,6 +14425,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14138,7 +14475,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-content/SKILL.md"
         ],
-        "digest": "sha256:b66a4250b2e3529e65c656619b16f1bf245f2df33b2b5edf3089c8bfd1283217"
+        "digest": "sha256:dd6b5e779a3e5e3f72a3ebe404318bd942c36b127d03bae4a8cefbc507de7469"
       }
     },
     {
@@ -14191,6 +14528,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14200,6 +14538,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14219,6 +14559,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14268,7 +14609,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-image/SKILL.md"
         ],
-        "digest": "sha256:e3d202a23b63607c54825cb2bbe1639de7cf2e9f0e07b047e4325444588e0b1b"
+        "digest": "sha256:fbc667e218d24c436b942304ea885b36bb672f60f5d8f7e7302631404bc8a9ec"
       }
     },
     {
@@ -14321,6 +14662,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14330,6 +14672,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14349,6 +14693,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14398,7 +14743,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-logo/SKILL.md"
         ],
-        "digest": "sha256:0697dd482215ba972c3c62eff12c1e855e6d98ed5a726539f3f836d5cbcad9ab"
+        "digest": "sha256:f1ab8f5c5da81801bce7e25129267ca4b5611250c918caf959f7128e61754f5e"
       }
     },
     {
@@ -14451,6 +14796,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14460,6 +14806,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14479,6 +14827,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14528,7 +14877,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-mcp-ui/SKILL.md"
         ],
-        "digest": "sha256:4a6de3f9169f88acf4214f0d9923356d2d953585dce4df9faea3d399cfe677ae"
+        "digest": "sha256:d93d540714e920c3c1bc7bfb4d35cd6041d3174405dfcf907f7fc88b81ce3802"
       }
     },
     {
@@ -14581,6 +14930,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14590,6 +14940,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14609,6 +14961,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14658,7 +15011,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-moodboard/SKILL.md"
         ],
-        "digest": "sha256:0d98f6241f56b912f630ea93e1ddc785e72c57e508d2539aa1fafdd874f9f0e0"
+        "digest": "sha256:c6df4e17e38ae0f3040197e3cfb5105691ce32f99b4b4063ae1cc7aae941f1c3"
       }
     },
     {
@@ -14711,6 +15064,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14720,6 +15074,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14739,6 +15095,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14788,7 +15145,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-status/SKILL.md"
         ],
-        "digest": "sha256:de7b1e0cafca1073e46993dc18b9eea7ba62e5f6664116ca8f8721aad3b3d6a3"
+        "digest": "sha256:c7291a368626675255fe26acb67ca3d99070517b99d19095271b5590115f2593"
       }
     },
     {
@@ -14841,6 +15198,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14850,6 +15208,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14869,6 +15229,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -14918,7 +15279,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-ui/SKILL.md"
         ],
-        "digest": "sha256:724187a2ca8de53141ee5bda5d53c73decac8d30bec313b256276c187d7f12f4"
+        "digest": "sha256:a49e644348af90ea252cf9aa020835a8572b70269ac4d52296cf4d48136f9bd6"
       }
     },
     {
@@ -14971,6 +15332,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -14980,6 +15342,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -14999,6 +15363,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15048,7 +15413,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-validate/SKILL.md"
         ],
-        "digest": "sha256:cfa4924503fea220817604c5d5c41286d1e6de35812a0f79f620895c53d32c9b"
+        "digest": "sha256:f4b03c6a7637363f4565dd26a753e2a4ad1b07dee67a99e6bc79a099c0695f70"
       }
     },
     {
@@ -15101,6 +15466,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15110,6 +15476,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15129,6 +15497,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15179,7 +15548,7 @@
           "skills/rust-async-patterns/SKILL.md",
           "skills/rust-async-patterns/references/details.md"
         ],
-        "digest": "sha256:3ef1c74b8720357fdd53ecc5b5a350408fb9d8006dcf9d4470635ff92a78d825"
+        "digest": "sha256:4d07d132b5e6fb2c5c9e6d958902549559ac88ce69e3f8b0a71caad21aa1c361"
       }
     },
     {
@@ -15232,6 +15601,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15241,6 +15611,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15260,6 +15632,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15318,7 +15691,7 @@
           "skills/rust-best-practices/references/chapter_08.md",
           "skills/rust-best-practices/references/chapter_09.md"
         ],
-        "digest": "sha256:da67eba3f282053143d98b3cc426a4c98ea968746608664b45372abcce740f1c"
+        "digest": "sha256:82fd1f0e8c2d9f0638a520c243f12d1e61c1996a446e39d08628a1d7720ae191"
       }
     },
     {
@@ -15371,6 +15744,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15380,6 +15754,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15399,6 +15775,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15449,7 +15826,7 @@
           "skills/rust-mcp-server-generator/SKILL.md",
           "skills/rust-mcp-server-generator/references/generator.md"
         ],
-        "digest": "sha256:88ab00905e6dc4fc0d6ceedec8e45825eb04e3342e075fce75a439d2a68e689a"
+        "digest": "sha256:f9a115b60fdd16bf710f7e5908ffbee0a07d2eb56c1085bacb5767a44c88cdc9"
       }
     },
     {
@@ -15502,6 +15879,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15511,6 +15889,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15530,6 +15910,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15579,7 +15960,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-flutter-a2ui/SKILL.md"
         ],
-        "digest": "sha256:cbd017c434d40f3fa4081bec36de958fa3a4b011c4417707ef3dc5aa366f160f"
+        "digest": "sha256:a3adc1dbe0f883723088ef3e34a94004783fea0192e538ebef9654d7d3c782a5"
       }
     },
     {
@@ -15632,6 +16013,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15641,6 +16023,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15660,6 +16044,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15709,7 +16094,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-a2ui/SKILL.md"
         ],
-        "digest": "sha256:00ef0b2a8c1983f55bc1ee3405acdd3ef946184b0827ecb2e5f97a501a7295db"
+        "digest": "sha256:31e31ed09523ad685ddaf9deb4356ea38ee26c66da4c5fc6084286a4f10fd1bd"
       }
     },
     {
@@ -15762,6 +16147,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15771,6 +16157,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15790,6 +16178,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15839,7 +16228,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-agui/SKILL.md"
         ],
-        "digest": "sha256:e545a49f881cc21bae6bb83e72972acb3de9c381bef6a6028481b395856b399c"
+        "digest": "sha256:90fc0a0dcc31744f0c5010056408c8533f252d7ef6226ae60cd23056f8f3338f"
       }
     },
     {
@@ -15892,6 +16281,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -15901,6 +16291,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -15920,6 +16312,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -15969,7 +16362,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-tauri/SKILL.md"
         ],
-        "digest": "sha256:aabbc88d27bb34c2987ca316fea23799f44f92ee0dd68d5af6791c99274b240c"
+        "digest": "sha256:03a43c1a080c99659e4399de4accafc7c39019ecdbc417d2a9d7f6e4c0a6f3c4"
       }
     },
     {
@@ -16022,6 +16415,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16031,6 +16425,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16050,6 +16446,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16099,7 +16496,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite/SKILL.md"
         ],
-        "digest": "sha256:f01512ac4b369d61cd73022f8a0d49d644e438bb73c28553a56b51bb42be6099"
+        "digest": "sha256:37ef0fe1cc897f18354c4b55e2aaa8e9c3448a4bc4c1eebf43f1a5f601df59e2"
       }
     },
     {
@@ -16152,6 +16549,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16161,6 +16559,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16180,6 +16580,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16238,7 +16639,7 @@
           "skills/skill-certification/scripts/run-evals.mjs",
           "skills/skill-certification/scripts/summarize-evals.mjs"
         ],
-        "digest": "sha256:bf5facd0001cd06e611be426e915ad8e432ce8c4308c1b4e56c32ed7d644bb48"
+        "digest": "sha256:bbf998e138e98fc3e3d52613bfd43615e665d2009cdb44fd1f1eeaa234d385b8"
       }
     },
     {
@@ -16291,6 +16692,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16300,6 +16702,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16319,6 +16723,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16371,7 +16776,7 @@
           "skills/stitch-design-taste/PROVENANCE.md",
           "skills/stitch-design-taste/SKILL.md"
         ],
-        "digest": "sha256:7090fc6ddad3031b91a51ed8ac8cf428bcbe671263d90d4a3c9759b2e82feab5"
+        "digest": "sha256:b53866fbf0b759079179afe81f51689cfafe5e5587f572c5678baf425205803c"
       }
     },
     {
@@ -16424,6 +16829,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16433,6 +16839,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16452,6 +16860,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16515,7 +16924,7 @@
           "skills/swiftui-pro/references/swift.md",
           "skills/swiftui-pro/references/views.md"
         ],
-        "digest": "sha256:56701dd2a79bb7922d6ab7f3645cf377313ae2813d42e5704ec92d411978da05"
+        "digest": "sha256:857c9f0bbf6562483812db4298a2bc59497054c1bdc4d30e53ed0e6afd20b3c5"
       }
     },
     {
@@ -16568,6 +16977,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16577,6 +16987,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16596,6 +17008,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16711,7 +17124,7 @@
           "skills/ui-ux-pro-max/scripts/reasoning.mjs",
           "skills/ui-ux-pro-max/scripts/search.mjs"
         ],
-        "digest": "sha256:1bfcf4bb20fe6e3ad7e4ba2b3be208d4dcce0e848a7a3613688b2cea8c86d5b3"
+        "digest": "sha256:608efccc894e2b377dda2d3a0d53f1b900290322ea205c5e542e63b6596bbdee"
       }
     },
     {
@@ -16764,6 +17177,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16773,6 +17187,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16792,6 +17208,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16841,7 +17258,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-discovery/SKILL.md"
         ],
-        "digest": "sha256:f847bfa9a61623c71f8b96d4f7acef188a79f0fd8c56a5b9f49ec5ca07bba97a"
+        "digest": "sha256:24d6f73fb6679fb29922a2deca87c97eb861fef779933d5b95cecd767889ad63"
       }
     },
     {
@@ -16849,7 +17266,7 @@
         "id": null,
         "name": "value-scenario-verify",
         "version": "1.2.0",
-        "artifactDigest": "sha256:148441013599041d1202534184ff7f3ebb243c8accb70983202eddaeca6e0c98"
+        "artifactDigest": "sha256:024afac8960ea5dc8536ff9c774e2a2cf6db5e0385f0b64782238236448ace1d"
       },
       "entrypoint": "skills/value-scenario-verify/SKILL.md",
       "roots": [
@@ -16894,6 +17311,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -16903,6 +17321,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -16922,6 +17342,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -16971,7 +17392,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-verify/SKILL.md"
         ],
-        "digest": "sha256:52b1cbddd01921d2b2a17764d1f38a75a6d016047759ee3c44481671d55d8c70"
+        "digest": "sha256:b97794c505488500d4cd79cd291627111ea27167720c8245f52c04cc52b46be8"
       }
     },
     {
@@ -17024,6 +17445,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17033,6 +17455,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17052,6 +17476,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17105,7 +17530,7 @@
           "skills/variant/agents/openai.yaml",
           "skills/variant/picker.md"
         ],
-        "digest": "sha256:bfff96939b0b63c562f2d2fb6bc93786cd86e198bb06e0f5a50c13a9ee79c04f"
+        "digest": "sha256:fb9f67c27d2c2e88a20379dc6c32f0a5056f76fc6d2dabd8c9dc0f352bd97cab"
       }
     },
     {
@@ -17158,6 +17583,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17167,6 +17593,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17186,6 +17614,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17250,7 +17679,7 @@
           "skills/vercel-composition-patterns/rules/state-decouple-implementation.md",
           "skills/vercel-composition-patterns/rules/state-lift-state.md"
         ],
-        "digest": "sha256:104358a5a8bccbcaab2b29891a5dbfb8f3d2bd23bdc92426c9b5ca6781bfd9e2"
+        "digest": "sha256:6531edc174e3e7212a14a1168cc47e2a4d0735afc45e9c594735f8a1e0e04994"
       }
     },
     {
@@ -17303,6 +17732,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17312,6 +17742,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17331,6 +17763,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17457,7 +17890,7 @@
           "skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
           "skills/vercel-react-best-practices/rules/server-serialization.md"
         ],
-        "digest": "sha256:f556c7713492529f47c6993efd3ddd8fb93bf562cc830a1ea4f7a4552c8a1873"
+        "digest": "sha256:c5e1fcb86005ab8be1b412ef9cbf031df308f8c7cb1a01b6315705831f41eebe"
       }
     },
     {
@@ -17510,6 +17943,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17519,6 +17953,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17538,6 +17974,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17630,7 +18067,7 @@
           "skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md",
           "skills/vercel-react-native-skills/rules/ui-styling.md"
         ],
-        "digest": "sha256:793bdb584a38f78b49c61b12f2ad11e069e73e0db71a020b28289e650fd22d56"
+        "digest": "sha256:7c7088261df858025f38e2304211c3540240fd26d332c9929e57b1c6bb4bef3b"
       }
     },
     {
@@ -17638,7 +18075,7 @@
         "id": null,
         "name": "vlbv",
         "version": "1.1.0",
-        "artifactDigest": "sha256:843776bece75e612eb7c752f8d24f986eb25206193e62b3759bd010bfe789324"
+        "artifactDigest": "sha256:c2f9e1721a012f97576057e16b52e6b91386fd9a01f68f39f12d444f670d4e80"
       },
       "entrypoint": "skills/vlbv/SKILL.md",
       "roots": [
@@ -17683,6 +18120,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17692,6 +18130,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17711,6 +18151,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17763,7 +18204,7 @@
           "skills/vlbv/references/requirements.md",
           "skills/vlbv/references/supersession.template.md"
         ],
-        "digest": "sha256:e2abc313ce1e178ab4ac3b1552ebd0ed823b1a2018c41a98cd4c60e99ee6604b"
+        "digest": "sha256:cba3a3436abb8356153c1e0b8e5c2cecde5131c99bb9592b0dd9553fe8a60701"
       }
     },
     {
@@ -17816,6 +18257,7 @@
           "lib/kbd/closure-packet/scan.mjs",
           "lib/kbd/contract-adopt.mjs",
           "lib/kbd/contract-lint.mjs",
+          "lib/kbd/focused-item.mjs",
           "lib/kbd/handoff/checks.mjs",
           "lib/kbd/handoff/extract.mjs",
           "lib/kbd/handoff/harnesses.mjs",
@@ -17825,6 +18267,8 @@
           "lib/kbd/harness-profiles.mjs",
           "lib/kbd/hook-command.mjs",
           "lib/kbd/hooks.mjs",
+          "lib/kbd/item-context.mjs",
+          "lib/kbd/item-contract.mjs",
           "lib/kbd/lifecycle-hooks.json",
           "lib/kbd/memory.mjs",
           "lib/kbd/method-context/discover.mjs",
@@ -17844,6 +18288,7 @@
           "lib/kbd/reconcile.mjs",
           "lib/kbd/rollup.mjs",
           "lib/kbd/runtime-authority.mjs",
+          "lib/kbd/scenario-readiness.mjs",
           "lib/kbd/spec-backend.mjs",
           "lib/kbd/spec-delta-digest.mjs",
           "lib/kbd/stage-gate.mjs",
@@ -17897,9 +18342,9 @@
           "skills/web-design-guidelines/references/LICENSE.web-interface-guidelines",
           "skills/web-design-guidelines/references/web-interface-guidelines.md"
         ],
-        "digest": "sha256:f3b27723c1752ecf5ddc017ef30bfeb9a216cf71a2fdd65efeb49b1c3a823a97"
+        "digest": "sha256:b673723a29948e3e374f8fce90cf64f74f758380c94ff25e32fa5ebd5249cf20"
       }
     }
   ],
-  "inventoryDigest": "sha256:96bab44a389eb1f1dc716434f856eff0383b3c4845ef5a3cb07a656d4edaafd9"
+  "inventoryDigest": "sha256:165ced350ed6b970117fe0ed9367b1c2950ac3efd85c51881e3e29894f7012d1"
 }

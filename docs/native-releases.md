@@ -14,7 +14,7 @@ Executable ownership receipts sit beside the binaries. Installation refuses an e
 
 | Binary | Pinned source and role |
 | --- | --- |
-| `prometheus` | Full pack revision in `lib/native-release/catalog.mjs`, including its shared KBD runtime |
+| `prometheus` | Full pack revision in `lib/native-release/catalog.mjs`. Mini 1.22.0 selects CLI 1.18.0 and its KBD runtime from [Full commit `96a07b4b`](https://github.com/Prometheus-AGS/prometheus-skill-system/commit/96a07b4b41343fc1c613bbeed17531df751f85f4). |
 | `pk` | `versions.toml` knowledge gitlink, `pk-cli` package |
 | `liter-llm` | `versions.toml` gateway gitlink, `liter-llm-cli` package |
 | `surreal-memory-server` | `versions.toml` memory gitlink, server-only with palace and local CPU embeddings |
@@ -43,4 +43,4 @@ Mini's memory client is built from the upstream v1.11.0 source and uses the Surr
 
 `auto` reuses a verified compatible instance first and otherwise selects the supported native provider. Use `--service ID=off` to disable an optional service, `--endpoint ID=URL` for an existing instance, and `--port ID=PORT` to resolve a conflict explicitly. Provider choice follows the CLI flag, per-service environment variable (for example `PROMETHEUS_SERVICE_LITER_LLM_MODE`), saved choice, and global `PROMETHEUS_SERVICE_MODE`, in that order. You can also pass service assignments to `npm run install:native -- --service liter-llm=docker`; `--dry-run` displays the proposed service and native tool installation.
 
-Each pack release identifies the exact GHCR image digests for Linux AMD64 and ARM64 in its `service-images.json` asset. Docker on Mac and Windows selects the matching Linux architecture. The installer verifies the selected image against Mini's source pins. A port conflict reports the listener and leaves it intact. Stop and uninstall operate on Mini's own resources and preserve data volumes. The Boss keeps its own Compose project, private configuration, and lifecycle commands.
+Each pack release identifies the exact GHCR image digests for Linux AMD64 and ARM64 in its `service-images.json` asset. Docker on Mac and Windows selects the matching Linux architecture. The installer reads the inventory from the matching Mini release and verifies each selected image against Mini's source pins. It pulls `ghcr.io/prometheus-ags/prometheus-skills-mini-liter-llm` and `ghcr.io/prometheus-ags/prometheus-skills-mini-surreal-memory` by digest. The native CLI pin and the operator's SurrealDB image pin have separate release histories. A port conflict reports the listener and leaves it intact. Stop and uninstall operate on Mini's own resources and preserve data volumes. The Boss keeps its own Compose project, private configuration, and lifecycle commands.

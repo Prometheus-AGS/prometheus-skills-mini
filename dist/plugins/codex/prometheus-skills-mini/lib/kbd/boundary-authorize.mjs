@@ -18,7 +18,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { atomicWrite } from '../platform/atomic-write.mjs';
-import { findKbdRoot } from './contract-adopt.mjs';
+import { readLedger } from './worklist.mjs';
+import { frozenRepairApproval } from './focused-item.mjs';
+import { findKbdRoot, readCanonicalStatus } from './contract-adopt.mjs';
+import { readScenarioReadiness } from './scenario-readiness.mjs';
 import { readDisposition } from './phase-disposition.mjs';
 
 const PHASE_ID = /^[a-z0-9][a-z0-9._-]*$/;
@@ -74,6 +77,7 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
   const resultsExist = existsSync(path.join(phaseDir, 'boundary-results.json')) || ledgerAttempt;
   const priorB4 = record.events.find((e) => e?.boundary === 'B4');
 
+  let validationRepair;
   if (boundary === 'B4') {
     if (priorB4) {
       return {
@@ -84,12 +88,34 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
     }
     if (resultsExist) return fail(3, `an attempt is already recorded for ${phase}; B4 must be authorized before the first attempt`);
   } else {
-    if (!priorB4) return fail(3, 'B5 needs a prior B4 authorization');
-    if (!resultsExist) return fail(3, 'B5 repairs a recorded boundary attempt; neither boundary-results.json nor an item attempt exists');
+    const binding = disposition.json.binding;
+    const journal = binding.scenarioAdmission != null;
+    if (!journal && !priorB4) return fail(3, 'B5 needs a prior B4 authorization');
+    if (!journal && !resultsExist) return fail(3, 'B5 needs a recorded boundary attempt');
+    if (journal && dispositionFile) return fail(3, 'scenario repair requires live canonical state');
+    const status = dispositionFile ? null : readCanonicalStatus({ root, spawn });
+    if (status && status.status !== 0) return fail(2, status.stderr);
+    if (journal && !status?.json.validationFreeze) return fail(3, 'scenario repair requires the frozen inventory');
+    if (status?.json.validationFreeze) {
+      let readiness;
+      if (journal) {
+        const result = readScenarioReadiness({ root, phase, contractDigest: digest, spawn });
+        if (result.status !== 0) return fail(3, result.stderr);
+        readiness = result.view;
+      }
+      const proof = frozenRepairApproval({ status: status.json, binding, phase, phaseDir, scenarioId: item,
+        authorizer, ledger: journal ? undefined : readLedger(phaseDir), readiness });
+      if (!proof.approval) return fail(3, proof.reason);
+      validationRepair = proof.approval;
+      if (record.events.some(event => event.validationRepair?.failedGateId === validationRepair.failedGateId)) {
+        return fail(3, 'a frozen B5 authorization already exists for this failure');
+      }
+    }
   }
 
   // Millisecond precision: the closure scan compares runner-output mtimes against this instant.
-  const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(item ? { item } : {}), ...(reason ? { reason } : {}) };
+  const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(item ? { item } : {}), ...(reason ? { reason } : {}),
+    ...(validationRepair ? { validationRepair } : {}) };
   atomicWrite(file, `${JSON.stringify({ ...record, events: [...record.events, event] }, null, 2)}\n`);
   return { status: 0, stdout: `AUTHORIZED phase=${phase} boundary=${boundary} at=${event.authorizedAt} contract=${digest}\n`, stderr: '' };
 }

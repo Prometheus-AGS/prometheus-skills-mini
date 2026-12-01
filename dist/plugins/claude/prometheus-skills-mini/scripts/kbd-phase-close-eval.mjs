@@ -28,14 +28,20 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--phase') args.phase = argv[++i] ?? null;
-    else if (arg === '--evidence-file') args.evidenceFile = argv[++i] ?? null;
+    else if (arg === '--expected-revision') {
+      args.expectedRevision = argv[++i];
+      if (!/^(0|[1-9][0-9]*)$/.test(args.expectedRevision ?? '')) {
+        process.stderr.write('--expected-revision needs a nonnegative integer\n');
+        process.exit(1);
+      }
+    } else if (arg === '--evidence-file') args.evidenceFile = argv[++i] ?? null;
     else if (arg === '--superseded') args.superseded = argv[++i];
     else if (arg === '--signature') args.signature = argv[++i];
     else if (arg === '--status-file') args.statusFile = argv[++i] ?? null;
     else if (arg === '--disposition-file') args.dispositionFile = argv[++i] ?? null;
     else if (arg === '--decision-sink') args.decisionSink = argv[++i] ?? null;
     else if (arg === '-h' || arg === '--help') {
-      process.stdout.write('usage: node scripts/kbd-phase-close-eval.mjs --phase <id> [--superseded <manifest> --signature <sig>] [--evidence-file <f>] [--status-file <f>] [--disposition-file <f>] [--decision-sink <f>]\n');
+      process.stdout.write('usage: node scripts/kbd-phase-close-eval.mjs --phase <id> [--superseded <manifest> --signature <sig>] [--expected-revision <n>] [--evidence-file <f>] [--status-file <f>] [--disposition-file <f>] [--decision-sink <f>]\n');
       process.exit(0);
     } else {
       process.stderr.write(`kbd-phase-close-eval: unknown argument ${arg}\n`);

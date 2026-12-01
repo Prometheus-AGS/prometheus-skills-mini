@@ -5,7 +5,13 @@ All notable changes to prometheus-skills-mini are recorded here. The format foll
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Earlier releases are
 recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
-## [1.21.0] - Unreleased
+## [1.22.0] - 2026-11-30
+
+- Mini builds `prometheus` CLI 1.18.0 from the [Full 1.22.0 source revision](https://github.com/Prometheus-AGS/prometheus-skill-system/commit/96a07b4b41343fc1c613bbeed17531df751f85f4). The signed journal supports scoped evidence admission, readiness, and closure. After a focused prerequisite fails during setup, the operator can authorize one corrected packet when an independent verifier establishes that the runner settled before physical work started. Replay preserves both attempts.
+
+- Mini reuses accepted positive evidence when only a control needs repair. Nested handoffs now resolve the adopted contract and preserve the original disposition and receipts.
+
+## [1.21.0] - 2026-11-28
 
 - **The `prometheus` binary is built from Full 1.20.0.** The native release pin moves to full-pack commit `e3c78140`, whose CLI is 1.16.0. That CLI has `prometheus kbd gate settle` and the per-item gate scopes that `scripts/kbd-item-run.mjs` calls; the earlier pin (Full 1.17.0, CLI 1.15.0) has neither.
 - **Finish a phase one validation item at a time (full-pack issue #267).** `scripts/kbd-item-run.mjs run|record|settle` acts on one open scenario of a contract-bound phase through `prometheus kbd gate run` and keeps an append-only attempt record. Once an attempt exists, `scripts/kbd-phase-close-eval.mjs` lists each open item with its reason and next action and exits 8 without recording a whole-phase decision; with no item open it decides the phase once. A rerun is a B5 repair with its own owner authorization (`kbd-boundary-authorize.mjs --boundary B5 --item <scenario>`), one authorization backs one rerun, and a PASS is recorded from captured output, never from an exit status. Needs the `prometheus` CLI from full pack 1.20.0; phases with no item attempts behave as before.

@@ -51,14 +51,14 @@ One normative sequence. `kbd-execute`, `value-scenario-verify`, `delivery-cadenc
    `scenario` and `negativeControl` (contract v2; v1 contracts list them as
    strings). The cadence checkpoint's build and functional run are the packet's
    `build` and `run` entries, not a separate execution.
-4. **Record.** Write `boundary-results.json` with one verdict per scenario —
+4. **Record.** For a contract adopting `scenarioAdmission`, submit the enrolled runner’s receipts as described below. For legacy contracts write `boundary-results.json` with one verdict per scenario —
    `PASS`, `FAIL`, `BLOCKED` or `NOT_EXERCISED` — and `executedBy`
    (`harness`, `version`, `model`). Keep the original runner output beside it.
 5. **Cumulative static QA and adversarial review.** One artifact-refiner pass and
    one cross-model adversarial review over the whole phase diff. The refiner
    triggers no build.
 6. **Close.** `node <pack-root>/scripts/kbd-phase-close-eval.mjs --phase <id>`
-   evaluates against the bound contract and writes the closure object
+   requests native close for a scenario-admission phase. The legacy route evaluates against the bound contract and writes the closure object
    (`closure.json`) and `closure-packet.md`.
 7. **After CLOSED only.** OpenSpec verify and archive for every change in the
    phase, through `kbd-apply verify` / `kbd-apply archive` (archiving earlier would
@@ -86,8 +86,31 @@ complete. Any rerun of that item is B5: it needs the owner's B5 authorization
 (`--boundary B5 --item <scenario>`) and counts against `budgets.repairAttempts`.
 An item that was never exercised therefore has a route that is not a repair.
 
-`node "<package-root>/scripts/kbd-item-run.mjs"` works one scenario of a version 2
-contract:
+### Contracts adopting `scenarioAdmission`
+
+Read the frozen inventory and selected action with
+`prometheus kbd --path <project> phase readiness --id <phase> --json`. Use the
+signed first-run authority for the selected eligible scenario. Submit the
+checker gate receipt through the installed adapter:
+
+```
+node "<package-root>/scripts/kbd-item-run.mjs" record --phase <phase> --item <scenario> --receipt <checker-gate-id>
+```
+
+Include the signed reviewer judgment when the adopted observation requires one.
+The writer checks the enrolled harness identity, captured observation and
+required control. A summary or process exit cannot clear a missing predicate.
+For a signed control-only repair, run the selected item. The adapter uses the
+retained checker receipt and dispatches only the named replacement control.
+Read readiness again after a handoff, an ambiguous response or a refused close.
+If the reason and action are unchanged, report the missing evidence and owner
+and stop dispatching. Preserve the native revision, receipt IDs/digests, blocker
+IDs and next action at handoff. Keep provider continuation in its original
+adapter. An incompatible writer leaves the new phase blocked.
+
+### Legacy version 2 contracts
+
+`node "<package-root>/scripts/kbd-item-run.mjs"` works one scenario at a time:
 
 | Step | Command | Effect |
 |---|---|---|

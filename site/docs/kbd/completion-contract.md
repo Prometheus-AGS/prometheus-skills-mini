@@ -61,7 +61,7 @@ live in the repository document
 
 ## Record one scenario at a time
 
-Mini 1.23.0 uses the same native receipt and readiness rules as Full.
+Mini uses the shared native receipt and readiness rules.
 An accepted receipt resolves only its named scenario at its current
 attempt. Use `prometheus kbd phase readiness --id phase-id --json` to
 find outstanding items, resolve them separately, and close only through
@@ -73,3 +73,33 @@ Lean 4 checks narrow predicates extracted from the shared Rust source.
 It is not required to install or use Mini, and does not replace VLBV in
 your actual harness. Install Mini in its own supported location rather
 than over Full.
+
+## Requalify a settled focused validation
+
+Mini 1.23.1 supports a signed successor for one exact Git candidate. The
+operator binds the original focused grant and its three settled passing receipts
+to the new commit and tree, a fresh prepared root, and the verified inputs for
+that candidate. The successor keeps the same scenario and owner within the
+existing frozen parent scope. Each original grant can have one requalification
+successor. The native CLI requires Unix file identity for this operation, so
+it is available on macOS and Linux and refused on native Windows.
+
+After the native writer admits the authorization, keep the returned
+`grantSha256`. Check it against the successor shown by the focused item
+worklist. Phases that opted into scenario admission show canonical readiness
+in the worklist command. Run these commands separately from the consumer
+project with the same qualified `prometheus` CLI on PATH. Worklist exit code 8
+means items remain open.
+
+```text
+prometheus kbd validation recover-focus --authorization candidate.json --signature candidate.json.sig
+node "<pack-root>/scripts/kbd-item-run.mjs" worklist --phase <phase-id>
+node "<pack-root>/scripts/kbd-item-run.mjs" run --phase <phase-id> --item <scenario-id> --grant <successor-digest>
+```
+
+The runner requires the admitted successor grant. It runs preparation before
+the adopted case, then runs the dependent negative control. The predecessor’s
+receipts remain in the journal. Use the usual authorized phase-close path after
+the current evidence clears the remaining items.
+
+See the [candidate requalification requirement](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/openspec/specs/kbd-scenario-admission/spec.md#requirement-requalify-one-exact-git-candidate-after-a-settled-focused-pass).

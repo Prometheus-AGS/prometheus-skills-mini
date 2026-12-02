@@ -14,3 +14,9 @@ The pack SHALL route receipt decisions through the canonical native writer and S
 
 ### Requirement: Scope of proof
 The Full release SHALL link checked Lean theorems to the extracted Rust admission and closure predicates; Mini SHALL use the same native source revision. Neither SHALL require Lean or hosted inference to run the shipped CLI.
+
+#### Scenario: Shipped CLIs use the same checked predicates offline
+- **GIVEN** Full's build evidence links the checked Lean theorems to the extracted Rust admission and closure predicates
+- **AND** the Full and Mini CLI artifacts were built from the same native source revision
+- **WHEN** each shipped CLI records the same signed receipt and evaluates closure in an equivalent project without Lean installed or access to hosted inference
+- **THEN** both CLIs report the same canonical admission and closure decisions

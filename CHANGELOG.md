@@ -5,6 +5,10 @@ All notable changes to prometheus-skills-mini are recorded here. The format foll
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Earlier releases are
 recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
+## [1.23.1] - Unreleased
+
+- Requalify a settled focused validation against a newly signed Git candidate. Mini selects the candidate-specific grant and preserves the prior receipts. Its native CLI builds from Full `e633193b`.
+
 ## [1.23.0] - 2026-12-01
 
 - Native CLI 1.19.0 uses the same Full 1.23.0 receipt and closure implementation. Mini mirrors the scoped admission flow and does not add a Lean runtime or inference dependency.

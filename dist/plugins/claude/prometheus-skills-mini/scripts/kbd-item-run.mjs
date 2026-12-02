@@ -27,7 +27,7 @@ import {
   ATTEMPT_SCHEMA, OBSERVATION_SCHEMA, VERDICTS, LEDGER_DIR, CLOSURE_INPUT,
   sha256, readJson, hashFile, gateId, isSafeId, isDigest, supportsItems, selectCommands,
   receiptFor, stableJson, prerequisiteMarker, composeEvidence, writeAtomic,
-  renderLines, writeViews
+  renderLines, writeViews, candidateDispatchBlocked
 } from '../lib/kbd/worklist.mjs';
 import {
   focusedSourceDigestMatches, focusedGrantFor, focusedCommands, focusedAttemptSelection,
@@ -200,6 +200,10 @@ function runItem() {
   } else {
     const item = worklistOf(context).open.find(entry => entry.id === scenarioId);
     if (!item) refuse(`${scenarioId} is not an open item of phase ${phase}`);
+    if (item.candidateGrant && candidateDispatchBlocked(item.reason)) refuse(`${scenarioId}: ${item.reason}; ${item.nextAction}`);
+    if (item.candidateGrant && grant !== item.candidateGrant) {
+      refuse(`${scenarioId}: use the admitted candidate-specific grant; ${item.nextAction}`);
+    }
     if (item.reason.startsWith('unsettled')) refuse(`${scenarioId}: ${item.reason}; ${item.nextAction}`);
   }
   if (grant) return runFocused(context, scenarioId, grant);

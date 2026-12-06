@@ -12,7 +12,7 @@ metadata:
 
 ## Optional staged team
 
-For staged work, bind the packet to the accepted roster revision and assignment generation. Include only the relevant workspace, scope, route, approved skill pins, remaining budget, outstanding effects and evidence references. Use the roster intent for transfer and the target harness for discovery before dispatch. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+For staged work, bind the packet to the accepted roster revision and assignment generation. Include only the relevant workspace, scope, route, approved skill pins, remaining budget, outstanding effects and evidence references. Use the roster intent for transfer and the target harness for discovery before dispatch. Read `roster-context` for the accepted assignment and include its revision, references and usage receipts in the handoff. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
 
 
 Load the existing state and companion `agent-team-creator` runtime. Read its

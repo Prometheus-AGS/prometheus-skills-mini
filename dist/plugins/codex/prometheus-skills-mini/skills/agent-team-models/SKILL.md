@@ -12,7 +12,7 @@ metadata:
 
 ## Optional staged team
 
-For a staged assignment, compare configured routes against its brief and remaining budget. Record the effective deployment limits, data policy, authorization, eligible fallback and task-specific evidence. Recheck after a change of role, harness, route, skill or budget. Qualify exact skill bytes and their paired benefit on that route before role admission. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+For a staged assignment, compare configured routes against its brief and remaining budget. Record the effective deployment limits, data policy, authorization, eligible fallback and task-specific evidence. Recheck after a change of role, harness, route, skill or budget. Qualify exact skill bytes and their paired benefit on that route before role admission. Call `models-select` with the staged assignment ID and role ID to see hard filters, deployment evidence and eligible fallbacks. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
 
 
 Use the companion `agent-team-creator` compiled runtime and read its

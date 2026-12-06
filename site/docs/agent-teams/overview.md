@@ -29,6 +29,8 @@ claims. Assign disjoint write ownership before parallel edits.
 
 An operator can form a bounded discovery team from a goal or a versioned Origin Story, reconcile its findings and owners at Plan, and preview changes while independent work continues. Use the creator CLI to inspect the roster, preview a change, apply a versioned intent and admit the affected role. Required skill provisioning checks exact reviewed bytes and native Codex discovery. Other targets report their discovery limits.
 
+Use `roster-draft` for discovery, `roster-diff` plus `roster-preview` for Plan or a live change, and `roster-context` for the accepted handoff. A required skill becomes usable after a fresh inventory reports its exact enabled project path. Codex has a native inventory reader. Other targets require a configured, digest-pinned host adapter.
+
 [Project-local roster procedure](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/skills/agent-team-creator/references/staged-roster.md)
 
 ## Work at the right level

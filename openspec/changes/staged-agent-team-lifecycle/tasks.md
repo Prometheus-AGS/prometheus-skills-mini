@@ -7,11 +7,11 @@
 ## 2. Canonical contract
 
 - [x] 2.1 Record the Full #298 handoff commit and corpus digests. Verify identity against the canonical PR or Loci handoff and import shared expectations unchanged.
-- [ ] 2.2 Bind the local creator and phase readers to the canonical discovery and Plan decisions. Verify story states, skipped Analyze, findings replay and disjoint ownership on the shared fixtures.
-- [ ] 2.3 Extend the authoritative state writer and handoff to preview, reconcile, fence and apply live revisions. Exercise replay, conflicting writers, uncertain effects, stale results and a running unaffected sibling.
-- [ ] 2.4 Qualify configured routes and eligible fallbacks at each checkpoint. Compare decisions for misleading limits, unavailable entitlement, restricted data and unrepresentable role overrides.
-- [ ] 2.5 Vet and materialize exact project skills. Verify a real fixture download and discovery, wrong and global-only copies, cache hit/miss, rollback, duplicate requests, unsafe dependencies, denied or benefit-free candidates and adding a required skill during execution.
-- [ ] 2.6 Document supported harnesses, route limitations, recovery and optional single-agent behavior. Verify installed copies and generated consumers match the reviewed source and fixture decisions.
+- [x] 2.2 Bind the local creator and phase readers to the canonical discovery and Plan decisions. Verify story states, skipped Analyze, findings replay and disjoint ownership on the shared fixtures.
+- [x] 2.3 Extend the authoritative state writer and handoff to preview, reconcile, fence and apply live revisions. Exercise replay, conflicting writers, uncertain effects, stale results and a running unaffected sibling.
+- [x] 2.4 Qualify configured routes and eligible fallbacks at each checkpoint. Compare decisions for misleading limits, unavailable entitlement, restricted data and unrepresentable role overrides.
+- [x] 2.5 Vet and materialize exact project skills. Verify a real fixture download and discovery, wrong and global-only copies, cache hit/miss, rollback, duplicate requests, unsafe dependencies, denied or benefit-free candidates and adding a required skill during execution.
+- [x] 2.6 Document supported harnesses, route limitations, recovery and optional single-agent behavior. Verify installed copies and generated consumers match the reviewed source and fixture decisions.
 
 ## 3. Qualification
 

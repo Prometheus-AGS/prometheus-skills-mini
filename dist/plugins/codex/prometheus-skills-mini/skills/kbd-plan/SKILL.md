@@ -11,7 +11,7 @@ metadata:
 
 ## Optional staged team
 
-At Plan entry, compare the provisional roster with the current story, assessment, available findings and accepted capability slices. Record keep, add, remove and reassign decisions with reasons. Bind the accepted roster revision and assignment references to the existing plan and handoff. Record each write boundary, dependency, evidence, route and remaining budget. Preserve Analyze-skip and the single-builder path. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+At Plan entry, compare the provisional roster with the current story, assessment, available findings and accepted capability slices. Record keep, add, remove and reassign decisions with reasons. Bind the accepted roster revision and assignment references to the existing plan and handoff. Record each write boundary, dependency, evidence, route and remaining budget. Preserve Analyze-skip and the single-builder path. Use `roster-diff` with the adopted capability assignments, then record the accepted `roster-context` references in the plan. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
 
 
 ## User goals, value, and business rules

@@ -11,7 +11,7 @@ metadata:
 
 ## Optional staged team
 
-Read the accepted roster intent and current assignment generation on resume. Reconcile pending effects and check route fit and required project skill discovery before admitting the affected role. A previously accepted intent can be replayed by its original identity. Preserve ongoing siblings and carry forward their evidence. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+Read the accepted roster intent and current assignment generation on resume. Reconcile pending effects and check route fit and required project skill discovery before admitting the affected role. A previously accepted intent can be replayed by its original identity. Preserve ongoing siblings and carry forward their evidence. Read `roster-context` before resuming. Repeat the accepted intent on an uncertain response and reconcile the affected worker before another dispatch. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
 
 
 Resume an explicitly paused KBD run. A normal assistant response is never a

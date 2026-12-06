@@ -11,7 +11,7 @@ metadata:
 
 ## Optional staged team
 
-For a staged team, record the roster revision, cited evidence and whether the specialist, route or skill changed closure correctness, elapsed time, quota, interventions, duplicated work or handoff failures. Record negative and unknown results explicitly. Submit any proposed future roster or skill change to the operator. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+For a staged team, record the roster revision, cited evidence and whether the specialist, route or skill changed closure correctness, elapsed time, quota, interventions, duplicated work or handoff failures. Record negative and unknown results explicitly. Submit any proposed future roster or skill change to the operator. Read the accepted `roster-context` and the observed `roster-account` usage receipts for the assignment. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
 
 
 Run the **Reflect** phase of the KBD lifecycle.

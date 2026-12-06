@@ -316,7 +316,7 @@
     },
     {
       "path": "lib/platform/openspec/README.md",
-      "sha256": "sha256:76d6bb1f616f6df2757664aacb0557e96652836ba1808c5248780ddbef71b683"
+      "sha256": "sha256:80bbcad840640431f2b9c9c6e95c9bb868f3f9bcc3decaabcfdc406a3acc27c9"
     },
     {
       "path": "lib/platform/openspec/backup.mjs",
@@ -328,11 +328,11 @@
     },
     {
       "path": "lib/platform/openspec/lifecycle.mjs",
-      "sha256": "sha256:19dbe4ca2bfa13a1251f370906e29b56c47f6f833e5fcc8fca7e6ca0e20e87a3"
+      "sha256": "sha256:6ef0fdef6d35a1b1c92614492e7a74aa76ad0b9c6e6efc1940ca0f7b7b9abf9a"
     },
     {
       "path": "lib/platform/openspec/materialize.mjs",
-      "sha256": "sha256:cf46afb60332a93aa49c222e63d7c3fb33bc25b4a06baa4beb0f506c3234cc5a"
+      "sha256": "sha256:48f6fcf246e6d3291d218509661ff305b8c87ee6fe61dae0329d2b96a5bdacdf"
     },
     {
       "path": "lib/platform/openspec/runtime.mjs",
@@ -340,7 +340,7 @@
     },
     {
       "path": "lib/platform/openspec/state.mjs",
-      "sha256": "sha256:8949938254eec6670b4a918c2507a210c2f809e0d46fe8003728e6129cf4f52f"
+      "sha256": "sha256:5c5f821634706ec7f5a0bfffe054371a3334c82b9e66e734c4290584a8536004"
     },
     {
       "path": "lib/platform/paths.mjs",
@@ -492,7 +492,7 @@
     },
     {
       "path": "skills/agent-team-creator/SKILL.md",
-      "sha256": "sha256:bcc8e36c90c92e309676eefd1e4e6be3e009ceb42a4eb2294cdf1be15d89eca1"
+      "sha256": "sha256:107d02e30ac96d13f15aa41d2a1cd170e1bfc0ac17b36f784ee2a2154c72b61a"
     },
     {
       "path": "skills/agent-team-creator/agents/openai.yaml",
@@ -571,6 +571,10 @@
       "sha256": "sha256:11362d423ddb1575d1593fa11c4f563e29174614c7e9d4a2f6a1fd18e0f51086"
     },
     {
+      "path": "skills/agent-team-creator/references/staged-roster.md",
+      "sha256": "sha256:af43d05c1e7d49db53094e2187960657b3b2c7c4d661af90e5c33860dcef28d2"
+    },
+    {
       "path": "skills/agent-team-creator/references/task-handoff.md",
       "sha256": "sha256:efd7d97d788f4c38e433c5051d9b838204ee7cbe5015b1ff955f96d58b9a146b"
     },
@@ -611,8 +615,12 @@
       "sha256": "sha256:76cc330bac411d91f14280979848607b00646bf55c1d4ef202805a3e39630e32"
     },
     {
+      "path": "skills/agent-team-creator/runtime/src/assigned-skills.mts",
+      "sha256": "sha256:1750399cbc50ae1d736aec0d70d6b1ae28971513d075126359fbcbcbf8bcf12b"
+    },
+    {
       "path": "skills/agent-team-creator/runtime/src/cli.mts",
-      "sha256": "sha256:b81e5c8d91d5686188fbe5e34c994f97a7764f3d4f1158fdedcf321672ac1245"
+      "sha256": "sha256:b9b29715a9681c2dc1c94eca550b8085dda4e4e537e24db8eedbfd3234cfcfe2"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/export-files.mts",
@@ -632,7 +640,15 @@
     },
     {
       "path": "skills/agent-team-creator/runtime/src/handoff.mts",
-      "sha256": "sha256:c369506d654ac33173b67b2b5493c3991d04b8ca66f8701dd170c56b50c8ea71"
+      "sha256": "sha256:17f1a573472b7ba5107b5b91db9d419b08030a36629f9fe23ebadf2a14b196cf"
+    },
+    {
+      "path": "skills/agent-team-creator/runtime/src/lifecycle-policy.mts",
+      "sha256": "sha256:764d5ff1b588302ed4bfbd941466ed38e41a2798a7aa9e2a39a638924c882b30"
+    },
+    {
+      "path": "skills/agent-team-creator/runtime/src/lifecycle.mts",
+      "sha256": "sha256:f8ed86c94feb086f4c0394924af46d4794fd193c2787fb2e8ba15ddcb9e402cf"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/memory.mts",
@@ -663,24 +679,40 @@
       "sha256": "sha256:037fb6cfbd17dd6417e002c5ab7f7c13db7b731623fb2295a0f908f51eabcfb8"
     },
     {
+      "path": "skills/agent-team-creator/runtime/src/provisioning-journal.mts",
+      "sha256": "sha256:7e113acf2ea1b746629353f5d7647eea11c1b2fb1c9021c4e14473954d80fa18"
+    },
+    {
+      "path": "skills/agent-team-creator/runtime/src/roster-lineage.mts",
+      "sha256": "sha256:73278611ab6e46f935172712ee07a77770943e18c26ced18fa8898cf16c61537"
+    },
+    {
+      "path": "skills/agent-team-creator/runtime/src/roster/assignments.mts",
+      "sha256": "sha256:5c9a024a014140a6c76b2c1b691374fd04c69087aa601932827be8580380d8b3"
+    },
+    {
+      "path": "skills/agent-team-creator/runtime/src/skills-discovery.mts",
+      "sha256": "sha256:3222987c1592e4882e71f6f58ff25e3e2b58cfe16e06c4646d24d44d60a6d738"
+    },
+    {
       "path": "skills/agent-team-creator/runtime/src/state-kbd.mts",
       "sha256": "sha256:fd3315928a53f96bdf06ac759509affbfe74a912af4b94f636076e7302d5860e"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/state-tasks.mts",
-      "sha256": "sha256:97a0b2986b597636e3a9f1855f0aec88fa9fdfa818404d690d6a40e338e449b2"
+      "sha256": "sha256:3d61f404c6c8b547f9a80a4737628939d64234f73e9f77a18c3326a7b856e530"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/state-validation.mts",
-      "sha256": "sha256:cee32a9c69dfb5ad7259144ed0d9209c10fc003df62d54028f7b00cc0cbbe147"
+      "sha256": "sha256:a640ac709c1e4c55524dc4a7dfb38364d1d9c71ec4e92911b7932027646372f8"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/state.mts",
-      "sha256": "sha256:51f9b29c50ca14c8ce6af539c203390f44d6215b7c98fb312abd4cee4dacd797"
+      "sha256": "sha256:728c9250347d117c565bdb3ea3dbcee2df811588c58ab66d3b8b1e1a618632f5"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/types.mts",
-      "sha256": "sha256:c2d3ff31892e41acae4c3a0426cb1af0ccdd926b8fe3c676caff39b37eb25167"
+      "sha256": "sha256:cb9f419ebb0fbcb2ec6979e2fcd944b567b7cc0405901cd4fd8a13f678142faf"
     },
     {
       "path": "skills/agent-team-creator/runtime/src/uar-client.mts",
@@ -752,15 +784,15 @@
     },
     {
       "path": "skills/agent-team-creator/runtime/test-src/fixture.mts",
-      "sha256": "sha256:ee2911b7ec3bc832ee6372ff3064e96fab77e2f1836035c35453ee9558eb734a"
+      "sha256": "sha256:b8ad8fd966c4f319fd1a8cc061597badb40e026a0e24c79ec8dac1391a78ef6c"
     },
     {
       "path": "skills/agent-team-creator/runtime/test-src/kbd.integration.mts",
-      "sha256": "sha256:af46a51cb71bf8ea300e18c9a534941703934656fa3b9246dcc56a87bef796a5"
+      "sha256": "sha256:f9d68369b6993c140aa19cabe9f2fa18c642bbc1e0a10cb988b43320e24b0377"
     },
     {
       "path": "skills/agent-team-creator/runtime/test-src/models-memory.integration.mts",
-      "sha256": "sha256:8ab207b37cbbf32d7f25da6a52901fb761377401c82d418aafeab3988d4ef7f7"
+      "sha256": "sha256:17ac60ffa91a09f61eb1f792e3b0ea1014de5af8f5ea8dc0a49fb764f39ca24e"
     },
     {
       "path": "skills/agent-team-creator/runtime/test-src/state.integration.mts",
@@ -777,6 +809,10 @@
     {
       "path": "skills/agent-team-creator/schemas/project-routing.schema.json",
       "sha256": "sha256:a868133067fe40154e0226c180c5c2e6d77d23a304c7739bd0ab9ca044633471"
+    },
+    {
+      "path": "skills/agent-team-creator/schemas/staged-team-decision.v1.schema.json",
+      "sha256": "sha256:07be3e0319b13645982a4a91b68a5bd77d19b41e649a794e163694750aeb6274"
     },
     {
       "path": "skills/agent-team-creator/schemas/team.schema.json",
@@ -895,8 +931,12 @@
       "sha256": "sha256:656aca2b1673ba638a8af20ca37e20f283c45af5a23c6780559108bffe0655c5"
     },
     {
+      "path": "skills/agent-team-creator/scripts/assigned-skills.mjs",
+      "sha256": "sha256:625d21fa24534b8956022ba3a0173086fb70172a19ad6d9230cf53e09b0e9f1c"
+    },
+    {
       "path": "skills/agent-team-creator/scripts/cli.mjs",
-      "sha256": "sha256:573737a5525c2c9c39ed23560789b19c50bf291195440c9659ef7a7211ae12b8"
+      "sha256": "sha256:349bac0fa01124467dc8c698dc11ed09e49e91b925a8f12b3be5436327b1a8fe"
     },
     {
       "path": "skills/agent-team-creator/scripts/export-files.mjs",
@@ -916,7 +956,15 @@
     },
     {
       "path": "skills/agent-team-creator/scripts/handoff.mjs",
-      "sha256": "sha256:3a74f16bb04e942d6a9c6fd7a33bf6edd2e4d98deaf26447cbce8896035e0767"
+      "sha256": "sha256:849c2839a9962a0c506970952986b2228cefff590e6578b3ccff4b77e1280d68"
+    },
+    {
+      "path": "skills/agent-team-creator/scripts/lifecycle-policy.mjs",
+      "sha256": "sha256:fc10290a372dc2a19c8e233f2876974ea246fc5a843352724f4a284aa360475e"
+    },
+    {
+      "path": "skills/agent-team-creator/scripts/lifecycle.mjs",
+      "sha256": "sha256:927d1ae2ac405fec16a701af1931c89768c5779e963fb67aaefb8b945d5d2e97"
     },
     {
       "path": "skills/agent-team-creator/scripts/memory.mjs",
@@ -947,20 +995,36 @@
       "sha256": "sha256:45736cc6602bc4bd971418ea0ad49a0dff479c848bf4b63520f094473e4b4f6c"
     },
     {
+      "path": "skills/agent-team-creator/scripts/provisioning-journal.mjs",
+      "sha256": "sha256:42ebed050b509659c11c89fcbce98a51bc8feea03e01137dbcba537698f18634"
+    },
+    {
+      "path": "skills/agent-team-creator/scripts/roster-lineage.mjs",
+      "sha256": "sha256:bd0d9b5aefb39fb48706e0264eddbf84b0496c60cf63c313f1020a20528b3b8c"
+    },
+    {
+      "path": "skills/agent-team-creator/scripts/roster/assignments.mjs",
+      "sha256": "sha256:fe70449b92cf3e050e8895ad554e9dc805616c19d83b187626bfad49e637a266"
+    },
+    {
+      "path": "skills/agent-team-creator/scripts/skills-discovery.mjs",
+      "sha256": "sha256:f56b5a6613673322d441413049ddfb31e2b441812ae3c77204ed7840e611c518"
+    },
+    {
       "path": "skills/agent-team-creator/scripts/state-kbd.mjs",
       "sha256": "sha256:4504194bccbc005e6774eb26c5829aa0d0ef2b5236a37cc74dca47d22bb9dc40"
     },
     {
       "path": "skills/agent-team-creator/scripts/state-tasks.mjs",
-      "sha256": "sha256:3ef330a0f3689da1bd74f8a1998f51877c2e4f0d79d0b1fd23ff3b593504120d"
+      "sha256": "sha256:a9f20aaed4b70ad2fe0b376645478f09f9c631cd981edafd747b5a47a487505e"
     },
     {
       "path": "skills/agent-team-creator/scripts/state-validation.mjs",
-      "sha256": "sha256:4860285b48243a6dab88334de86f6dc5a2dea643725fd91dd2f3f60b78c5695d"
+      "sha256": "sha256:5ea98b274d8e1a47ff24c0166686e6f2c86ae26d8b04322cdedae3d54b417937"
     },
     {
       "path": "skills/agent-team-creator/scripts/state.mjs",
-      "sha256": "sha256:90ef7e07aae91ef787245d384fdac1c5e99fc676fa40db7d34bc1044257c9928"
+      "sha256": "sha256:26161b3ce39a0f29b1c426fb486dc5950a838f4ef3ded791b63d5ac276b77725"
     },
     {
       "path": "skills/agent-team-creator/scripts/types.mjs",
@@ -1036,23 +1100,31 @@
     },
     {
       "path": "skills/agent-team-creator/tests/fixture.mjs",
-      "sha256": "sha256:f5e355cba3a37c1dd4f451a3fe75306b20c7dd2dd9336b0b743f06703bc2ecc7"
+      "sha256": "sha256:bcad13ee42bd22939d434c92591321f51e64f52c852b372cabd7c9acb3bcb3cf"
     },
     {
       "path": "skills/agent-team-creator/tests/kbd.integration.mjs",
-      "sha256": "sha256:a2cbb47c9ba58acbbc9f87b349261d59e39a2f56803122dfa292a41823ae63c4"
+      "sha256": "sha256:bc766c2e91ae8c1b6aa3c9e3621e0cb41ab14e41e648d58b2cdf14dc9a4c7564"
     },
     {
       "path": "skills/agent-team-creator/tests/models-memory.integration.mjs",
-      "sha256": "sha256:67ad527970cd2900ff84662dce8b00bb8aafa27778247e2f07158957fdd9b15a"
+      "sha256": "sha256:bd5ee251cef69d4480d4d68d70cd737c99b637b15d8954c9f823da48770c9740"
     },
     {
       "path": "skills/agent-team-creator/tests/state.integration.mjs",
       "sha256": "sha256:cba40b6f55a8bfae3cc953b56bf441c120e12719d0be05ec232c7e9d93f7b629"
     },
     {
+      "path": "skills/agent-team-creator/vendor/js-yaml.LICENSE",
+      "sha256": "sha256:a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+    },
+    {
+      "path": "skills/agent-team-creator/vendor/js-yaml.mjs",
+      "sha256": "sha256:1928c9ca89e6af32eb3c88e992c37f5b9f3befade4d62209f5bff8c58ae4f963"
+    },
+    {
       "path": "skills/agent-team-handoff/SKILL.md",
-      "sha256": "sha256:fe78be6b0912006ce8039fa086d0959e2de036a07faafebc861aea25df90c093"
+      "sha256": "sha256:08aa4f251fbf097b67fd0bfd88edcc0a0361243245dfbccf59d66563fb5a6569"
     },
     {
       "path": "skills/agent-team-handoff/agents/openai.yaml",
@@ -1060,7 +1132,7 @@
     },
     {
       "path": "skills/agent-team-manage/SKILL.md",
-      "sha256": "sha256:fd80801157626b606de2147a4a2b1139ef44cc40fb5a2877c7918dab920a4be1"
+      "sha256": "sha256:facc129e69b2baf175b0fee8f11ca7841561b9fafbfc40709f59feb36faac659"
     },
     {
       "path": "skills/agent-team-manage/agents/openai.yaml",
@@ -1068,7 +1140,7 @@
     },
     {
       "path": "skills/agent-team-models/SKILL.md",
-      "sha256": "sha256:1d5bdc4306a02986129563954cbac2b7697b13d3a87771168b4cb6006f912a5c"
+      "sha256": "sha256:753770ae0c88c91d05928204a5f28e1ac80bafc2e1093ad73db8424cc6b8b6a8"
     },
     {
       "path": "skills/agent-team-models/agents/openai.yaml",
@@ -2032,7 +2104,7 @@
     },
     {
       "path": "skills/kbd-analyze/SKILL.md",
-      "sha256": "sha256:8f35568cf8080825b1357949d5e2c2446afca2f7219d40b1e25aeba5d03837ba"
+      "sha256": "sha256:8c7f175b8a912d16b4b25a16767b608765d7e0049dd101501d18d9560e803ebd"
     },
     {
       "path": "skills/kbd-apply/SKILL.md",
@@ -2040,7 +2112,7 @@
     },
     {
       "path": "skills/kbd-assess/SKILL.md",
-      "sha256": "sha256:95e17ce47ef6db60de6b2baa7f1921b345712215fe872da93411ae0dd4167f49"
+      "sha256": "sha256:b5158e35c3fc92c76e35796abc87fe23a195c636fbaf636ed05149b55f7d3442"
     },
     {
       "path": "skills/kbd-audit/SKILL.md",
@@ -2072,7 +2144,7 @@
     },
     {
       "path": "skills/kbd-execute/SKILL.md",
-      "sha256": "sha256:011de917955ed8928a4bd0bec6bf5fd57550ce14c5601b0cee0de39986b1221e"
+      "sha256": "sha256:c3889907c5079cee1ef51447449694ea3bc41ae4bafb00185c7f6a2af7614d20"
     },
     {
       "path": "skills/kbd-goal-check/SKILL.md",
@@ -2088,7 +2160,7 @@
     },
     {
       "path": "skills/kbd-init/SKILL.md",
-      "sha256": "sha256:1fbb27d60337fc2f1835b866915dc61735fc744dbc1d299409f1e57256a1a4d9"
+      "sha256": "sha256:01290317e06c95f181be248744fbb805ae97bfc9022b67fea4c899eb9d519ec3"
     },
     {
       "path": "skills/kbd-init/references/constraints.md",
@@ -2140,19 +2212,19 @@
     },
     {
       "path": "skills/kbd-new-child/SKILL.md",
-      "sha256": "sha256:ad9c44748cac816f7635f54c781962a9d795f0dadce7b17f207655298fba3b84"
+      "sha256": "sha256:68d220e463c0a1cbed3ec0c436396361062b976190a0e9d77d7e6431843e5217"
     },
     {
       "path": "skills/kbd-new-phase/SKILL.md",
-      "sha256": "sha256:45f49fda3377a4f1f19a05f5e6aae4544eabfb2d96d048d460043ff4daa60c2f"
+      "sha256": "sha256:b975c5f47553e2d449f45db4a71f1ae56df33eb16cceb79baea08ba602e6f268"
     },
     {
       "path": "skills/kbd-next-child/SKILL.md",
-      "sha256": "sha256:5700a0764fcf4c305a29b0ab97a3fe186c1bfd0f26ea1d27dd9623cb9014342e"
+      "sha256": "sha256:5d154e71f9b9ae2c95e4276a205e0eb0cbb2a3d9a580b1c528bad5d20d94014c"
     },
     {
       "path": "skills/kbd-next-phase/SKILL.md",
-      "sha256": "sha256:3e06692245997a6a2e003a37c527e4b0880fe9dc4809a492e328d923978e855b"
+      "sha256": "sha256:0fbb3867a9d0343469905b235c63408e3fdd72c0263dd752597cd5dcc04c1d0d"
     },
     {
       "path": "skills/kbd-pause/SKILL.md",
@@ -2160,7 +2232,7 @@
     },
     {
       "path": "skills/kbd-plan/SKILL.md",
-      "sha256": "sha256:baf6a27de9cf938e4703720d481b6cba63b0e8f0ffb93a452a4628f5ac686483"
+      "sha256": "sha256:77299575e8affe52a8f7b21de10faa4e2ab7428b4edf87e6e4ed86e8622e0dde"
     },
     {
       "path": "skills/kbd-plan/references/task-model-selection.md",
@@ -2168,7 +2240,7 @@
     },
     {
       "path": "skills/kbd-process-orchestrator/SKILL.md",
-      "sha256": "sha256:806e4ff8f3dfbd2ea4d02e53a68009d61ab6073012821b98e6328e5d62111b1d"
+      "sha256": "sha256:9cb58bcc20a0780641ddd4c14c3d9237d76a36a3cf04454a9c27bb8033053fcf"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/boundaries.md",
@@ -2212,15 +2284,15 @@
     },
     {
       "path": "skills/kbd-reflect/SKILL.md",
-      "sha256": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
+      "sha256": "sha256:f9cb28ca98827e89d5d0418db866ca08c05fd20036517a883a647cad92dab119"
     },
     {
       "path": "skills/kbd-resume/SKILL.md",
-      "sha256": "sha256:2acb82c6c77774834f4be6bac134324e088ea479b6246958a73e55ba9aab900b"
+      "sha256": "sha256:85451400be50788c41813248fc14df01c72bce1f74d1bb6fa9a87dee6d575a0d"
     },
     {
       "path": "skills/kbd-spec/SKILL.md",
-      "sha256": "sha256:7229ac7471f1db3cdc4ef08950fb7ef3747ab6179799a481e6900bad5af9c958"
+      "sha256": "sha256:d2c7ad48877847cf6a649b77d2fb7a2b912659e0e4b5222e84ec3c29a760e569"
     },
     {
       "path": "skills/kbd-status/SKILL.md",
@@ -3628,7 +3700,7 @@
           "skills/adversarial-review/references/model-configuration.md",
           "skills/adversarial-review/references/output-contract.md"
         ],
-        "digest": "sha256:cd07fb44cf8f4c6c7522e4a5572a791feffa71a9b02674541884e5e598045eda"
+        "digest": "sha256:49e51fd1cc037ccd92c5ab95e484cedfd271a1a62db6054d9e3001b979cb8d2b"
       }
     },
     {
@@ -3636,7 +3708,7 @@
         "id": null,
         "name": "agent-team-creator",
         "version": "1.3.1",
-        "artifactDigest": "sha256:bcc8e36c90c92e309676eefd1e4e6be3e009ceb42a4eb2294cdf1be15d89eca1"
+        "artifactDigest": "sha256:107d02e30ac96d13f15aa41d2a1cd170e1bfc0ac17b36f784ee2a2154c72b61a"
       },
       "entrypoint": "skills/agent-team-creator/SKILL.md",
       "roots": [
@@ -3780,6 +3852,7 @@
           "skills/agent-team-creator/references/models-memory.md",
           "skills/agent-team-creator/references/native-harnesses.md",
           "skills/agent-team-creator/references/project-installation.md",
+          "skills/agent-team-creator/references/staged-roster.md",
           "skills/agent-team-creator/references/task-handoff.md",
           "skills/agent-team-creator/references/uar-deployment.md",
           "skills/agent-team-creator/runtime/.gitignore",
@@ -3790,12 +3863,15 @@
           "skills/agent-team-creator/runtime/src/adapters-local.mts",
           "skills/agent-team-creator/runtime/src/adapters-services.mts",
           "skills/agent-team-creator/runtime/src/adapters.mts",
+          "skills/agent-team-creator/runtime/src/assigned-skills.mts",
           "skills/agent-team-creator/runtime/src/cli.mts",
           "skills/agent-team-creator/runtime/src/export-files.mts",
           "skills/agent-team-creator/runtime/src/guidance.mts",
           "skills/agent-team-creator/runtime/src/handoff-provenance-validation.mts",
           "skills/agent-team-creator/runtime/src/handoff-provenance.mts",
           "skills/agent-team-creator/runtime/src/handoff.mts",
+          "skills/agent-team-creator/runtime/src/lifecycle-policy.mts",
+          "skills/agent-team-creator/runtime/src/lifecycle.mts",
           "skills/agent-team-creator/runtime/src/memory.mts",
           "skills/agent-team-creator/runtime/src/models-http.mts",
           "skills/agent-team-creator/runtime/src/models.mts",
@@ -3803,6 +3879,10 @@
           "skills/agent-team-creator/runtime/src/project-files.mts",
           "skills/agent-team-creator/runtime/src/project-install.mts",
           "skills/agent-team-creator/runtime/src/project-instructions.mts",
+          "skills/agent-team-creator/runtime/src/provisioning-journal.mts",
+          "skills/agent-team-creator/runtime/src/roster-lineage.mts",
+          "skills/agent-team-creator/runtime/src/roster/assignments.mts",
+          "skills/agent-team-creator/runtime/src/skills-discovery.mts",
           "skills/agent-team-creator/runtime/src/state-kbd.mts",
           "skills/agent-team-creator/runtime/src/state-tasks.mts",
           "skills/agent-team-creator/runtime/src/state-validation.mts",
@@ -3832,6 +3912,7 @@
           "skills/agent-team-creator/runtime/tsconfig.json",
           "skills/agent-team-creator/runtime/tsconfig.tests.json",
           "skills/agent-team-creator/schemas/project-routing.schema.json",
+          "skills/agent-team-creator/schemas/staged-team-decision.v1.schema.json",
           "skills/agent-team-creator/schemas/team.schema.json",
           "skills/agent-team-creator/schemas/uar-migration-diagnostics.schema.json",
           "skills/agent-team-creator/schemas/uar-package-authoring-v2.schema.json",
@@ -3861,12 +3942,15 @@
           "skills/agent-team-creator/scripts/adapters-local.mjs",
           "skills/agent-team-creator/scripts/adapters-services.mjs",
           "skills/agent-team-creator/scripts/adapters.mjs",
+          "skills/agent-team-creator/scripts/assigned-skills.mjs",
           "skills/agent-team-creator/scripts/cli.mjs",
           "skills/agent-team-creator/scripts/export-files.mjs",
           "skills/agent-team-creator/scripts/guidance.mjs",
           "skills/agent-team-creator/scripts/handoff-provenance-validation.mjs",
           "skills/agent-team-creator/scripts/handoff-provenance.mjs",
           "skills/agent-team-creator/scripts/handoff.mjs",
+          "skills/agent-team-creator/scripts/lifecycle-policy.mjs",
+          "skills/agent-team-creator/scripts/lifecycle.mjs",
           "skills/agent-team-creator/scripts/memory.mjs",
           "skills/agent-team-creator/scripts/models-http.mjs",
           "skills/agent-team-creator/scripts/models.mjs",
@@ -3874,6 +3958,10 @@
           "skills/agent-team-creator/scripts/project-files.mjs",
           "skills/agent-team-creator/scripts/project-install.mjs",
           "skills/agent-team-creator/scripts/project-instructions.mjs",
+          "skills/agent-team-creator/scripts/provisioning-journal.mjs",
+          "skills/agent-team-creator/scripts/roster-lineage.mjs",
+          "skills/agent-team-creator/scripts/roster/assignments.mjs",
+          "skills/agent-team-creator/scripts/skills-discovery.mjs",
           "skills/agent-team-creator/scripts/state-kbd.mjs",
           "skills/agent-team-creator/scripts/state-tasks.mjs",
           "skills/agent-team-creator/scripts/state-validation.mjs",
@@ -3899,9 +3987,11 @@
           "skills/agent-team-creator/tests/fixture.mjs",
           "skills/agent-team-creator/tests/kbd.integration.mjs",
           "skills/agent-team-creator/tests/models-memory.integration.mjs",
-          "skills/agent-team-creator/tests/state.integration.mjs"
+          "skills/agent-team-creator/tests/state.integration.mjs",
+          "skills/agent-team-creator/vendor/js-yaml.LICENSE",
+          "skills/agent-team-creator/vendor/js-yaml.mjs"
         ],
-        "digest": "sha256:69720cb1eabb80df6653b7b1a11f4cf7e3280fe7205be6f10611186723566fd9"
+        "digest": "sha256:041cd0c5bb842f3c73702dcf3ef3dfd10340c43662a144b306893fad34decb87"
       }
     },
     {
@@ -3909,7 +3999,7 @@
         "id": null,
         "name": "agent-team-handoff",
         "version": "1.1.0",
-        "artifactDigest": "sha256:fe78be6b0912006ce8039fa086d0959e2de036a07faafebc861aea25df90c093"
+        "artifactDigest": "sha256:08aa4f251fbf097b67fd0bfd88edcc0a0361243245dfbccf59d66563fb5a6569"
       },
       "entrypoint": "skills/agent-team-handoff/SKILL.md",
       "roots": [
@@ -4036,7 +4126,7 @@
           "skills/agent-team-handoff/SKILL.md",
           "skills/agent-team-handoff/agents/openai.yaml"
         ],
-        "digest": "sha256:9ce126dabef6d1d20163d335ba5285a9e921e227289379a41cd7c24bba952d92"
+        "digest": "sha256:84bd05f739bef2bc1cedaf674cf65b1681000ed7d5c49cb43bff4cad78d6409a"
       }
     },
     {
@@ -4044,7 +4134,7 @@
         "id": null,
         "name": "agent-team-manage",
         "version": "1.1.0",
-        "artifactDigest": "sha256:fd80801157626b606de2147a4a2b1139ef44cc40fb5a2877c7918dab920a4be1"
+        "artifactDigest": "sha256:facc129e69b2baf175b0fee8f11ca7841561b9fafbfc40709f59feb36faac659"
       },
       "entrypoint": "skills/agent-team-manage/SKILL.md",
       "roots": [
@@ -4171,7 +4261,7 @@
           "skills/agent-team-manage/SKILL.md",
           "skills/agent-team-manage/agents/openai.yaml"
         ],
-        "digest": "sha256:d0a89124980b8c1217762bc5e94707f0b820cef24486979d1507567f6178663e"
+        "digest": "sha256:ec77d70202aa30294101eb8a95457438edbd11d2d857ebf3045072483d693262"
       }
     },
     {
@@ -4179,7 +4269,7 @@
         "id": null,
         "name": "agent-team-models",
         "version": "1.0.0",
-        "artifactDigest": "sha256:1d5bdc4306a02986129563954cbac2b7697b13d3a87771168b4cb6006f912a5c"
+        "artifactDigest": "sha256:753770ae0c88c91d05928204a5f28e1ac80bafc2e1093ad73db8424cc6b8b6a8"
       },
       "entrypoint": "skills/agent-team-models/SKILL.md",
       "roots": [
@@ -4306,7 +4396,7 @@
           "skills/agent-team-models/SKILL.md",
           "skills/agent-team-models/agents/openai.yaml"
         ],
-        "digest": "sha256:6873d18e1e17de0375551b2b3b15f4c73f9b05170c81997a7800ee109f596f97"
+        "digest": "sha256:020ad26fc524d8bc9347a7b312eb90033861cc80fc8ff7695e654b319cf46920"
       }
     },
     {
@@ -4453,7 +4543,7 @@
           "skills/android-compose-adaptive/references/android/develop/ui/compose/tooling/debug.md",
           "skills/android-compose-adaptive/references/android/guide/navigation/navigation-3/recipes/material-listdetail.md"
         ],
-        "digest": "sha256:6c330de0356b63a6d74f17cae2ee6d05cd4a47a540284cf4c055446692874134"
+        "digest": "sha256:ccfbcab99f348b089b58fd5fc868f4d58b14f3e55399296d5743ec9a279e016e"
       }
     },
     {
@@ -4589,7 +4679,7 @@
           "skills/android-edge-to-edge/PROVENANCE.md",
           "skills/android-edge-to-edge/SKILL.md"
         ],
-        "digest": "sha256:476298b1c3465d9e58e4305bb06c9d8d8be80434cf8d85f822f261d301ff3bdc"
+        "digest": "sha256:da2a1cffdb9bc16ad8d4fd00de644e29288cd9a147ef7cb04d2db744297e7ad3"
       }
     },
     {
@@ -4723,7 +4813,7 @@
           "scripts/record-progress.mjs",
           "skills/artifact-refiner/SKILL.md"
         ],
-        "digest": "sha256:96c74e3303d380d674d77a9d99b64d97b869cf37678fd0bcf213600c4853d07a"
+        "digest": "sha256:31b2301108287905f472fbd0a769558c031299acc79314f16d121e41fd8b1c07"
       }
     },
     {
@@ -4858,7 +4948,7 @@
           "skills/bdd-cucumber-js/SKILL.md",
           "skills/bdd-cucumber-js/references/author-only.md"
         ],
-        "digest": "sha256:3da9074cc872745585966dee9b375bc594161766ed2312ce915bcf66e894f195"
+        "digest": "sha256:f15f58062917fd67f6b7530088f8eba7a7e7711cfc24053c907f57a135129978"
       }
     },
     {
@@ -5001,7 +5091,7 @@
           "skills/better-accessibility/screen-readers.md",
           "skills/better-accessibility/semantics-and-aria.md"
         ],
-        "digest": "sha256:d0dadb68bf45e51edc3c2dcdd0da63c175cc2472f33c3cfbb2b0b00081fa8357"
+        "digest": "sha256:b65364d3f8782cd163c3b8c4795b10b64394a1a6624d0632a38c81ea4bcd7ddd"
       }
     },
     {
@@ -5144,7 +5234,7 @@
           "skills/better-colors/palette-structure.md",
           "skills/better-colors/token-naming.md"
         ],
-        "digest": "sha256:2e0b30f4f6eed06ac5f6bc9f187b49c581ff18c83cb2a2937a1c316fbed5b728"
+        "digest": "sha256:867432c7b97582587f2c2a229ecd357a4040ffe16294559dc754f4bea86a3267"
       }
     },
     {
@@ -5282,7 +5372,7 @@
           "skills/better-interface/agents/openai.yaml",
           "skills/better-interface/review-format.md"
         ],
-        "digest": "sha256:94d51ad5586fe7b3f34fc5df8f69f385cdbfa16153f3cceb4517bc59bfea0a5f"
+        "digest": "sha256:3b96eb8427426c082db6cfbcd62a8120fa9f20d775aa06e7dd8880493d2f5cc1"
       }
     },
     {
@@ -5421,7 +5511,7 @@
           "skills/better-layout/grouping-and-alignment.md",
           "skills/better-layout/spacing-and-adaptivity.md"
         ],
-        "digest": "sha256:ff3a524d677cbc6a6cf5767975a1a83c05a226956f262a1baa90c266d59b172b"
+        "digest": "sha256:42ec335f18992d3076490fdcced96010d1990111ec9f966fa2d0f2865666eaa2"
       }
     },
     {
@@ -5564,7 +5654,7 @@
           "skills/better-typography/variable-fonts-and-opentype.md",
           "skills/better-typography/wrapping-and-punctuation.md"
         ],
-        "digest": "sha256:ee2c0839654ec1b0eaeab07354dfeb8e5b2a28a8d06a0a23d661f8c9c7798990"
+        "digest": "sha256:7b7f8f05aa71b5445e2e20fbafb5622048ef753b1b8564951c0ba69f796f0055"
       }
     },
     {
@@ -5707,7 +5797,7 @@
           "skills/better-ui/performance.md",
           "skills/better-ui/surfaces.md"
         ],
-        "digest": "sha256:7ffb38782b0cd93ee929163af56dc3c5fc1e1e98781a440f61b7d7f197a982ad"
+        "digest": "sha256:e948c1630eeabdbd915c04eaef404551052002a8215e2d8d117e6da39535e047"
       }
     },
     {
@@ -5844,7 +5934,7 @@
           "skills/better-writing/SKILL.md",
           "skills/better-writing/agents/openai.yaml"
         ],
-        "digest": "sha256:e0bb925fd893d6854d0a5e3252ba3bffb1c79893b6c6896c5882355dcce1721e"
+        "digest": "sha256:a7fdaf93a3c67cc717d48efffa207bb340fbe4d382eefbe31e2639c2849a4a40"
       }
     },
     {
@@ -5982,7 +6072,7 @@
           "skills/break/agents/openai.yaml",
           "skills/break/scenarios.md"
         ],
-        "digest": "sha256:ef751eea36f497e112224714755b94b10f1a1b2177a85d235546ebe5d50e8752"
+        "digest": "sha256:f99a49643df21abe1551cd5e3db4abb6357d44f0d4600c836546313947903cd7"
       }
     },
     {
@@ -6116,7 +6206,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-pdf/SKILL.md"
         ],
-        "digest": "sha256:3c701fe9c10d6a5df368706f2e4e56ea593650214389b07cd81f64d56772f530"
+        "digest": "sha256:935bf4f0032b66be0ed71ef5073e2b4ad16f825b66dfc0dce786d9e2e26a1139"
       }
     },
     {
@@ -6250,7 +6340,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-react/SKILL.md"
         ],
-        "digest": "sha256:7173848bfaa21836d7c112f0e700243aadc319dce945efb1bac52c103645fd0f"
+        "digest": "sha256:aa17aef1e3a4df54622745945a483981ae08e68c3a5427994033c46e1135fcc4"
       }
     },
     {
@@ -6384,7 +6474,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-md-to-htmx/SKILL.md"
         ],
-        "digest": "sha256:96b9165cf119d7e29d3d7d79e48e46fb5d2cc3e18b905688644eedb89e2c2149"
+        "digest": "sha256:b203550100f9761f2b1e5e69602bbe0e63053316af85c389f0bbfc54d2208693"
       }
     },
     {
@@ -6582,7 +6672,7 @@
           "skills/delivery-cadence/scripts/publication-receipt.mjs",
           "skills/delivery-cadence/scripts/sync-mini.mjs"
         ],
-        "digest": "sha256:ff3c7a3887e066e224e81ffcb5cc6f64798ba0ba2176f59d9a8a5d19b8709f2d"
+        "digest": "sha256:f5b19b84455bf620a56c99106354cc6714f1a0eec71aca3f0a7d9ea7973e043b"
       }
     },
     {
@@ -6716,7 +6806,7 @@
           "scripts/record-progress.mjs",
           "skills/design-svg-logo/SKILL.md"
         ],
-        "digest": "sha256:64715a249a3f78b5c28195b07e476ee0ea62711392dfbcdee5bac8c5a89a271e"
+        "digest": "sha256:2329e8eaee173d09c3f01516955367f2fad017514a19679c783775fd927a48df"
       }
     },
     {
@@ -6852,7 +6942,7 @@
           "skills/design-taste-frontend-v1/PROVENANCE.md",
           "skills/design-taste-frontend-v1/SKILL.md"
         ],
-        "digest": "sha256:ac4f4ca167eebcf1f6cb564607eac5d9e73a09ae1c1b901c9fc0ea00dd3d4546"
+        "digest": "sha256:1a2e74d0a1dd1b4b2bd9d9bca87dfaffe00e53bae97d6078f87d61ee1cfaa5d4"
       }
     },
     {
@@ -6988,7 +7078,7 @@
           "skills/design-taste-frontend/PROVENANCE.md",
           "skills/design-taste-frontend/SKILL.md"
         ],
-        "digest": "sha256:6d98950fb212803272b999c735868b73161c0bc42f38b6cc271a9984a5942ca0"
+        "digest": "sha256:4d821f5aa9b851ed70c35478d485031e5a7250a5dd84cc1f17741c7a606cf4e5"
       }
     },
     {
@@ -7122,7 +7212,7 @@
           "scripts/record-progress.mjs",
           "skills/doctor/SKILL.md"
         ],
-        "digest": "sha256:7402168b3b4755340899d2b1aea9ed7a40a27998d2f90a3e98b44d123f61919a"
+        "digest": "sha256:474314892818571034d886e9c5aeecd668b982fd1fa67fd6d530b6fb205e749a"
       }
     },
     {
@@ -7263,7 +7353,7 @@
           "skills/explain-interface/no-browser.md",
           "skills/explain-interface/read-the-system.md"
         ],
-        "digest": "sha256:419e1292f62332b7f704169ef0bea2cb6fed465221c11f570ff9291181c89464"
+        "digest": "sha256:ef1b704a3e6378c32ef096b5bc55889713779e20bb6bd04c4f3feb8da724bbdb"
       }
     },
     {
@@ -7402,7 +7492,7 @@
           "skills/expo-animation/SKILL.md",
           "skills/expo-animation/agents/openai.yaml"
         ],
-        "digest": "sha256:ce8945bedafacf6906c2d197cfd7694f87fec9c7ce572cd1341541ba1955396e"
+        "digest": "sha256:4bc1b426e77c05e56ff3f96aa8b25e916086f802979f8c6878880fd0205d4fec"
       }
     },
     {
@@ -7541,7 +7631,7 @@
           "skills/expo-design-system/references/audit.md",
           "skills/expo-design-system/references/native-slop.md"
         ],
-        "digest": "sha256:4afb53ec14df4a3a541d1652b91bff2cbaf3ba36d916403261af2b08f6a16dcd"
+        "digest": "sha256:fdda095ac01c4d83110b0064acbdf1fa3a971e1ef7ca471260eaaa2a73d1a34a"
       }
     },
     {
@@ -7685,7 +7775,7 @@
           "skills/expo-native-ui/references/visual-effects.md",
           "skills/expo-native-ui/references/webgpu-three.md"
         ],
-        "digest": "sha256:977a69e0f1bfd7cbac6ec26a6729cbf047309a7abeadea78e21a7c3cc5ba6b0d"
+        "digest": "sha256:94bcf24888a6db1d1c02ce2aa5449e3eecb73d6e534e8a3da607af3a937409ee"
       }
     },
     {
@@ -7828,7 +7918,7 @@
           "skills/expo-router/references/toolbar-and-headers.md",
           "skills/expo-router/references/zoom-transitions.md"
         ],
-        "digest": "sha256:33e2bfe9a20b48ce53656998d7e1d2708b89e097bdbf267c1d1744ce3ade6c1c"
+        "digest": "sha256:1cff9e6babfb437c1b6a66a78b8fe5bf8dab2ff6059cc537767c5573fc0778f9"
       }
     },
     {
@@ -7970,7 +8060,7 @@
           "skills/expo-ui/references/universal.md",
           "skills/expo-ui/scripts/list-components.mjs"
         ],
-        "digest": "sha256:5bcb6122467815c7ea44728c8b708608963718d0527f6d113e98d413dbbb4ff6"
+        "digest": "sha256:c0c21ae1c902d20767122afe29dd3a84c5c28fd158112f5ce4687b93497e897b"
       }
     },
     {
@@ -8106,7 +8196,7 @@
           "skills/flutter-build-responsive-layout/PROVENANCE.md",
           "skills/flutter-build-responsive-layout/SKILL.md"
         ],
-        "digest": "sha256:64887f23c382ffab6c83dbb0748debb1fd5a4f8ba39609b96e2a1f9d6e37e607"
+        "digest": "sha256:e6c0324517d72dde43bc6b88072a0b12f4c344485ef81f4dd646ad0410807a05"
       }
     },
     {
@@ -8242,7 +8332,7 @@
           "skills/flutter-fix-layout-issues/PROVENANCE.md",
           "skills/flutter-fix-layout-issues/SKILL.md"
         ],
-        "digest": "sha256:6578e8f6e53c02343a6055da60e4ee0422cb17ac95859a2d3f07b851d60fcb14"
+        "digest": "sha256:4da5a0ec3fc3b75c5df3d11fd467f16d4aff34a1ed36483fe46cfbfe1fd0efa6"
       }
     },
     {
@@ -8378,7 +8468,7 @@
           "skills/flutter-setup-declarative-routing/PROVENANCE.md",
           "skills/flutter-setup-declarative-routing/SKILL.md"
         ],
-        "digest": "sha256:5b019b09ea0795f0ba2be53441baf0b180019028f8344c08eacd143ae72e34dc"
+        "digest": "sha256:d7efbec61762b1877c6b243d2b22897b7ac749bbabe42e8f867efe6bc6fb49e7"
       }
     },
     {
@@ -8514,7 +8604,7 @@
           "skills/flutter-setup-localization/PROVENANCE.md",
           "skills/flutter-setup-localization/SKILL.md"
         ],
-        "digest": "sha256:dda6dc1d3755450da1c0057a33b0c4aae68d650cbd70dea5bcdc3170a254e62a"
+        "digest": "sha256:fac1e7d5cb78e10393e004b757df57896aa1a4999baddc53aaeab25c1dc49c81"
       }
     },
     {
@@ -8650,7 +8740,7 @@
           "skills/full-output-enforcement/PROVENANCE.md",
           "skills/full-output-enforcement/SKILL.md"
         ],
-        "digest": "sha256:53a8c41facaf7591f8d4c1fc1044c5f9f00ab88f507b14d8d5f7e05aae16b6ec"
+        "digest": "sha256:346d99aa4e4cc2c9b8f5f3eab334265add0c2ddf75e0ff741021377208315256"
       }
     },
     {
@@ -8786,7 +8876,7 @@
           "skills/gpt-taste/PROVENANCE.md",
           "skills/gpt-taste/SKILL.md"
         ],
-        "digest": "sha256:761b436ecee077cacf9f14fce1b1b4fdd72f0580d9d7ddf32328cf9f3279f4d8"
+        "digest": "sha256:af5f41e7dd09afff6ad15b5c95c7d00622774bd71de7de6706b2b9d773c8491e"
       }
     },
     {
@@ -8922,7 +9012,7 @@
           "skills/high-end-visual-design/PROVENANCE.md",
           "skills/high-end-visual-design/SKILL.md"
         ],
-        "digest": "sha256:5a8060dfcd5ac3f573784f00d3d46d5bf5a8c3b8aa5f4c631c3f4aede1dd453e"
+        "digest": "sha256:39d9e95df6784dcfb8066c9df1f8c1389f0074c2f577c5b339e8ba10ae76577a"
       }
     },
     {
@@ -9057,7 +9147,7 @@
           "skills/ideation-mindmap/SKILL.md",
           "skills/ideation-mindmap/references/harness-delivery.md"
         ],
-        "digest": "sha256:78bde266b42ebcf44e6e82aae2f30ad004be76e6c0ead8e40ea71ba89b8a23b4"
+        "digest": "sha256:6bb3b051d49b2be2af2b220cad9ccba56762a7a6c85ffbb0e235e3e30d64ee43"
       }
     },
     {
@@ -9193,7 +9283,7 @@
           "skills/industrial-brutalist-ui/PROVENANCE.md",
           "skills/industrial-brutalist-ui/SKILL.md"
         ],
-        "digest": "sha256:de8ea0f19ff02b21a3d37f9f3a2ab8bf98568ba0d67491eed6c15d8a633e0007"
+        "digest": "sha256:bcb1f31a759a9f86edf3733c165cbdc7fd1c41328a090d4c50115224f1a57a77"
       }
     },
     {
@@ -9332,7 +9422,7 @@
           "skills/interface-review/removed-signals.md",
           "skills/interface-review/scope-resolution.md"
         ],
-        "digest": "sha256:8cf6683e6f91aae9dd254ea0fd6113685de3ed3ccb9b9dba2b20d2f52ded236f"
+        "digest": "sha256:fad179016308ded1d346c28a453c69e9b14c4ae2196ab5ff18b6e53f3b425d6b"
       }
     },
     {
@@ -9466,7 +9556,7 @@
           "scripts/record-progress.mjs",
           "skills/karpathy-progress-memory/SKILL.md"
         ],
-        "digest": "sha256:a0ae1ab141553c4d552157fee548c737f60e3bea308f09b46742802b1325a9bf"
+        "digest": "sha256:e3191f603de3cb28b101553b1b3866f15101c3d2926e3b8dd063e239e570d131"
       }
     },
     {
@@ -9474,7 +9564,7 @@
         "id": null,
         "name": "kbd-analyze",
         "version": "1.1.0",
-        "artifactDigest": "sha256:8f35568cf8080825b1357949d5e2c2446afca2f7219d40b1e25aeba5d03837ba"
+        "artifactDigest": "sha256:8c7f175b8a912d16b4b25a16767b608765d7e0049dd101501d18d9560e803ebd"
       },
       "entrypoint": "skills/kbd-analyze/SKILL.md",
       "roots": [
@@ -9600,7 +9690,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-analyze/SKILL.md"
         ],
-        "digest": "sha256:4b4f2fff66ab83be176d4300ea00c119398fc161b7ac8fca0eee667f8605f32a"
+        "digest": "sha256:6aec298fc28fce3927f8af85df2319592919876f76777aff115f650bdefcbaee"
       }
     },
     {
@@ -9734,7 +9824,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-apply/SKILL.md"
         ],
-        "digest": "sha256:4f9cfc1d65e720772d66fa0b8590dfbbaa5c7e3c5c0de8eca076bf1dd9dcbbc4"
+        "digest": "sha256:3cc6b1584075a7ec27d87cb1c1b9d0d5de67ba1e9d4a2c8b1b4bc38630eba4e1"
       }
     },
     {
@@ -9742,7 +9832,7 @@
         "id": null,
         "name": "kbd-assess",
         "version": "1.1.0",
-        "artifactDigest": "sha256:95e17ce47ef6db60de6b2baa7f1921b345712215fe872da93411ae0dd4167f49"
+        "artifactDigest": "sha256:b5158e35c3fc92c76e35796abc87fe23a195c636fbaf636ed05149b55f7d3442"
       },
       "entrypoint": "skills/kbd-assess/SKILL.md",
       "roots": [
@@ -9868,7 +9958,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-assess/SKILL.md"
         ],
-        "digest": "sha256:1f91d45a9b1dcc9c7f32b40d5a146f9e919a063f5fd3b12817b975201aff7737"
+        "digest": "sha256:04c57c963c2d781d1784afd9b79b57287a6377eee7e46b022af83dea7c46262d"
       }
     },
     {
@@ -10002,7 +10092,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-audit/SKILL.md"
         ],
-        "digest": "sha256:1d420f4d199707737537220c78fa83e2ca979adc0eb833b2006b4429368081a4"
+        "digest": "sha256:3db90f7ccc29d60381ece16806c3e9a000725bc1378df4a79819b0a92d1211a6"
       }
     },
     {
@@ -10136,7 +10226,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-bottleneck-detector/SKILL.md"
         ],
-        "digest": "sha256:2edd78a1e7d732bcf3eb7324670f8ffb4a0a956ab0c4e4bb0ddb3fe9ca29c5e9"
+        "digest": "sha256:18d9e3e0bc07927ae911a6eba3e8976126bef22ea38f469fcb1e762c1c9522c0"
       }
     },
     {
@@ -10270,7 +10360,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-cancel/SKILL.md"
         ],
-        "digest": "sha256:426d56a64899bb023c7d60a10d775bae502a70efea79bb629014056b542e6509"
+        "digest": "sha256:4fd9310b603f91e8b8124db4ca785aeb7b95cf0b58851aa4e328f4d6b3a24c32"
       }
     },
     {
@@ -10404,7 +10494,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-child-exit/SKILL.md"
         ],
-        "digest": "sha256:40a906167aade7d3311fd07a934ac89b60659c5c083b72bb490808192e09bd1e"
+        "digest": "sha256:955bd31e84fdb2771271f0eb2f9deef5d2e482628556adab3c690acddba0f804"
       }
     },
     {
@@ -10540,7 +10630,7 @@
           "skills/kbd-evolve/references/criteria.md",
           "skills/kbd-evolve/references/landscape-research.md"
         ],
-        "digest": "sha256:ee73838fb122817a37e87a136b68cc9eb24f781df83d6338ddf656aba6f1ea34"
+        "digest": "sha256:5eb9effc744eb3206b8ae1363beb8ee180df98b5516de1bece2afab4042e886f"
       }
     },
     {
@@ -10548,7 +10638,7 @@
         "id": null,
         "name": "kbd-execute",
         "version": "1.0.0",
-        "artifactDigest": "sha256:011de917955ed8928a4bd0bec6bf5fd57550ce14c5601b0cee0de39986b1221e"
+        "artifactDigest": "sha256:c3889907c5079cee1ef51447449694ea3bc41ae4bafb00185c7f6a2af7614d20"
       },
       "entrypoint": "skills/kbd-execute/SKILL.md",
       "roots": [
@@ -10674,7 +10764,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-execute/SKILL.md"
         ],
-        "digest": "sha256:eb7862d9b247f5370e89829bf7e1bb3de4a5817ad18edbdf473291b3f750cb48"
+        "digest": "sha256:1c10cdbf8fcf66d6dbac2c03e97f27350d985124f52360a25a7b7861ee180661"
       }
     },
     {
@@ -10808,7 +10898,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal-check/SKILL.md"
         ],
-        "digest": "sha256:ff7be1632bbe049bca3db63d3285ac622779d6f2c989f20544791a931c58239f"
+        "digest": "sha256:052aed42687795aff6a81d2527e149358d32483ed739b1c8108f0f46e9583242"
       }
     },
     {
@@ -10942,7 +11032,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal/SKILL.md"
         ],
-        "digest": "sha256:16beba6e7135cf1a43ca33ca087c9e647eaa091d69b84c27a32574b718f80ea7"
+        "digest": "sha256:6f856fbb31d153982db12b654dee41d3a1adfbca4e4cbed98b5dfe717e23aab8"
       }
     },
     {
@@ -11076,7 +11166,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-handoff/SKILL.md"
         ],
-        "digest": "sha256:fbaec93653207bd5dcee67e15c1f5420cb758247285874f640acbf6e2fccd04f"
+        "digest": "sha256:7672715115eb06e203008ed561fff3709c31076f2927cb7e5d1010848f15237a"
       }
     },
     {
@@ -11084,7 +11174,7 @@
         "id": null,
         "name": "kbd-init",
         "version": "1.2.0",
-        "artifactDigest": "sha256:1fbb27d60337fc2f1835b866915dc61735fc744dbc1d299409f1e57256a1a4d9"
+        "artifactDigest": "sha256:01290317e06c95f181be248744fbb805ae97bfc9022b67fea4c899eb9d519ec3"
       },
       "entrypoint": "skills/kbd-init/SKILL.md",
       "roots": [
@@ -11215,7 +11305,7 @@
           "skills/kbd-init/references/workspace-context.md",
           "skills/kbd-init/scripts/kbd-init-validate.mjs"
         ],
-        "digest": "sha256:e2a92aa4558d1fb764c871357250c4cd55c96bb86358f97e71eedbd57cd63d77"
+        "digest": "sha256:567f3db8eaa2305735c4bdf4e96a1d2812260c613fdc6c0e74666f892eb84859"
       }
     },
     {
@@ -11353,7 +11443,7 @@
           "skills/kbd-inject-agent-rules/references/template-agent-rules.md",
           "skills/kbd-inject-agent-rules/references/template-uiux-routing.md"
         ],
-        "digest": "sha256:f606754009728167416b2f674bfd4ce7335e1451183ab86c97caa814865fee9e"
+        "digest": "sha256:3e86936d069ff2b1f4ef51c1c16883cced4cdbff15340787a842f6c00dc251f7"
       }
     },
     {
@@ -11487,7 +11577,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-loop/SKILL.md"
         ],
-        "digest": "sha256:91fe401d7c7b60d8bd14cd76ce8f6d9bcde11f6d4a73b64b9f44c95c5da31fbf"
+        "digest": "sha256:80026a0187bc4a25c2a0c41c6c4e58c2ffc85674e3d8a1309280396be0243596"
       }
     },
     {
@@ -11621,7 +11711,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-memory-recall/SKILL.md"
         ],
-        "digest": "sha256:236114aaec062a11fcb99183a48886ff4a2ba15b82b447340915fc74a155f2be"
+        "digest": "sha256:a72cd199803b57aaa87d0ac522b05d3beb7fec748d3d5155266ffd9c08ca39fb"
       }
     },
     {
@@ -11629,7 +11719,7 @@
         "id": null,
         "name": "kbd-new-child",
         "version": "1.0.0",
-        "artifactDigest": "sha256:ad9c44748cac816f7635f54c781962a9d795f0dadce7b17f207655298fba3b84"
+        "artifactDigest": "sha256:68d220e463c0a1cbed3ec0c436396361062b976190a0e9d77d7e6431843e5217"
       },
       "entrypoint": "skills/kbd-new-child/SKILL.md",
       "roots": [
@@ -11755,7 +11845,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-child/SKILL.md"
         ],
-        "digest": "sha256:df629b27fb082dbf2d34383c5171fa519b33a4ecd17689891807c939d4dce73d"
+        "digest": "sha256:556cbdf49089e2c6aba436a22420e330e1167b69d114e682887a5971a024f751"
       }
     },
     {
@@ -11763,7 +11853,7 @@
         "id": null,
         "name": "kbd-new-phase",
         "version": "1.0.0",
-        "artifactDigest": "sha256:45f49fda3377a4f1f19a05f5e6aae4544eabfb2d96d048d460043ff4daa60c2f"
+        "artifactDigest": "sha256:b975c5f47553e2d449f45db4a71f1ae56df33eb16cceb79baea08ba602e6f268"
       },
       "entrypoint": "skills/kbd-new-phase/SKILL.md",
       "roots": [
@@ -11889,7 +11979,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-phase/SKILL.md"
         ],
-        "digest": "sha256:b56cf497d771bb32d05866e71fe2304d0f0de34507ed8004d1d0a3d2469832c7"
+        "digest": "sha256:504d6f9e7e98c487df0120a76af96a6b27b0c22f5c070072792eb9c435c84564"
       }
     },
     {
@@ -11897,7 +11987,7 @@
         "id": null,
         "name": "kbd-next-child",
         "version": "1.0.0",
-        "artifactDigest": "sha256:5700a0764fcf4c305a29b0ab97a3fe186c1bfd0f26ea1d27dd9623cb9014342e"
+        "artifactDigest": "sha256:5d154e71f9b9ae2c95e4276a205e0eb0cbb2a3d9a580b1c528bad5d20d94014c"
       },
       "entrypoint": "skills/kbd-next-child/SKILL.md",
       "roots": [
@@ -12023,7 +12113,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-child/SKILL.md"
         ],
-        "digest": "sha256:2758093e4bb428f6ab16c08b8d81835ccb6dc0c37e46d128812b1bd31c8f8ede"
+        "digest": "sha256:be3e56a229d91bf35b0fb1a710a44eba5cf655bfafaf3c2ab55c67ec9e8b5341"
       }
     },
     {
@@ -12031,7 +12121,7 @@
         "id": null,
         "name": "kbd-next-phase",
         "version": "1.1.1",
-        "artifactDigest": "sha256:3e06692245997a6a2e003a37c527e4b0880fe9dc4809a492e328d923978e855b"
+        "artifactDigest": "sha256:0fbb3867a9d0343469905b235c63408e3fdd72c0263dd752597cd5dcc04c1d0d"
       },
       "entrypoint": "skills/kbd-next-phase/SKILL.md",
       "roots": [
@@ -12157,7 +12247,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-phase/SKILL.md"
         ],
-        "digest": "sha256:46576ef0149e5bf17a3cda2ba55b505b949f31588c9d12b2bc8eceded32c7361"
+        "digest": "sha256:ffda6c71edb7edbae75f9b3fbd5972236d0e55e5c6c01c7417cb69cd72000b76"
       }
     },
     {
@@ -12291,7 +12381,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-pause/SKILL.md"
         ],
-        "digest": "sha256:63807072047355cf40151955cf209efdfb29e39a199697752326ff3223eb177d"
+        "digest": "sha256:1a8f50fd9c784beb378c3e8a095ce63fc9786abab0ee38eaf069aa081f57c60e"
       }
     },
     {
@@ -12299,7 +12389,7 @@
         "id": null,
         "name": "kbd-plan",
         "version": "1.1.0",
-        "artifactDigest": "sha256:baf6a27de9cf938e4703720d481b6cba63b0e8f0ffb93a452a4628f5ac686483"
+        "artifactDigest": "sha256:77299575e8affe52a8f7b21de10faa4e2ab7428b4edf87e6e4ed86e8622e0dde"
       },
       "entrypoint": "skills/kbd-plan/SKILL.md",
       "roots": [
@@ -12426,7 +12516,7 @@
           "skills/kbd-plan/SKILL.md",
           "skills/kbd-plan/references/task-model-selection.md"
         ],
-        "digest": "sha256:33dcaaefa280d1e4cfabceef779702ee813862798e694e4464a9eb97ba521020"
+        "digest": "sha256:d4e3008905e41757bc241f418a0b72b0e4dd2bddee6dcf6d9acba709f9c5acd8"
       }
     },
     {
@@ -12434,7 +12524,7 @@
         "id": null,
         "name": "kbd-process-orchestrator",
         "version": "2.0.0",
-        "artifactDigest": "sha256:806e4ff8f3dfbd2ea4d02e53a68009d61ab6073012821b98e6328e5d62111b1d"
+        "artifactDigest": "sha256:9cb58bcc20a0780641ddd4c14c3d9237d76a36a3cf04454a9c27bb8033053fcf"
       },
       "entrypoint": "skills/kbd-process-orchestrator/SKILL.md",
       "roots": [
@@ -12570,7 +12660,7 @@
           "skills/kbd-process-orchestrator/references/templates/acceptance.template.md",
           "skills/kbd-process-orchestrator/references/templates/adopted-contract.template.md"
         ],
-        "digest": "sha256:6a7e7700774961bdd6e5317ba1767499ec2ba285044fa2383a39ee458ddd1d67"
+        "digest": "sha256:28b511fc7d9f98bf0adb50d64f556f8523a7274c28060a97d3c6aa8043e898a6"
       }
     },
     {
@@ -12578,7 +12668,7 @@
         "id": null,
         "name": "kbd-reflect",
         "version": "1.2.0",
-        "artifactDigest": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
+        "artifactDigest": "sha256:f9cb28ca98827e89d5d0418db866ca08c05fd20036517a883a647cad92dab119"
       },
       "entrypoint": "skills/kbd-reflect/SKILL.md",
       "roots": [
@@ -12704,7 +12794,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-reflect/SKILL.md"
         ],
-        "digest": "sha256:e2f1e687702def3bb3f46017e7b4d885b8bd91fb81a584bd81059d937650dd80"
+        "digest": "sha256:49dec4e41f322c09be698bf2969a1cf39cd40a9c715d9799ccd42e36ef09bf84"
       }
     },
     {
@@ -12712,7 +12802,7 @@
         "id": null,
         "name": "kbd-resume",
         "version": "1.0.0",
-        "artifactDigest": "sha256:2acb82c6c77774834f4be6bac134324e088ea479b6246958a73e55ba9aab900b"
+        "artifactDigest": "sha256:85451400be50788c41813248fc14df01c72bce1f74d1bb6fa9a87dee6d575a0d"
       },
       "entrypoint": "skills/kbd-resume/SKILL.md",
       "roots": [
@@ -12838,7 +12928,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-resume/SKILL.md"
         ],
-        "digest": "sha256:8ad5124b5e3f399a750d8564cbab21c8f72f7ccbe2537bc1e983450fceb3d42b"
+        "digest": "sha256:fdae0f9b73096f634cfe593191a511264f5a027d58a79d9dbee82619ede8e782"
       }
     },
     {
@@ -12846,7 +12936,7 @@
         "id": null,
         "name": "kbd-spec",
         "version": "1.1.0",
-        "artifactDigest": "sha256:7229ac7471f1db3cdc4ef08950fb7ef3747ab6179799a481e6900bad5af9c958"
+        "artifactDigest": "sha256:d2c7ad48877847cf6a649b77d2fb7a2b912659e0e4b5222e84ec3c29a760e569"
       },
       "entrypoint": "skills/kbd-spec/SKILL.md",
       "roots": [
@@ -12972,7 +13062,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-spec/SKILL.md"
         ],
-        "digest": "sha256:3fd6c3572338fba8b144c0acc78837f420635cbfda55f29b0bae2195a0e3f245"
+        "digest": "sha256:ae01873c68b3ee2f62d25f206273ce38cad7580a8cec9fb85b07321deb6981a7"
       }
     },
     {
@@ -13106,7 +13196,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-status/SKILL.md"
         ],
-        "digest": "sha256:82780a5257177155091e226df09e0565903152ae48c081da0265f5ee2fb9879c"
+        "digest": "sha256:f509c9158e0e336a6d194ed38a961321b9a89a11973df5be1f12ceebedc0b269"
       }
     },
     {
@@ -13242,7 +13332,7 @@
           "skills/minimalist-ui/PROVENANCE.md",
           "skills/minimalist-ui/SKILL.md"
         ],
-        "digest": "sha256:86d56a7f36726c33b924fd16383a234472f1b822cbc436b8bce7704e183948dd"
+        "digest": "sha256:e77ff8f093214873760a183be9b3a44db0cb5f75e18329e16d3a4564940eeb03"
       }
     },
     {
@@ -13383,7 +13473,7 @@
           "skills/prometheus-context-bootstrap/scripts/maintain-project.mjs",
           "skills/prometheus-context-bootstrap/scripts/rules-audit.mjs"
         ],
-        "digest": "sha256:f5e4c497ef7bff2c407214831a96c8b7dbf20f0c8867dd9c675e8d918e8e0ef0"
+        "digest": "sha256:553c0e884498054a401f89a472ab14b798fc58e5f12b92b613c120f6b880ae01"
       }
     },
     {
@@ -13520,7 +13610,7 @@
           "skills/prometheus-impeccable-core/references/impeccable-context-and-modes.md",
           "skills/prometheus-impeccable-core/references/impeccable-craft-floor.md"
         ],
-        "digest": "sha256:46fdacbc660481d9b432245075dc325b9525729c5289f83cbc8b84dbd059daee"
+        "digest": "sha256:7d79bd29dc94d6d6f0923c8c94b16f146685a7dd4f7875d8aba3f2cfe338d494"
       }
     },
     {
@@ -13656,7 +13746,7 @@
           "skills/prometheus-rust-workspace/references/phase-gated-verification.md",
           "skills/prometheus-rust-workspace/references/skill-routing.md"
         ],
-        "digest": "sha256:2c04d2ca53435f80c168693bfeb95e080c96b44adeac5ae26fddbf000fb4d298"
+        "digest": "sha256:25affac86c3dd9bb3bb8f2b8d5ab5458d4adc82007c7b7b32c9fc2b3c17c5912"
       }
     },
     {
@@ -13790,7 +13880,7 @@
           "scripts/record-progress.mjs",
           "skills/prometheus-ui-review/SKILL.md"
         ],
-        "digest": "sha256:c8a322eb5636f5bbd209a6a5e599c9089f3e75f21560c4e89a4577376eac98d7"
+        "digest": "sha256:868065840ae28c32ab6ba43870c495c8c77b85d574356bca39b6a6129af839b9"
       }
     },
     {
@@ -13937,7 +14027,7 @@
           "skills/prometheus-ui-ux/scripts/install.mjs",
           "skills/prometheus-ui-ux/scripts/routing.mjs"
         ],
-        "digest": "sha256:442b53e963cbe8fe272f4b3fe1b76ae9c1f9eee409024c2f36a0115762bf737e"
+        "digest": "sha256:63cd25d7c14335e562727c8b8d500e5f1f5cca68b6ba2e300d90569f34ca58d9"
       }
     },
     {
@@ -14071,7 +14161,7 @@
           "scripts/record-progress.mjs",
           "skills/rebrand-artifact/SKILL.md"
         ],
-        "digest": "sha256:8dd9ce1743ec86fe388044933f128e4b1587c480a87b880fcb48cf9205f80804"
+        "digest": "sha256:9152b372d227bedcd3f7fba5a04db4f7271879b93f7b02e048e0f8224de90c18"
       }
     },
     {
@@ -14207,7 +14297,7 @@
           "skills/redesign-existing-projects/PROVENANCE.md",
           "skills/redesign-existing-projects/SKILL.md"
         ],
-        "digest": "sha256:870b776495eb179d0adf8a97d8c45a1e8a5c0b47979e601d3d95ceffa9ddbb2b"
+        "digest": "sha256:5b2ab2ec2629a46fa631c441ab7f5f1180b3b93505e4428295e274a390d85a61"
       }
     },
     {
@@ -14341,7 +14431,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-a2ui/SKILL.md"
         ],
-        "digest": "sha256:1575a41ee905f5efbede74367dc0659ac9739b3df8794e680f9151801020679f"
+        "digest": "sha256:8a2eeb4909de73d80f312432f99d66d9030868787a5f0c08436973e10f8fefbe"
       }
     },
     {
@@ -14475,7 +14565,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-content/SKILL.md"
         ],
-        "digest": "sha256:2417940c06f9af037bdfff7a5c6dd1b12ba715a5f12bea996ba77ebebc3cae59"
+        "digest": "sha256:9b0c7db45a50a7922bca442609cbeda86ed477c8ee430c836cbb251f4f2b6795"
       }
     },
     {
@@ -14609,7 +14699,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-image/SKILL.md"
         ],
-        "digest": "sha256:9c9a85f9e20acb9fa69b8d8728f2a36a9cfebe5843c4622983ae5a0b444df890"
+        "digest": "sha256:102ecb25d9d3ae29a871f817e2eaac12a3125e0b4ada38c288524f050f4ce2d2"
       }
     },
     {
@@ -14743,7 +14833,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-logo/SKILL.md"
         ],
-        "digest": "sha256:6cd0cb6ab511001a29f96e5b6666838c57626e1ff2cbdc4aaa93791dbd2f6b14"
+        "digest": "sha256:d93830cf68edd1712689913074e6845e261d70ddf284ffeeb90f25f1c77bd602"
       }
     },
     {
@@ -14877,7 +14967,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-mcp-ui/SKILL.md"
         ],
-        "digest": "sha256:bb64ec1c912d2b0992759036264fa82aee973e97431e07ea48973da465e74920"
+        "digest": "sha256:446360465ab0e25bbcc060f935b95b1ccb82fdae979b4a6ade5f276c3371e708"
       }
     },
     {
@@ -15011,7 +15101,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-moodboard/SKILL.md"
         ],
-        "digest": "sha256:bcfc7113723bc228e9283f825d249cc10b66fd84f44b4dfdc81bc50ba4229575"
+        "digest": "sha256:b59037b9275b965a532d4a278c701bbfc153ca6b72b6512ca574b8e3a2dda2af"
       }
     },
     {
@@ -15145,7 +15235,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-status/SKILL.md"
         ],
-        "digest": "sha256:99989460e71b43a656b71608567a3313e188571d5ef9d224eee328658e992b51"
+        "digest": "sha256:05b9704210e4f0fa984ddda1bcbba03e57396b4da3b8c6f939987f0a1d402e1b"
       }
     },
     {
@@ -15279,7 +15369,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-ui/SKILL.md"
         ],
-        "digest": "sha256:7f62b3d746dd5c028677c0412cad53ea374c3c575284ae7434aa726e05afa821"
+        "digest": "sha256:8faadd85b5cc0575fa92bd9c025eee495eb9ce04be8cbfaac71e37837d627156"
       }
     },
     {
@@ -15413,7 +15503,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-validate/SKILL.md"
         ],
-        "digest": "sha256:f48aa12352cf75294370e20f7ceae1f36f0dc4c55c6165924372ee417e8f012f"
+        "digest": "sha256:b5bbf6a48b1130e0e3c5c4ae174bc432a44fb80fb32380ff5ef215d265ae53ba"
       }
     },
     {
@@ -15548,7 +15638,7 @@
           "skills/rust-async-patterns/SKILL.md",
           "skills/rust-async-patterns/references/details.md"
         ],
-        "digest": "sha256:428ff01f7063f5565bbe2e0c54a45fbb6f26036c5b69b5f2841ac3cd7ad4e4ab"
+        "digest": "sha256:cfc174d37441e77c8a46c81baf8de3e4a169203a69e88428574df11ad2253932"
       }
     },
     {
@@ -15691,7 +15781,7 @@
           "skills/rust-best-practices/references/chapter_08.md",
           "skills/rust-best-practices/references/chapter_09.md"
         ],
-        "digest": "sha256:8098fa86286176fe80ce2a4351ba85f47bc2b8614cfe8f79f5a01dcba1acd40f"
+        "digest": "sha256:7a4232821f7ab7e46f8f8790c1895e40f3136a7ad30b3bf0fa2149ff53b2132f"
       }
     },
     {
@@ -15826,7 +15916,7 @@
           "skills/rust-mcp-server-generator/SKILL.md",
           "skills/rust-mcp-server-generator/references/generator.md"
         ],
-        "digest": "sha256:85105cb3445c2c5e6be370a79ac1b941c6f94482fff34f3b896d920e60fbaaf3"
+        "digest": "sha256:dc46e414327a02445f798a592d6b9bfef673db75aaf2c87690c55639c317e412"
       }
     },
     {
@@ -15960,7 +16050,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-flutter-a2ui/SKILL.md"
         ],
-        "digest": "sha256:d3015210244375e26f3d89cf27917cdc28ec7b26706e3923293fc77b2255b8d2"
+        "digest": "sha256:9ac1f1fbaebb6d76b666f65765a7dadd587b4cb16d9d07726c897fe99b16034a"
       }
     },
     {
@@ -16094,7 +16184,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-a2ui/SKILL.md"
         ],
-        "digest": "sha256:fee6281ee1a0e7b2c473b43758367086d4547fe2d2e54760c5598eb3dbedda14"
+        "digest": "sha256:5e9d4cdb11cbc3f6a95f4e05101d1d10715dbdec27824e1d8cfbd43b1f298791"
       }
     },
     {
@@ -16228,7 +16318,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-agui/SKILL.md"
         ],
-        "digest": "sha256:48e1f141830397a89d2664a9e72d80980c8f31964079892c083fd31f393f440e"
+        "digest": "sha256:2ba2c92c912908ca7bbd0176122353ea70d6698c23f0cdd6a17d03bb3b9b8500"
       }
     },
     {
@@ -16362,7 +16452,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-tauri/SKILL.md"
         ],
-        "digest": "sha256:ea9a60f4a9ab6c7b1334f4e60a5122503acb66153c4a9486e57af24ead0db4b4"
+        "digest": "sha256:214ae02684f8aed8d5c4548c0cb620fbc6f16428328409598030e62767ab27c4"
       }
     },
     {
@@ -16496,7 +16586,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite/SKILL.md"
         ],
-        "digest": "sha256:d86ca494e41bd33f5c017703363bcf9dc4aa71353747457967532330a56e1e1c"
+        "digest": "sha256:f4fda987ca237e1d188a9898f9f3618787b1b43d52c6c05a7caecba21cab6222"
       }
     },
     {
@@ -16639,7 +16729,7 @@
           "skills/skill-certification/scripts/run-evals.mjs",
           "skills/skill-certification/scripts/summarize-evals.mjs"
         ],
-        "digest": "sha256:dbd70acaf6f957b1d129072b8371c43af95bd601c6807854728267d854ed6d17"
+        "digest": "sha256:3e93e22a588b939818e985ee43357b2074d6bfb92d3acc5840afb221b3a0602a"
       }
     },
     {
@@ -16776,7 +16866,7 @@
           "skills/stitch-design-taste/PROVENANCE.md",
           "skills/stitch-design-taste/SKILL.md"
         ],
-        "digest": "sha256:28382d13c6dc40a9a319cb2f1debf2953823f90d8a4ce083932e453dbf896ff2"
+        "digest": "sha256:c2755fcb66b0aa59c0a362e819ddb3bb1995fe6d2b4b44fea59c13cc75ae01f2"
       }
     },
     {
@@ -16924,7 +17014,7 @@
           "skills/swiftui-pro/references/swift.md",
           "skills/swiftui-pro/references/views.md"
         ],
-        "digest": "sha256:5bece0d1d52e77fc71a14b4ef7c4c00502fc84e5ff223787acdd32f41d7de4d9"
+        "digest": "sha256:6c1206447accccdbc9f2ae0a56285fe08d74019deda80607cc0adcfb86828c62"
       }
     },
     {
@@ -17124,7 +17214,7 @@
           "skills/ui-ux-pro-max/scripts/reasoning.mjs",
           "skills/ui-ux-pro-max/scripts/search.mjs"
         ],
-        "digest": "sha256:4536e65a56e5dd8fa4bcfa274f5dc6f742509d71dc0f60db6324d5ef4e68c70a"
+        "digest": "sha256:7a7b23525d1cbbdf9e0cf17b993df88badaefd0580aa54ec97186f5c0e099bc7"
       }
     },
     {
@@ -17258,7 +17348,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-discovery/SKILL.md"
         ],
-        "digest": "sha256:4d4684ed78cb582b9fbf3d18e605c787450556979842f17a6543065bf4e3a750"
+        "digest": "sha256:014e067bedd4d8a005fe42acf1463d12abebb02ce14272b04b90cba115b1a446"
       }
     },
     {
@@ -17392,7 +17482,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-verify/SKILL.md"
         ],
-        "digest": "sha256:79eee81318dfc447afd1ef416c61c5bd3a53a6c02b74b26e801e7ccd49421058"
+        "digest": "sha256:1cbe094dad2540ceae6a443eebe91325626f193d5dea9cb34b19a0c567b5a411"
       }
     },
     {
@@ -17530,7 +17620,7 @@
           "skills/variant/agents/openai.yaml",
           "skills/variant/picker.md"
         ],
-        "digest": "sha256:5d51203cf668769aa27e6fb9625320c64a6e5766f62ccdcd9ecc473fcb904849"
+        "digest": "sha256:a5d6e0201f7f25e4f71410567aba264787e24ec31de3d94055f8f219f04fbaa9"
       }
     },
     {
@@ -17679,7 +17769,7 @@
           "skills/vercel-composition-patterns/rules/state-decouple-implementation.md",
           "skills/vercel-composition-patterns/rules/state-lift-state.md"
         ],
-        "digest": "sha256:cafff3335daaefc88adb3a72fca8e5ad9b19b91f2b09e50fbebda5a891cda44d"
+        "digest": "sha256:331a04705f620ed470789862067f5f83c00ad4e047534eec9990a57a1b14c325"
       }
     },
     {
@@ -17890,7 +17980,7 @@
           "skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
           "skills/vercel-react-best-practices/rules/server-serialization.md"
         ],
-        "digest": "sha256:0dd8da9595a6cd78669ce759b83eb6d3ff6faed8daf819e0ed8df8c21e283679"
+        "digest": "sha256:7fc86fe147699f686e97c07a33dc94bc1cdc017f56d959a52e91c9d47ce97e98"
       }
     },
     {
@@ -18067,7 +18157,7 @@
           "skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md",
           "skills/vercel-react-native-skills/rules/ui-styling.md"
         ],
-        "digest": "sha256:0471816a3d7b4686c3f3cf82f3d626406b679b44bed00f75632816a87d79421e"
+        "digest": "sha256:d341c59eae30778ef96af8e3b6072a0f0534d1a5a8bc459b527704d38bf2d3b5"
       }
     },
     {
@@ -18204,7 +18294,7 @@
           "skills/vlbv/references/requirements.md",
           "skills/vlbv/references/supersession.template.md"
         ],
-        "digest": "sha256:48c9828a7adaef45045ad4f98aa2ace7735dd0acbdc95510c37c1dd23e4731a2"
+        "digest": "sha256:da9a3aa1b62e58cef5105cd7e0dccd9f827aa10d68127470b2da552bc79cbb70"
       }
     },
     {
@@ -18342,9 +18432,9 @@
           "skills/web-design-guidelines/references/LICENSE.web-interface-guidelines",
           "skills/web-design-guidelines/references/web-interface-guidelines.md"
         ],
-        "digest": "sha256:c53e97ff5b1a2072700eae40225f3f5fdbb68b1bf29dc79446a2274667b5621f"
+        "digest": "sha256:1e725939a556d51960311d7863109b8e7cacb8a9a2d81962ea7882759b2e07d4"
       }
     }
   ],
-  "inventoryDigest": "sha256:c9d1dad488d7ad8d509b5e540bf102610ed3a12ec3fdbc7f79cd94142325ba61"
+  "inventoryDigest": "sha256:2ed41bfeb48c43e28e53914cb52bf6f3c75a8314fc6aba1c0aa14ce23a481003"
 }

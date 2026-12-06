@@ -5,7 +5,12 @@ All notable changes to prometheus-skills-mini are recorded here. The format foll
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Earlier releases are
 recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
-## [1.23.1] - Unreleased
+## [1.24.0] - Unreleased
+
+- Add an opt-in project-local staged roster for discovery, Plan reconciliation and operator-directed changes during execution. Verify affected worker and effect receipts before transfer and check exact project skill discovery before admission.
+- Pin the project OpenSpec CLI and managed runner to 2.3.0.
+
+## [1.23.1] - 2026-12-02
 
 - Requalify a settled focused validation against a newly signed Git candidate. Mini selects the candidate-specific grant and preserves the prior receipts. Its native CLI builds from Full `e633193b`.
 

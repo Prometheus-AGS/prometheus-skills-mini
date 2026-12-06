@@ -19,7 +19,7 @@ OpenSpec command's stdout, including JSON output.
 
 ## Selection and installation
 
-The pack is certified against **exactly OpenSpec 2.1.0** (`PINNED_VERSION` in
+The pack pins **OpenSpec 2.3.0** (`PINNED_VERSION` in
 `state.mjs`; also `package.json` and `config/spec-engines.json`). `refresh`,
 `run` and `init` always use that version unless an operator pins another. The
 npm registry is consulted only to *report*: a newer release is recorded as

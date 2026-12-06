@@ -44,7 +44,7 @@ The full list with reasons is in [COMPARE.md](https://github.com/Prometheus-AGS/
 
 | Capability | Mini |
 | --- | --- |
-| OpenSpec | 2.1.0 pinned exactly; read-only `verify` at SessionStart, mutating `refresh` at phase entry; skills copied (never linked) from `.agents/skills`; `/opsx:*` commands removed. |
+| OpenSpec | 2.3.0 pinned exactly; read-only `verify` at SessionStart, mutating `refresh` at phase entry; skills copied (never linked) from `.agents/skills`; `/opsx:*` commands removed. |
 | Verification method | VLBV is the single method (constitution A-9, `kbd-policy` block): generated code executes only at B4 (boundary packet, once) or B5 (authorized repair, affected checks only); compiler and cadence exceptions retired. |
 | Harness capability profiles | `config/harnesses/capabilities.json`, evidence-gated (`npm run check:harness-capabilities`), printed by `node scripts/doctor.mjs profile`. |
 | VLBV protocol evals | `evals/vlbv-protocol/` in Node; adapters for claude-code, codex, opencode, kimi-code; others reported not run. No mini reports yet. |

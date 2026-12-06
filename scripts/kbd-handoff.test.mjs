@@ -80,8 +80,8 @@ function statusDocument(extraObligations = {}) {
     lifecycle: 'ready',
     activePath: { phasePath: ['phase-1'], phaseId: 'phase-1', stageId: 'execute', changeId: 'change-a', taskId: '1.2' },
     phases: {
-      'phase-0': { status: 'pending', changes: { 'change-carry': { status: 'pending' } } },
-      'phase-1': { status: 'in_progress', changes: { 'change-a': { status: 'in_progress' }, 'change-old': { status: 'complete' } } },
+      'phase-0': { id: 'phase-0', status: 'pending', changes: { 'change-carry': { status: 'pending' } } },
+      'phase-1': { id: 'phase-1', status: 'in_progress', changes: { 'change-a': { status: 'in_progress' }, 'change-old': { status: 'complete' } } },
     },
     boundaryObligations: {
       'phase:phase-1': { key: 'phase:phase-1', boundary: 'phase', subject: 'phase-1', exactSignal: 'Starting phase 1 out of 1: phase-1' },

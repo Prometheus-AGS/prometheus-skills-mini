@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -51,4 +52,16 @@ test('a stored v1 manifest can resume and select a declared route offline', t =>
   assert.equal(selected.selected.provenance.discovery, null);
   assert.deepEqual(fs.readFileSync(state), before);
   assert.equal(fs.existsSync(path.join(path.dirname(state), '.kbd-orchestrator')), false);
+});
+
+test('Mini carries the frozen Full decision corpus byte for byte', () => {
+  const base = new URL('../../evals/staged-agent-team-lifecycle/', import.meta.url);
+  const pin = JSON.parse(fs.readFileSync(new URL('PIN.json', base), 'utf8'));
+  const manifest = fs.readFileSync(new URL('v1/SHA256SUMS', base));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  assert.equal(digest(manifest), pin.manifestSha256);
+  for (const entry of manifest.toString('utf8').trimEnd().split('\n')) {
+    const [expected, name] = entry.split('  ');
+    assert.equal(digest(fs.readFileSync(new URL('v1/' + name, base))), expected, name);
+  }
 });

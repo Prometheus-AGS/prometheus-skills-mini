@@ -15,8 +15,8 @@
 
 ## 3. Qualification
 
-- [ ] 3.1 Independently verify the identified candidate against the shared corpus and a bounded pilot. Record both configurations' evidence and measured overhead.
-- [ ] 3.2 Recheck release heads, prepare the next minor, regenerate the distributions and site, and run the existing cross-platform release checks and native OpenSpec validation.
+- [x] 3.1 Independently verify the identified candidate against the shared corpus and a bounded pilot. Record both configurations' evidence and measured overhead.
+- [x] 3.2 Recheck release heads, prepare the next minor, regenerate the distributions and site, and run the existing cross-platform release checks and native OpenSpec validation.
 
 ## Workflow follow-up
 

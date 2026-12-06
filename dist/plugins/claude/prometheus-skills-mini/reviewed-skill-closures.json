@@ -492,7 +492,7 @@
     },
     {
       "path": "skills/agent-team-creator/SKILL.md",
-      "sha256": "sha256:bcc8e36c90c92e309676eefd1e4e6be3e009ceb42a4eb2294cdf1be15d89eca1"
+      "sha256": "sha256:1a73d49d38eea4b98b544d3465a343b5e44d727e64051c1eb129b694110d401d"
     },
     {
       "path": "skills/agent-team-creator/agents/openai.yaml",
@@ -569,6 +569,10 @@
     {
       "path": "skills/agent-team-creator/references/project-installation.md",
       "sha256": "sha256:11362d423ddb1575d1593fa11c4f563e29174614c7e9d4a2f6a1fd18e0f51086"
+    },
+    {
+      "path": "skills/agent-team-creator/references/staged-roster.md",
+      "sha256": "sha256:d5f549b2bc0bad632066ce94d2d67972b1503f1dc58789c3d82073068f334c02"
     },
     {
       "path": "skills/agent-team-creator/references/task-handoff.md",
@@ -1084,7 +1088,7 @@
     },
     {
       "path": "skills/agent-team-handoff/SKILL.md",
-      "sha256": "sha256:fe78be6b0912006ce8039fa086d0959e2de036a07faafebc861aea25df90c093"
+      "sha256": "sha256:27ece832394c0139431a333a6c0156a6442e2b49d8450614a9175fdfe34ca8ce"
     },
     {
       "path": "skills/agent-team-handoff/agents/openai.yaml",
@@ -1092,7 +1096,7 @@
     },
     {
       "path": "skills/agent-team-manage/SKILL.md",
-      "sha256": "sha256:fd80801157626b606de2147a4a2b1139ef44cc40fb5a2877c7918dab920a4be1"
+      "sha256": "sha256:4fe7f2fcd0babc57598f8d15c0ee1111c324444039f749c11009ef376b07409e"
     },
     {
       "path": "skills/agent-team-manage/agents/openai.yaml",
@@ -1100,7 +1104,7 @@
     },
     {
       "path": "skills/agent-team-models/SKILL.md",
-      "sha256": "sha256:1d5bdc4306a02986129563954cbac2b7697b13d3a87771168b4cb6006f912a5c"
+      "sha256": "sha256:0f3cedfdc9e5fb47f470853d7833a2ffe22c837172ecf029fa6699353552ee65"
     },
     {
       "path": "skills/agent-team-models/agents/openai.yaml",
@@ -2064,7 +2068,7 @@
     },
     {
       "path": "skills/kbd-analyze/SKILL.md",
-      "sha256": "sha256:8f35568cf8080825b1357949d5e2c2446afca2f7219d40b1e25aeba5d03837ba"
+      "sha256": "sha256:8c7f175b8a912d16b4b25a16767b608765d7e0049dd101501d18d9560e803ebd"
     },
     {
       "path": "skills/kbd-apply/SKILL.md",
@@ -2072,7 +2076,7 @@
     },
     {
       "path": "skills/kbd-assess/SKILL.md",
-      "sha256": "sha256:00b2889eb0b4f5bcf6b0bfa3e386de70d0bf42bfa2afdffe08618dc28165e3c4"
+      "sha256": "sha256:0ba03d3bdc20c46183dee8f59bfb0c0234ac16f3c4e45e10f0243fb813589c51"
     },
     {
       "path": "skills/kbd-audit/SKILL.md",
@@ -2104,7 +2108,7 @@
     },
     {
       "path": "skills/kbd-execute/SKILL.md",
-      "sha256": "sha256:3464e2bbf88ceaf5373954f3209c5353d58b4f34930ccee68a9dda937282a5fa"
+      "sha256": "sha256:c3889907c5079cee1ef51447449694ea3bc41ae4bafb00185c7f6a2af7614d20"
     },
     {
       "path": "skills/kbd-goal-check/SKILL.md",
@@ -2192,7 +2196,7 @@
     },
     {
       "path": "skills/kbd-plan/SKILL.md",
-      "sha256": "sha256:1264487bdb1807be69709db4643fc4533dfe5c7ed98f803dac795d7344cb9122"
+      "sha256": "sha256:191a162dc4d5f980d059c32fee272da9a6d85741345d5828b21d4bb4d5834412"
     },
     {
       "path": "skills/kbd-plan/references/task-model-selection.md",
@@ -2244,11 +2248,11 @@
     },
     {
       "path": "skills/kbd-reflect/SKILL.md",
-      "sha256": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
+      "sha256": "sha256:12a177db59ac9f0d22fddc1b376d12975149b2f280d61b6cf3b975f9ee35ed4f"
     },
     {
       "path": "skills/kbd-resume/SKILL.md",
-      "sha256": "sha256:1c0ece07a56a2803f30aaadc5ea58cc29dc7f1453128d05fe1aba7c7a22cf00b"
+      "sha256": "sha256:ef994cad97c55f58222a5267c2b7d2fe5515e46204cccf4c96535c4e73d041e6"
     },
     {
       "path": "skills/kbd-spec/SKILL.md",
@@ -3668,7 +3672,7 @@
         "id": null,
         "name": "agent-team-creator",
         "version": "1.3.1",
-        "artifactDigest": "sha256:bcc8e36c90c92e309676eefd1e4e6be3e009ceb42a4eb2294cdf1be15d89eca1"
+        "artifactDigest": "sha256:1a73d49d38eea4b98b544d3465a343b5e44d727e64051c1eb129b694110d401d"
       },
       "entrypoint": "skills/agent-team-creator/SKILL.md",
       "roots": [
@@ -3812,6 +3816,7 @@
           "skills/agent-team-creator/references/models-memory.md",
           "skills/agent-team-creator/references/native-harnesses.md",
           "skills/agent-team-creator/references/project-installation.md",
+          "skills/agent-team-creator/references/staged-roster.md",
           "skills/agent-team-creator/references/task-handoff.md",
           "skills/agent-team-creator/references/uar-deployment.md",
           "skills/agent-team-creator/runtime/.gitignore",
@@ -3941,7 +3946,7 @@
           "skills/agent-team-creator/tests/models-memory.integration.mjs",
           "skills/agent-team-creator/tests/state.integration.mjs"
         ],
-        "digest": "sha256:9871458916ef04804733b5d57e36c2114e579ff655c6e167a40b31ab45baf853"
+        "digest": "sha256:172963b35d88bfcabb8049a2c667a0092acb8aea40399b52217c9c715887ab5e"
       }
     },
     {
@@ -3949,7 +3954,7 @@
         "id": null,
         "name": "agent-team-handoff",
         "version": "1.1.0",
-        "artifactDigest": "sha256:fe78be6b0912006ce8039fa086d0959e2de036a07faafebc861aea25df90c093"
+        "artifactDigest": "sha256:27ece832394c0139431a333a6c0156a6442e2b49d8450614a9175fdfe34ca8ce"
       },
       "entrypoint": "skills/agent-team-handoff/SKILL.md",
       "roots": [
@@ -4076,7 +4081,7 @@
           "skills/agent-team-handoff/SKILL.md",
           "skills/agent-team-handoff/agents/openai.yaml"
         ],
-        "digest": "sha256:67c513a9873999c6b9296de0aad5d7dd624c1d989e7205260afc29e2b181dc6d"
+        "digest": "sha256:4de5e271a4da2371c0db3ea71b2e55376ceb908b1adc666326f690dde088e772"
       }
     },
     {
@@ -4084,7 +4089,7 @@
         "id": null,
         "name": "agent-team-manage",
         "version": "1.1.0",
-        "artifactDigest": "sha256:fd80801157626b606de2147a4a2b1139ef44cc40fb5a2877c7918dab920a4be1"
+        "artifactDigest": "sha256:4fe7f2fcd0babc57598f8d15c0ee1111c324444039f749c11009ef376b07409e"
       },
       "entrypoint": "skills/agent-team-manage/SKILL.md",
       "roots": [
@@ -4211,7 +4216,7 @@
           "skills/agent-team-manage/SKILL.md",
           "skills/agent-team-manage/agents/openai.yaml"
         ],
-        "digest": "sha256:49b476e7beba24d62536b9360cb7f5c8bbc8f355c265b0009e7d14b3344f52f8"
+        "digest": "sha256:2ca38651ca2343c000e9553255d4d5962f4c3244b9b00e30a6ae76d64669ebd9"
       }
     },
     {
@@ -4219,7 +4224,7 @@
         "id": null,
         "name": "agent-team-models",
         "version": "1.0.0",
-        "artifactDigest": "sha256:1d5bdc4306a02986129563954cbac2b7697b13d3a87771168b4cb6006f912a5c"
+        "artifactDigest": "sha256:0f3cedfdc9e5fb47f470853d7833a2ffe22c837172ecf029fa6699353552ee65"
       },
       "entrypoint": "skills/agent-team-models/SKILL.md",
       "roots": [
@@ -4346,7 +4351,7 @@
           "skills/agent-team-models/SKILL.md",
           "skills/agent-team-models/agents/openai.yaml"
         ],
-        "digest": "sha256:04dbc8b1dd2b29fc92fb0269119f1363000f408fba362e670894543daa95095f"
+        "digest": "sha256:b5e22449102009db68638d5e0d8ae4f4a098219bd5857ca6e41463d2d0e583e5"
       }
     },
     {
@@ -9514,7 +9519,7 @@
         "id": null,
         "name": "kbd-analyze",
         "version": "1.1.0",
-        "artifactDigest": "sha256:8f35568cf8080825b1357949d5e2c2446afca2f7219d40b1e25aeba5d03837ba"
+        "artifactDigest": "sha256:8c7f175b8a912d16b4b25a16767b608765d7e0049dd101501d18d9560e803ebd"
       },
       "entrypoint": "skills/kbd-analyze/SKILL.md",
       "roots": [
@@ -9640,7 +9645,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-analyze/SKILL.md"
         ],
-        "digest": "sha256:46e0d0ae154a10cc28d9dae47a85f739277f8b1d26c5a2be787d79be9ae90e17"
+        "digest": "sha256:d65b7985c546452662ee36695494bddd244aad662870639dc9ae69f32fa876d9"
       }
     },
     {
@@ -9782,7 +9787,7 @@
         "id": null,
         "name": "kbd-assess",
         "version": "1.1.0",
-        "artifactDigest": "sha256:00b2889eb0b4f5bcf6b0bfa3e386de70d0bf42bfa2afdffe08618dc28165e3c4"
+        "artifactDigest": "sha256:0ba03d3bdc20c46183dee8f59bfb0c0234ac16f3c4e45e10f0243fb813589c51"
       },
       "entrypoint": "skills/kbd-assess/SKILL.md",
       "roots": [
@@ -9908,7 +9913,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-assess/SKILL.md"
         ],
-        "digest": "sha256:3c7482225fc246e89f1dc039a58832030a713ba0b725ac6256dc7d7c6a88cdb3"
+        "digest": "sha256:285c874102b5ecd43a9b254a700ab399c397217b304be23bb0ab4138751c0da3"
       }
     },
     {
@@ -10588,7 +10593,7 @@
         "id": null,
         "name": "kbd-execute",
         "version": "1.0.0",
-        "artifactDigest": "sha256:3464e2bbf88ceaf5373954f3209c5353d58b4f34930ccee68a9dda937282a5fa"
+        "artifactDigest": "sha256:c3889907c5079cee1ef51447449694ea3bc41ae4bafb00185c7f6a2af7614d20"
       },
       "entrypoint": "skills/kbd-execute/SKILL.md",
       "roots": [
@@ -10714,7 +10719,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-execute/SKILL.md"
         ],
-        "digest": "sha256:685610a9d978df2240138df09d7610adcf2c36de4799970bff04f1e9cebc48d8"
+        "digest": "sha256:436e72b454e6ba27e6095a873787183c3ccd0cd99b124a9cca63c53e7df3bef1"
       }
     },
     {
@@ -12339,7 +12344,7 @@
         "id": null,
         "name": "kbd-plan",
         "version": "1.1.0",
-        "artifactDigest": "sha256:1264487bdb1807be69709db4643fc4533dfe5c7ed98f803dac795d7344cb9122"
+        "artifactDigest": "sha256:191a162dc4d5f980d059c32fee272da9a6d85741345d5828b21d4bb4d5834412"
       },
       "entrypoint": "skills/kbd-plan/SKILL.md",
       "roots": [
@@ -12466,7 +12471,7 @@
           "skills/kbd-plan/SKILL.md",
           "skills/kbd-plan/references/task-model-selection.md"
         ],
-        "digest": "sha256:7a31bf3a5d4d43fc13e1f6590bfb1f186951fe0a1792ecc0dd3dcdb4f7a14d0a"
+        "digest": "sha256:c1b96fa872af286aee108c055a06809c903ffda44aaa287a6ae327a9062c61b7"
       }
     },
     {
@@ -12618,7 +12623,7 @@
         "id": null,
         "name": "kbd-reflect",
         "version": "1.2.0",
-        "artifactDigest": "sha256:8d6f36e85701df31a27f4f7ae1bb208ed5c86c0a66f29a8a6190a68bda44bf45"
+        "artifactDigest": "sha256:12a177db59ac9f0d22fddc1b376d12975149b2f280d61b6cf3b975f9ee35ed4f"
       },
       "entrypoint": "skills/kbd-reflect/SKILL.md",
       "roots": [
@@ -12744,7 +12749,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-reflect/SKILL.md"
         ],
-        "digest": "sha256:2725047c59f0b1412945dbfdb5e5bab3d05364ab574844dbfdfaf3ec6e2beb97"
+        "digest": "sha256:0b1ce038c19ebc05adc5380518e33dc4f76cc27196779fbc557bf79216aec17b"
       }
     },
     {
@@ -12752,7 +12757,7 @@
         "id": null,
         "name": "kbd-resume",
         "version": "1.0.0",
-        "artifactDigest": "sha256:1c0ece07a56a2803f30aaadc5ea58cc29dc7f1453128d05fe1aba7c7a22cf00b"
+        "artifactDigest": "sha256:ef994cad97c55f58222a5267c2b7d2fe5515e46204cccf4c96535c4e73d041e6"
       },
       "entrypoint": "skills/kbd-resume/SKILL.md",
       "roots": [
@@ -12878,7 +12883,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-resume/SKILL.md"
         ],
-        "digest": "sha256:c8323416b27e8e1c830e5c871b1b75fad0651200a048fd31f5c0c35b5ad460dc"
+        "digest": "sha256:a6e66655f12059ffa86917e1e013d21f7827ac2a0aace9828e9b007b24a87848"
       }
     },
     {
@@ -18386,5 +18391,5 @@
       }
     }
   ],
-  "inventoryDigest": "sha256:1cfb26dc294bb11114323970b23ba6cdcea5b1308b2cd9d374432b8836b4e9cd"
+  "inventoryDigest": "sha256:66b2d27c7c8f857413a3e32b450f1f0f3e81a41a4e1930e1a192d5c218cb9d06"
 }

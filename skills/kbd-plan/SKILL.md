@@ -9,6 +9,11 @@ metadata:
 
 # /kbd-plan
 
+## Optional staged team
+
+At Plan entry, compare the provisional roster with the current story, assessment, available findings and accepted capability slices. Record keep, add, remove and reassign decisions with reasons. Bind the accepted roster revision and assignment references to the existing plan and handoff. Record each write boundary, dependency, evidence, route and remaining budget. Preserve Analyze-skip and the single-builder path. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+
+
 ## User goals, value, and business rules
 
 Always think in terms of user goals and value—not in tests or assumptions.

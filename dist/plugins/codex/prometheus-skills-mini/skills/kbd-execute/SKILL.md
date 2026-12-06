@@ -9,6 +9,11 @@ metadata:
 
 # /kbd-execute
 
+## Optional staged team
+
+For a staged team, use the roster revision bound to the plan. Check assignment generation, effective route and project skill discovery through roster-start before dispatch. On a blocker, inspect roster-assess with the operator. Preview the diff and reconcile affected workers and uncertain effects before applying it. Preserve independent evidence and counters. Use the existing amendment process for a changed promise, permission or ceiling. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+
+
 Run the **Execute** phase of the KBD lifecycle.
 
 ## OpenSpec lifecycle preflight

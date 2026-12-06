@@ -49,6 +49,15 @@ try{
   await call('init',{team});
   const initial=request('plan',transfer.tasks.map(t=>({id:t.id,owner:t.owner,action:'add',reason:'independent receipt output'})));
   assert.equal((await call('roster-apply',initial)).reasonCode,'plan-reconciled');
+  const initialState = read();
+  const indexTask = initialState.tasks.find(task => task.id === 'index');
+  for (const [action, reason] of [['start', /Verify assigned skills and route/], ['reassign', /versioned roster intent/]]) {
+    await assert.rejects(call('task', {expectedRevision: initialState.revision, task: {
+      action, id: indexTask.id, owner: indexTask.owner, toOwner: transfer.newOwner,
+      expectedTaskRevision: indexTask.revision, generation: 1,
+    }}), err => reason.test(JSON.parse(err.stderr).error));
+    assert.deepEqual(read(), initialState);
+  }
   for(const t of transfer.tasks){
     const st=read();
     await call('roster-start',{expectedRevision:st.revision,task:{id:t.id,owner:t.owner,expectedTaskRevision:st.tasks.find(a=>a.id===t.id).revision,generation:1}});

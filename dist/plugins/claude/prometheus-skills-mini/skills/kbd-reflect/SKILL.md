@@ -9,6 +9,11 @@ metadata:
 
 # /kbd-reflect
 
+## Optional staged team
+
+For a staged team, record the roster revision, cited evidence and whether the specialist, route or skill changed closure correctness, elapsed time, quota, interventions, duplicated work or handoff failures. Record negative and unknown results explicitly. Submit any proposed future roster or skill change to the operator. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+
+
 Run the **Reflect** phase of the KBD lifecycle.
 
 ## What this does

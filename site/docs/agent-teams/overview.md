@@ -25,6 +25,12 @@ specialist, marketer, or product manager. The guided flow offers a single-agent 
 and reasons for each proposed role. Suggested skill names are discovery leads, not installation
 claims. Assign disjoint write ownership before parallel edits.
 
+## Staged rosters
+
+An operator can form a bounded discovery team from a goal or a versioned Origin Story, reconcile its findings and owners at Plan, and preview changes while independent work continues. Use the creator CLI to inspect the roster, preview a change, apply a versioned intent and admit the affected role. Required skill provisioning checks exact reviewed bytes and native Codex discovery. Other targets report their discovery limits.
+
+[Project-local roster procedure](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/skills/agent-team-creator/references/staged-roster.md)
+
 ## Work at the right level
 
 | Level | What to do |

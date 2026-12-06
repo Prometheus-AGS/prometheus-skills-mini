@@ -9,6 +9,11 @@ metadata:
 
 # /kbd-assess
 
+## Optional staged team
+
+For an opt-in staged team, record the operator goal or the story ID, revision and review status. Use the creator's roster preview before starting discovery seats. Give each authorized specialist a question, a disjoint findings artifact, a budget and a stop condition. Carry the roster revision, findings, assumptions and open questions into the assessment. One lead can complete this step. [Staged roster procedure](../agent-team-creator/references/staged-roster.md)
+
+
 ## User goals, value, and business rules
 
 Always think in terms of user goals and value—not in tests or assumptions.

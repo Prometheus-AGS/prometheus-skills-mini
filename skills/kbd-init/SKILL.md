@@ -103,7 +103,7 @@ Check in order:
 
 ### Step 4a: Spec engine
 
-OpenSpec (2.0.0, pack-pinned) is the primary spec engine; GitHub Spec Kit is the supported
+OpenSpec (pack-pinned) is the primary spec engine; GitHub Spec Kit is the supported
 backup. Take `--spec-engine openspec|speckit|native-kbd` (default `openspec`)
 and record the choice as `"specBackend"` in `project.json`.
 

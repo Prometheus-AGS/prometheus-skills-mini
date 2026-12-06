@@ -30,7 +30,7 @@ Run the **Plan** phase of the KBD lifecycle for any project.
 
 ## OpenSpec lifecycle preflight
 
-Before this stage, follow the [orchestrator preflight](../kbd-process-orchestrator/SKILL.md#openspec-lifecycle-preflight): use the pinned OpenSpec 2.0.0 CLI through the managed runner — session start runs the read-only `verify`; phase entry runs `refresh`, which updates existing KBD/OpenSpec projects — then use that same runner for OpenSpec commands. Retry a pending phase-entry refresh before OpenSpec work; preserve authored specs and task state. Phase scripts run this automatically, including canonical-runtime paths.
+Before this stage, follow the [orchestrator preflight](../kbd-process-orchestrator/SKILL.md#openspec-lifecycle-preflight): use the project-pinned OpenSpec CLI through the managed runner — session start runs the read-only `verify`; phase entry runs `refresh`, which updates existing KBD/OpenSpec projects — then use that same runner for OpenSpec commands. Retry a pending phase-entry refresh before OpenSpec work; preserve authored specs and task state. Phase scripts run this automatically, including canonical-runtime paths.
 
 ## What this does
 
@@ -59,7 +59,7 @@ When no `library-candidates.json` exists (Analyze skipped), plan as before.
 
 ## Spec engine detection
 
-OpenSpec (2.0.0, pack-pinned) is the primary spec engine and GitHub Spec Kit the backup;
+OpenSpec (pack-pinned) is the primary spec engine and GitHub Spec Kit the backup;
 native KBD change files remain for projects that already use them. Resolve the
 engine exactly as `kbd-apply detect` does:
 

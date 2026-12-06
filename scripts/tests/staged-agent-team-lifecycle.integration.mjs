@@ -1,3 +1,4 @@
+import { runSibling } from './staged-team-sibling.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -41,7 +42,7 @@ function request(checkpoint,changes){
   const current=read();
   return {state,project,checkpoint,goal:team.outcome,intentId:randomUUID(),expectedRevision:current.revision,expectedRosterRevision:current.lifecycle?.revision ?? 0,changes};
 }
-let worker,upstream;
+let worker,upstream,siblingWorker;
 try{
   await exec('git',['init','-q',project],{env});
   writeFileSync(join(home,'.codex','config.toml'),'[projects.'+JSON.stringify(project)+']\ntrust_level = "trusted"\n[analytics]\nenabled = false\n');
@@ -62,6 +63,9 @@ try{
     const st=read();
     await call('roster-start',{expectedRevision:st.revision,task:{id:t.id,owner:t.owner,expectedTaskRevision:st.tasks.find(a=>a.id===t.id).revision,generation:1}});
   }
+  const siblingOutput=join(project,transfer.tasks.find(t=>t.id==='labels').boundary);
+  mkdirSync(join(project,'artifacts'),{recursive:true});
+  siblingWorker=await runSibling(siblingOutput,env);
   // A real child performs a create-once effect. Its acknowledgement is lost to the coordinator.
   const sink=join(host,'effect.json');
   worker=spawn(process.execPath,['-e',"require('node:fs').writeFileSync(process.argv[1],JSON.stringify({id:'index-published-01',outcome:'applied'}),{flag:'wx'});process.stdout.write('applied\\n');setInterval(()=>{},10000)",sink],{env,stdio:['ignore','pipe','inherit']});
@@ -78,6 +82,7 @@ try{
   const exited=once(worker,'exit');worker.kill();await exited;
   assert.equal((await call('roster-apply',swap)).reasonCode,'effect-uncertain');
   assert.equal(read().events.length,eventCount);
+  await siblingWorker.advance();
   const effectBytes=readFileSync(sink);
   observation.effects=[{id:'index-published-01',outcome:'applied',receipt:'host/destination',readbackFile:sink,readbackSha256:hash(effectBytes)}];json(policyPath,policy);
   assert.equal((await call('roster-apply',swap)).reasonCode,'transfer-applied');
@@ -122,8 +127,10 @@ try{
   assert.equal(fetches,1);
   assert.deepEqual(readFileSync(join(globalDir,'SKILL.md')),bytes);
   assert.deepEqual(st.tasks.find(t=>t.id==='labels'),sibling);
+  await siblingWorker.advance();
   console.log('PASS pinned loopback download, inert project installation, fresh Codex discovery, role admission and replay');
 }finally{
+  await siblingWorker?.finish();
   if(worker && worker.exitCode===null && !worker.killed)worker.kill();
   if(upstream)await new Promise(resolve=>upstream.close(resolve));
   rmSync(sandbox,{recursive:true,force:true});

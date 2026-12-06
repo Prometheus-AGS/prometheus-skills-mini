@@ -9,8 +9,9 @@ export async function buildTransferHistory({ transfer, policy, call, request, re
     const changes = [];
     for (const target of transfer.tasks) {
       const current = assignments().find(a => a.id === target.id);
-      if (current.generation >= target.generation) continue;
-      const finalChange = current.generation + 1 === target.generation;
+      const beforeDispatch = target.generation - (target.attempts - 1);
+      if (current.generation >= beforeDispatch) continue;
+      const finalChange = current.generation + 1 === beforeDispatch;
       const owner = finalChange ? target.owner : transfer.newOwner;
       const task = tasks().find(t => t.id === target.id);
       policy.workers.push({task: task.id, owner: task.owner, taskRevision: task.revision,
@@ -30,10 +31,10 @@ export async function buildTransferHistory({ transfer, policy, call, request, re
   for (const target of transfer.tasks) {
     const current = assignments().find(a => a.id === target.id);
     assert.equal(current.owner, target.owner);
-    assert.equal(current.generation, target.generation);
+    assert.equal(current.generation, target.generation - (target.attempts - 1));
     for (let attempt = 1; attempt <= target.attempts; attempt++) {
       const task = () => tasks().find(t => t.id === target.id);
-      const binding = () => ({id:target.id, owner:target.owner, expectedTaskRevision:task().revision, generation:target.generation});
+      const binding = () => ({id:target.id, owner:target.owner, expectedTaskRevision:task().revision, generation:assignments().find(a => a.id === target.id).generation});
       if (attempt > 1) {
         policy.workers.push({task:target.id, owner:target.owner, taskRevision:task().revision, harness:task().harness,
           fenced:true, receipt:'fixture/previous-attempt-finished', effectsComplete:true, effects:[]});
@@ -47,5 +48,6 @@ export async function buildTransferHistory({ transfer, policy, call, request, re
     }
     const dispatched = read().events.filter(e => e.kind === 'roster.admitted' && e.detail.taskId === target.id);
     assert.equal(dispatched.length, target.attempts);
+    assert.equal(assignments().find(a => a.id === target.id).generation, target.generation);
   }
 }

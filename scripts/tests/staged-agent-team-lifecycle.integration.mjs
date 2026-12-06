@@ -94,7 +94,7 @@ try {
   await call('init', { team });
   const initial = request(
     'plan',
-    transfer.tasks.map(t => ({ id: t.id, owner: t.generation === 2 ? transfer.newOwner : t.owner, action: 'add', reason: 'independent receipt output' }))
+    transfer.tasks.map(t => ({ id: t.id, owner: t.owner, action: 'add', reason: 'independent receipt output' }))
   );
   assert.equal((await call('roster-apply', initial)).reasonCode, 'plan-reconciled');
   const initialState = read();
@@ -160,6 +160,9 @@ try {
   swap.intentId = transfer.intentId;
   for (const expected of transfer.tasks) {
     const task = st.tasks.find(t => t.id === expected.id);
+    const binding = st.lifecycle.assignments.find(a => a.id === expected.id);
+    assert.equal(binding.generation, expected.generation);
+    assert.equal(binding.budget.quota, expected.remainingQuota);
     assert.equal(task.status, expected.status);
     assert.deepEqual(task.evidence, expected.evidence);
   }

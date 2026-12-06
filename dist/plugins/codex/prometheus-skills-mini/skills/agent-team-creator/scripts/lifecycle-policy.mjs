@@ -120,7 +120,7 @@ function admissionRows(value, sliceId) {
     }
     return bound ? matches : null;
 }
-export function routeDecision(brief, policy, state) {
+export function routeDecision(brief, policy, state, boundRoute) {
     const taskPolicy = state.tasks.find(task => task.id === brief.id)?.modelPolicy ?? {};
     const admissions = admissionRows(policy.routeAdmissions ?? [], text(brief.id, 'assignment'));
     const req = object(brief.requirements, 'role requirements');
@@ -223,12 +223,13 @@ export function routeDecision(brief, policy, state) {
         Number(a.worstCaseCostMicros) - Number(b.worstCaseCostMicros) ||
         Number(a.worstCaseSeconds) - Number(b.worstCaseSeconds) ||
         String(a.id).localeCompare(String(b.id)));
+    const selected = boundRoute === undefined ? eligible[0] : eligible.find(route => route.id === boundRoute);
     return {
-        selected: eligible[0] ?? null,
-        fallback: eligible[1] ?? null,
+        selected: selected ?? null,
+        fallback: eligible.find(route => route !== selected) ?? null,
         eligible: eligible.map(r => r.id),
         rejected: failures,
-        confidence: eligible.length && score(eligible[0]) >= 0 ? 'observed' : 'provisional',
+        confidence: selected && score(selected) >= 0 ? 'observed' : 'provisional',
         reasonCode: eligible.length ? 'route-selected' : (failures[0]?.reasonCode ?? 'route-unauthorized'),
     };
 }

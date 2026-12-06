@@ -8,6 +8,12 @@ import type { ObjectValue, TeamState, TeamTask } from './types.mjs';
 import { bindings, observedTask, briefFor, checkConflicts, lifecycleDecision } from './roster/assignments.mjs';
 export { reserveEffect, lifecycleDecision, provisionChanged, admitTask } from './roster/assignments.mjs';
 
+function recordedRoute(state: TeamState, assignment: ObjectValue): ObjectValue | null {
+  const event = state.events.slice().reverse().find(e => e.kind === 'roster.route-observed' &&
+    e.detail.taskId === assignment.id && e.detail.generation === assignment.generation);
+  return event ? object(event.detail.selection, 'recorded route decision') : null;
+}
+
 export function assess(state: TeamState, input: ObjectValue): ObjectValue {
   const suggestions: ObjectValue[] = [];
   for (const task of state.tasks) {
@@ -22,7 +28,14 @@ export function assess(state: TeamState, input: ObjectValue): ObjectValue {
     const assignment = bindings(state).find(a => a.id === task.id);
     if (assignment && !['complete', 'cancelled'].includes(task.status)) {
       const budget = object(assignment.budget, 'remaining budget');
-      if (budget.seconds === 0 || (budget.quota === 0 && budget.costMicros !== 0))
+      const selection = recordedRoute(state, assignment);
+      const route = selection?.selected ? object(selection.selected, 'observed route') : null;
+      const exhausted = route
+        ? Number(budget.quota) < Number(route.worstCaseQuota) ||
+          Number(budget.costMicros) < Number(route.worstCaseCostMicros) ||
+          Number(budget.seconds) < Number(route.worstCaseSeconds)
+        : budget.seconds === 0 || (budget.quota === 0 && budget.costMicros !== 0);
+      if (exhausted)
         suggestions.push({
           task: task.id,
           trigger: 'exhausted-budget',
@@ -87,10 +100,7 @@ export function contextFor(state: TeamState, id: string): ObjectValue {
     .slice()
     .reverse()
     .find(e => e.kind === 'roster.applied');
-  const decision = state.events
-    .slice()
-    .reverse()
-    .find(e => e.kind === 'roster.route-observed' && e.detail.taskId === id);
+  const decision = recordedRoute(state, assignment);
   const install = state.events
     .slice()
     .reverse()
@@ -99,7 +109,7 @@ export function contextFor(state: TeamState, id: string): ObjectValue {
     teamId: state.team.id,
     rosterRevision: state.lifecycle!.revision!,
     intentId: accepted?.detail.id ?? null,
-    routeDecision: decision?.detail.selection ?? null,
+    routeDecision: decision,
     assignment,
     scope: assignment.scope!,
     workspace: state.lifecycle!.project!,

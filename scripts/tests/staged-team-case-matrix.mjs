@@ -31,6 +31,25 @@ export async function qualifyCases(ctx) {
     return { state, policy, run, apply };
   }
   const change = (id, owner, action = 'add') => ({ id, owner, action, reason: 'bounded qualification case' });
+  {
+    const {policy, run, apply} = await setup('bound-route');
+    const preferred = policy.routes[0];
+    policy.routes.push({...preferred, id:'second-authorized-local', worstCaseSeconds:preferred.worstCaseSeconds + 1});
+    const edit = {...change('index','writer-a'), routeRef:'second-authorized-local'};
+    assert.equal((await apply('plan', [edit])).reasonCode, 'plan-reconciled');
+    const context = await run('roster-context', {id:'index'});
+    assert.equal(context.routeDecision.selected.id, context.assignment.routeRef);
+    assert.equal(context.routeDecision.fallback.id, preferred.id);
+    const ranking = await run('models-select', {assignmentId:'index', roleId:'writer-a'});
+    assert.equal(ranking.selected.id, preferred.id);
+    policy.usage = [{id:'quota-depleted', taskId:'index', generation:1, routeRef:edit.routeRef,
+      used:{seconds:1, quota:context.remainingBudget.quota, costMicros:0, retries:0}}];
+    json(policyPath, policy);
+    const before = await run('status');
+    await run('roster-account', {receiptId:'quota-depleted', expectedRevision:before.revision});
+    const assessed = await run('roster-assess');
+    assert.ok(assessed.suggestions.some(s => s.task === 'index' && s.trigger === 'exhausted-budget'));
+  }
   function discovery(p, i) {
     p.findingsPath = 'findings/' + p.id + '.md';
     for (const r of p.roles) {

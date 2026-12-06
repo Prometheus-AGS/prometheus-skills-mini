@@ -199,6 +199,12 @@ try {
     },
   ];
   json(policyPath, policy);
+  for (const workers of [[observation, {...observation, fenced:false}], [{...observation, fenced:false}, observation]]) {
+    json(policyPath, {...policy, workers});
+    assert.equal((await call('roster-apply', swap)).reasonCode, 'worker-active');
+    assert.equal(read().events.length, eventCount);
+  }
+  json(policyPath, policy);
   check('transfer', await call('roster-apply', swap));
   check('restart', await call('roster-apply', swap));
   await siblingWorker.advance();

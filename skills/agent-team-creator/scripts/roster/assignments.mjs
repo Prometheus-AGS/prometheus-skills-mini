@@ -32,11 +32,14 @@ export function reserveEffect(state, input) {
     });
 }
 export function observedTask(policy, task, state) {
-    const observation = rows(policy.workers ?? [], 'worker observations').find(w => w.task === task.id &&
+    const matches = rows(policy.workers ?? [], 'worker observations').filter(w => w.task === task.id &&
         w.owner === task.owner &&
         w.taskRevision === task.revision &&
         w.harness === task.harness);
-    if (!observation || observation.fenced !== true || !observation.receipt || observation.effectsComplete !== true)
+    if (matches.length !== 1)
+        block('worker-active', 'Supply one unambiguous host observation for the affected worker and revision.');
+    const observation = matches[0];
+    if (observation.fenced !== true || !observation.receipt || observation.effectsComplete !== true)
         block('worker-active', 'Quiesce the old native worker, establish that it can no longer write and read its complete effect inventory.');
     if (observation.pid !== undefined) {
         const pid = integer(observation.pid, 'observed worker PID');
@@ -188,7 +191,7 @@ async function provision(state, assignment, transaction) {
     checked.budget = remaining;
     const permit = named(policy.assignments, String(assignment.id), 'assignment');
     const role = named(permit.roles, String(assignment.owner), 'role');
-    const effective = routeDecision({ ...object(role.brief, 'brief'), budget: remaining }, policy, state);
+    const effective = routeDecision({ ...object(role.brief, 'brief'), budget: remaining }, policy, state, text(assignment.routeRef, 'bound route'));
     if (!strings(effective.eligible, 'eligible routes').includes(String(assignment.routeRef))) {
         const rejected = rows(effective.rejected, 'rejected routes').find(r => r.id === assignment.routeRef);
         block(String(rejected?.reasonCode ?? 'route-budget'), 'Refit the assignment and remaining budget before dispatch.');

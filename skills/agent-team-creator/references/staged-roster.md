@@ -2,7 +2,7 @@
 
 A team can investigate before Plan and change owners during execution. The operator opts into this workflow per project. The creator CLI owns the coordination file. Native harness permissions still govern processes, tools and writes. A single builder with independent verification remains available.
 
-The portable response contract is shipped in `schemas/staged-team-decision.v1.schema.json`. A blocked operation returns a reason code and recovery action. Before native dispatch, inspect the accepted state revision and admission event.
+The portable response contract is shipped in `schemas/staged-team-decision.v1.schema.json`. A blocked operation returns a reason code and recovery action. Before native dispatch, inspect the accepted state revision and admission event. `models-select` ranks eligible options. The decision in `roster-context` identifies the bound route and its highest-ranked eligible fallback.
 
 ## Start from the goal
 

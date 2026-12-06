@@ -16,7 +16,7 @@ For a complete example, follow [a small change from request to handoff](site/doc
 ## Choose a spec engine
 
 `kbd-apply` speaks three spec engines through one registry (`lib/kbd/spec-backend.mjs`):
-**OpenSpec 2.1.0 (primary, exact pin; needs Node.js 22.20.0+)**, **GitHub Spec Kit** (the backup, `speckit`, pinned to [spec-kit v1.3.0](https://github.com/github/spec-kit) — artifacts under `.specify/` and `specs/<slug>/`), and **native-kbd** (compatibility for existing native projects). `/kbd-init` initializes OpenSpec on new projects, or Spec Kit with `--spec-engine speckit`. Detection prefers an explicit `.kbd-orchestrator/project.json` `specBackend` pin, then OpenSpec, then Spec Kit, then native-kbd. All five adapter ops (list, progress, mark-done, verify, archive) are implemented for every engine as pure-Node `.mjs` (Windows-safe, no shell). Engine metadata and version pins live in `config/spec-engines.json`; when a new Spec Kit release ships, bump `pinnedVersion` there after confirming the adapter still matches the `specs/` layout — see `skills/kbd-apply/SKILL.md` for the update procedure and for how to register additional engines.
+**OpenSpec 2.3.0 (primary, exact pin; needs Node.js 22.20.0+)**, **GitHub Spec Kit** (the backup, `speckit`, pinned to [spec-kit v1.3.0](https://github.com/github/spec-kit) — artifacts under `.specify/` and `specs/<slug>/`), and **native-kbd** (compatibility for existing native projects). `/kbd-init` initializes OpenSpec on new projects, or Spec Kit with `--spec-engine speckit`. Detection prefers an explicit `.kbd-orchestrator/project.json` `specBackend` pin, then OpenSpec, then Spec Kit, then native-kbd. All five adapter ops (list, progress, mark-done, verify, archive) are implemented for every engine as pure-Node `.mjs` (Windows-safe, no shell). Engine metadata and version pins live in `config/spec-engines.json`; when a new Spec Kit release ships, bump `pinnedVersion` there after confirming the adapter still matches the `specs/` layout — see `skills/kbd-apply/SKILL.md` for the update procedure and for how to register additional engines.
 
 ## Choose mini or full
 
@@ -112,7 +112,7 @@ Open a project in your harness and ask for the installed skill by name:
 > Implement the complete production change before its local integration gate.
 
 KBD keeps change/task identity across sessions and uses OpenSpec as its spec
-backend. The managed OpenSpec runner stays on the pinned OpenSpec 2.1.0 (a newer
+backend. The managed OpenSpec runner stays on the pinned OpenSpec 2.3.0 (a newer
 release is only reported), verifies read-only at session start and refreshes
 generated integrations at phase entry, with explicit pending and migration
 outcomes; see

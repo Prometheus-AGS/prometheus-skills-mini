@@ -22,7 +22,7 @@ Selected root scripts from `package.json`; inspect the file for the complete cur
     "generate:commands": "node scripts/generate-commands.mjs"
   },
   "devDependencies": {
-    "@fission-ai/openspec": "2.1.0"
+    "@fission-ai/openspec": "2.3.0"
   }
 }
 ```

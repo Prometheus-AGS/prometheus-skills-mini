@@ -38,8 +38,13 @@ import {
   EXIT, GATE_JSON_MARKER, MAX_OUTPUT_BYTES, command, opt, flag, fail,
   refuse, kbd, loadContext, worklistOf, readiness, printView, closeAdmitted,
   admitReceipt, showWorklist, authorizationEvents, requireRepairApproval,
-  repairForItem, authorize
+  repairForItem, authorize, reserveAttempt
 } from '../lib/kbd/item-context.mjs';
+
+import { recordBuildBlockers } from '../lib/kbd/goal-evidence.mjs';
+import { verdictFlags } from '../lib/kbd/item-verdict-flags.mjs';
+import { recordPacket } from '../lib/kbd/packet-verdict.mjs';
+import { acquireLock } from '../lib/platform/lock.mjs';
 
 function candidateIdentity(root) {
   const git = args => {
@@ -166,6 +171,7 @@ function runFocused(context, scenarioId, digest) {
   attempt.state = 'dispatched';
   attempt.finishedAt = new Date().toISOString();
   persist();
+  recordBuildBlockers(context, attempt, attemptDir);
   process.stdout.write(`ATTEMPT phase=${context.phase} item=${scenarioId} attempt=${digest} boundary=B4 dir=${path.relative(context.root, attemptDir)}\n`);
   showWorklist(context);
 }
@@ -215,13 +221,6 @@ function runItem() {
   const attemptId = sha256([phase, scenarioId, sha256(JSON.stringify(authority.event)), sequence, context.status.revision].join('\0'));
   const name = `${String(sequence).padStart(4, '0')}-${attemptId.slice(0, 12)}`;
   const attemptDir = path.join(context.phaseDir, LEDGER_DIR, scenarioId, name);
-  fs.mkdirSync(path.dirname(attemptDir), { recursive: true });
-  try {
-    fs.mkdirSync(attemptDir); // exclusive: a concurrent run of the same item loses here
-  } catch (error) {
-    if (error.code === 'EEXIST') refuse(`${scenarioId}: another run of this item is already recording attempt ${name}`);
-    throw error;
-  }
   const prerequisites = controlRepair ? [] : selected.prerequisites;
   const commands = controlRepair ? [selected.control] : [...selected.scenario, selected.control];
   const planned = [...prerequisites, ...commands];
@@ -236,7 +235,16 @@ function runItem() {
   };
   const attemptFile = path.join(attemptDir, 'attempt.json');
   const persist = () => writeAtomic(attemptFile, stableJson(attempt));
-  persist(); // the stub exists before any gate start, so a lost run is still an attempt
+  reserveAttempt(context, scenarioId, authority, () => {
+    fs.mkdirSync(path.dirname(attemptDir), { recursive: true });
+    try {
+      fs.mkdirSync(attemptDir); // exclusive: a concurrent run of the same item loses here
+    } catch (error) {
+      if (error.code === 'EEXIST') refuse(`${scenarioId}: another run of this item is already recording attempt ${name}`);
+      throw error;
+    }
+    persist(); // durable before the first gate start
+  });
 
   let prerequisitesHeld = true;
   for (const prerequisite of prerequisites) {
@@ -260,6 +268,7 @@ function runItem() {
   attempt.state = 'dispatched';
   attempt.finishedAt = new Date().toISOString();
   persist();
+  recordBuildBlockers(context, attempt, attemptDir);
   process.stdout.write(`ATTEMPT phase=${phase} item=${scenarioId} attempt=${attemptId} boundary=${authority.boundary} dir=${path.relative(context.root, attemptDir)}\n`);
   if (controlRepair && attempt.commands[0]?.gateId) {
     return admitReceipt(context, scenarioId, controlRepair.checkerReceipt);
@@ -285,7 +294,7 @@ function recordObservation() {
   if (!phase || !scenarioId) fail(EXIT.usage, 'record needs --phase <id> --item <scenarioId>');
   const context = loadContext(phase);
   if (context.journal) return admitReceipt(context, scenarioId);
-  if (!entryFile) fail(EXIT.usage, 'legacy recording needs --entry <file>');
+  if (entryFile && flag('--verdict')) fail(EXIT.usage, 'use verdict flags or --entry alone');
   requireItems(context);
   requireScenario(context, scenarioId);
   const { attempt, dir, observation } = findAttempt(context, scenarioId, opt('--attempt'));
@@ -303,9 +312,9 @@ function recordObservation() {
   if (attempt.state !== 'dispatched') refuse(`${scenarioId}: attempt ${attempt.attemptId} is unsettled`);
   let entry;
   try {
-    entry = readJson(path.resolve(entryFile));
+    entry = entryFile ? readJson(path.resolve(entryFile)) : verdictFlags(context.root, process.argv.slice(3));
   } catch (error) {
-    fail(EXIT.usage, `cannot read entry ${entryFile}: ${error.message}`);
+    fail(EXIT.usage, error.message);
   }
   const text = value => typeof value === 'string' && value.trim().length > 0;
   if (!VERDICTS.includes(entry.status)) refuse(`status must be one of ${VERDICTS.join(', ')}`);
@@ -345,7 +354,7 @@ function recordObservation() {
       if (!cited.includes(facts.stdout.path) && !cited.includes(facts.stderr.path)) refuse(`PASS refused: evidence does not cite the output of ${required.id}`);
     }
   }
-  writeAtomic(path.join(dir, 'observation.json'), stableJson({
+  const writeObservation = () => writeAtomic(path.join(dir, 'observation.json'), stableJson({
     schema: OBSERVATION_SCHEMA, attemptId: attempt.attemptId, recordedAt: new Date().toISOString(),
     entry: { id: scenarioId, status: entry.status, attempted: entry.attempted, observed: entry.observed,
       evidence: evidenceFiles.map(file => `${file.path} sha256:${file.sha256}`).join('; ') },
@@ -353,6 +362,13 @@ function recordObservation() {
     budgetConsumption: entry.budgetConsumption ?? { source: 'not reported', values: {} },
     ...(entry.executedBy ? { executedBy: entry.executedBy } : {}),
   }));
+  const release = acquireLock(path.join(dir, 'observation.lock'));
+  try {
+    if (fs.existsSync(path.join(dir, 'observation.json'))) throw new Error('this attempt already has a recorded observation');
+    writeObservation();
+  } finally {
+    release();
+  }
   process.stdout.write(`RECORDED phase=${phase} item=${scenarioId} attempt=${attempt.attemptId} status=${entry.status}\n`);
   showWorklist(context);
 }
@@ -402,6 +418,9 @@ function settle() {
     .find(candidate => candidate.authorizedAt > attempt.createdAt);
   if (!event) refuse(`${scenarioId}: settling a lost run needs an owner B5 authorization newer than ${attempt.createdAt}`);
   requireRepairApproval(context, scenarioId, event);
+  if (event.legacyRepair && event.legacyRepair.failedAttemptId !== attempt.attemptId) {
+    refuse(`${scenarioId}: this grant belongs to a different failed attempt`);
+  }
   const settledGates = [];
   for (const gate of active) {
     const out = kbd(context.root, ['gate', 'settle', '--id', gate.id, '--reason', reason.trim()]);
@@ -449,6 +468,18 @@ function worklist() {
   process.stdout.write(`${renderLines(derived)[0]}${target ? ` composed=${path.relative(context.root, path.resolve(target))}` : ''}\n`);
 }
 
-const commands = { worklist, run: runItem, record: recordObservation, settle, 'close-admitted': closeAdmitted };
+function recordWholePacket() {
+  const phase = opt('--phase');
+  if (!phase) fail(EXIT.usage, 'record-packet needs --phase');
+  const context = loadContext(phase);
+  try {
+    const result = recordPacket(context, process.argv.slice(3), { item: opt('--item'), failedBuild: opt('--failed-build'), receipt: opt('--receipt'), controlEvidence: opt('--control-evidence'), positiveEvidence: opt('--positive-evidence') });
+    process.stdout.write(`RECORDED phase=${phase} items=${result.ids.join(',')} attempt=${result.attemptId}\n`);
+  } catch (error) {
+    refuse(error.message);
+  }
+}
+
+const commands = { 'record-packet': recordWholePacket, worklist, run: runItem, record: recordObservation, settle, 'close-admitted': closeAdmitted };
 if (!commands[command]) fail(EXIT.usage, `usage: kbd-item-run.mjs worklist|run|record|settle|close-admitted --phase <id> … (see the file header); default closure input is ${CLOSURE_INPUT}`);
 commands[command]();

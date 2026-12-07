@@ -101,3 +101,15 @@ answers; Bearer `LITER_LLM_MASTER_KEY`, else `OPENAI_API_KEY`. It is MiniMax-M3,
 glm-5.3 when the harness under test is MiniMax. A reply from any other model (for
 example a gateway that ignores the requested model) is BLOCKED; no gateway means
 every graded sample is BLOCKED.
+
+## Opt-in corpus for issue 118
+
+At the completed change boundary, run the two goal-terminal scenarios once per selected cell.
+
+```text
+node evals/vlbv-protocol/run.mjs --corpus goal-terminal-states --harness plain,codex
+```
+
+The plain cell exercises the packaged CLI with no model. A named harness uses its existing headless adapter for one prompted turn. Both start with an isolated native KBD journal, an adopted contract and a B4 authorization. The packet runs a customer-facing order CLI through an actual feature assertion, records the mismatch with scalar flags, then asks the session for its canonical decision. Scenario 3 also exercises a frozen negative control and retains its captured output, declared rejection pattern and comparison.
+
+The default target is the generated Codex package. Use `--package-root <directory>` for another installed payload. Supply a real `prometheus` executable on PATH or through `PROMETHEUS_CLI_TEST_BINARY`. The local report under `evals/reports/goal-terminal-states/` includes the retained first observation, B4 process starts, before/after source and oracle digests, turn count, owner decision and the exercised environment. A plain-cell result supplies CLI evidence only. A harness whose identity or model was unavailable remains explicitly qualified.

@@ -4,7 +4,7 @@
 //
 // Usage:
 //   node "<package-root>/scripts/kbd-boundary-authorize.mjs" --phase <id> --authorizer <who>
-//       [--boundary B4|B5] [--item <scenarioId>] [--reason <text>] [--project <dir>] [--disposition-file <f>]
+//       [--boundary B4|B5] [--describe-failure] [--item <scenarioId>] [--reason <text>] [--project <dir>] [--disposition-file <f>]
 //
 // --disposition-file substitutes a fixture for `prometheus kbd phase disposition --json`
 // (disclosed scratch-isolation seam, as in the other KBD entry points).
@@ -21,6 +21,10 @@ const VALUE_FLAGS = {
 const options = {};
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i += 1) {
+  if (argv[i] === '--describe-failure') {
+    options.describeFailure = true;
+    continue;
+  }
   const key = VALUE_FLAGS[argv[i]];
   if (!key || argv[i + 1] === undefined) {
     process.stderr.write(`kbd-boundary-authorize: unknown or incomplete argument ${argv[i]}\n`);

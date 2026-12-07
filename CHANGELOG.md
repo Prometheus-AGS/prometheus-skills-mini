@@ -5,6 +5,10 @@ All notable changes to prometheus-skills-mini are recorded here. The format foll
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Earlier releases are
 recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
+## [1.25.0] - Unreleased
+
+- Record portable goal terminal states, bounded running-job waits and phase first-run failure counts. Legacy B5 repair requires independent owner approval tied to the failed attempt.
+
 ## [1.24.0] - Unreleased
 
 - Add an opt-in project-local staged roster for discovery, Plan reconciliation and operator-directed changes during execution. Verify affected worker and effect receipts before transfer and check exact project skill discovery before admission.

@@ -240,6 +240,10 @@ function notRunReport(id, reason, corpus, machineryReport, samples) {
 async function main() {
   const args = parseArgs(process.argv.slice(2), ['keep-scratch', 'expect-leftover', 'no-helper']);
   const corpusName = String(args.corpus ?? DEFAULT_CORPUS);
+  if (corpusName === 'goal-terminal-states') {
+    const { runGoalTerminal } = await import('./goal-terminal/run.mjs');
+    return runGoalTerminal(args);
+  }
   const corpus = loadCorpus(corpusName);
   const optIn = corpusName !== DEFAULT_CORPUS;
   if (args['no-helper'] && !optIn) throw new Error('--no-helper applies to an opt-in corpus (--corpus <name>)');

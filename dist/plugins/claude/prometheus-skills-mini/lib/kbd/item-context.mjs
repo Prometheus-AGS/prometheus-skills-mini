@@ -3,10 +3,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
-  sha256, readJson, hashFile, stableJson, readLedger, deriveWorklist,
-  spentAuthorizations, repairAttemptCount, renderLines, writeViews
+  sha256, readJson, hashFile, stableJson, readLedger, deriveWorklist, classicEntries,
+  spentAuthorizations, renderLines, writeViews
 } from './worklist.mjs';
+import { acquireLock } from '../platform/lock.mjs';
+import { legacyRepairApproval, repairBudgetBlocker, sharedFailedBuild } from './legacy-repair.mjs';
 import { frozenRepairApproval } from './focused-item.mjs';
+import { retainAdmission } from './goal-evidence.mjs';
+import { phaseDirectory } from './reconcile-artifacts.mjs';
 import { readScenarioReadiness } from './scenario-readiness.mjs';
 
 const EXIT = { ok: 0, usage: 1, refused: 2, state: 3, open: 8 };
@@ -79,8 +83,8 @@ function loadContext(phase, requireFocus = false) {
   const disposition = kbdJson(root, ['phase', 'disposition', '--id', phase, '--json'], `disposition of ${phase}`);
   const binding = disposition.binding;
   if (!binding?.contractDigest) fail(EXIT.state, `phase ${phase} is not contract-bound`);
-  if (!/^[a-z0-9][a-z0-9._-]*$/.test(phase)) fail(EXIT.usage, '--phase <id> must be kebab-case');
-  const phaseDir = path.join(root, '.kbd-orchestrator', 'phases', phase);
+  if (!phase.split('::').every(part => /^[a-z0-9][a-z0-9._-]*$/.test(part))) fail(EXIT.usage, '--phase <id> must be kebab-case');
+  const phaseDir = phaseDirectory(root, phase, canonical);
   if (!fs.existsSync(phaseDir)) fail(EXIT.state, `phase directory ${phaseDir} does not exist`);
   const base = { root, phase, status: canonical, disposition, binding, phaseDir };
   const journalOperation = ['worklist', 'record', 'close-admitted'].includes(command);
@@ -125,10 +129,15 @@ function printView(view) {
 
 // Forward the native decision, including structured refusals. After transport
 // uncertainty, read state once before returning; never resubmit from this path.
-function mutate(context, args) {
+function mutate(context, args, onResult) {
   const result = kbd(context.root, args);
   process.stdout.write(result.stdout ?? '');
   process.stderr.write(result.stderr ?? '');
+  if (onResult && result.stdout) {
+    let view;
+    try { view = JSON.parse(result.stdout); } catch { /* native errors may be plain text */ }
+    if (view?.mode === 'scenario-admission' && view.phaseId === context.phase && view.contractDigest === context.binding.contractDigest) onResult(view);
+  }
   if (result.status === 0) return;
   if (result.error) process.stderr.write(result.error.message + '\n');
   if (result.status !== 7) process.stderr.write(JSON.stringify(readiness(context)) + '\n');
@@ -198,8 +207,9 @@ function admitReceipt(context, scenarioId, receipt = opt('--receipt')) {
     if (!file || file.startsWith('--')) fail(EXIT.usage, '--reviewer-judgment needs a signed file');
     args.push('--reviewer-judgment', path.resolve(file));
   }
-  mutate(context, args);
+  mutate(context, args, view => retainAdmission(context, view, scenarioId));
   const after = readiness(context);
+  retainAdmission(context, after, scenarioId);
   if (after.nextAction !== 'close') return;
   const closeArgs = ['--phase', context.phase, '--expected-revision', String(after.revision)];
   if (flag('--budget-file')) closeArgs.push('--evidence-file', path.resolve(opt('--budget-file')));
@@ -229,33 +239,30 @@ function authorizationEvents(context) {
   return Array.isArray(record.events) ? record.events : [];
 }
 
-function repairCeiling(snapshot) {
-  const budgets = snapshot.budgets ?? {};
-  const extensions = Array.isArray(budgets.extensions) ? budgets.extensions : [];
-  const resulting = extensions.map(extension => extension.resultingCeilings).filter(Boolean).at(-1);
-  if (resulting) return resulting.repairAttempts ?? 0;
-  return (budgets.repairAttempts ?? 0) + extensions.reduce((sum, extension) => sum + (extension.repairAttempts ?? 0), 0);
-}
-
 function requireRepairApproval(context, scenarioId, event, view) {
-  if (!context.status.validationFreeze) return;
-  if (event.item !== scenarioId) refuse(`${scenarioId}: frozen B5 needs an exact same-item authorization`);
-  const proof = frozenRepairApproval({ ...context, scenarioId, authorizer: event.authorizer, readiness: view });
+  if (event.item !== scenarioId) refuse(`${scenarioId}: B5 needs an exact same-item authorization`);
+  const frozen = Boolean(context.status.validationFreeze);
+  const check = frozen ? frozenRepairApproval : legacyRepairApproval;
+  const proof = check({ ...context, scenarioId, authorizer: event.authorizer, readiness: view });
   if (!proof.approval) refuse(`${scenarioId}: ${proof.reason}`);
-  if (stableJson(proof.approval) !== stableJson(event.validationRepair)) {
+  if (stableJson(proof.approval) !== stableJson((frozen ? event.validationRepair : event.legacyRepair) ?? null)) {
     refuse(`${scenarioId}: the B5 event does not match the current signed repair and failed gate`);
   }
 }
 
-const repairForItem = (context, scenarioId, event) => event.boundary === 'B5' && (context.status.validationFreeze
-  ? event.item === scenarioId && event.validationRepair : !event.item || event.item === scenarioId);
+const repairForItem = (context, scenarioId, event) => event.boundary === 'B5' && event.item === scenarioId &&
+  (context.status.validationFreeze ? event.validationRepair : event.legacyRepair);
 
 /** The authorization event that permits this attempt, or a refusal. */
 function authorize(context, scenarioId, view) {
   const events = authorizationEvents(context).filter(event => event.contractDigest === context.binding.contractDigest);
-  const attempts = (context.ledger.attempts[scenarioId] ?? []).filter(entry => !entry.name.startsWith('focused-'));
-  const classicEntry = (context.classic?.scenarios ?? []).some(entry => entry.id === scenarioId || String(entry.id).startsWith(`${scenarioId}-`));
-  if (!attempts.length && !classicEntry && view?.nextAction !== 'repair') {
+  const attempts = (context.ledger.attempts[scenarioId] ?? [])
+    .filter(entry => !context.status.validationFreeze || !entry.name.startsWith('focused-'));
+  const classicEntry = classicEntries(context.classic, scenarioId, Object.keys(context.binding.scenarioDigests ?? {})).length > 0;
+  const sharedFailure = !attempts.length && !classicEntry && !context.journal &&
+    sharedFailedBuild({ ...context, scenarioId, contractDigest: context.binding.contractDigest });
+  const signedRepair = events.some(event => repairForItem(context, scenarioId, event));
+  if (!attempts.length && !classicEntry && !sharedFailure && !signedRepair && view?.nextAction !== 'repair') {
     const event = events.find(candidate => candidate.boundary === 'B4');
     if (!event) refuse(`${scenarioId}: no B4 authorization for bound contract ${context.binding.contractDigest}; record it with kbd-boundary-authorize.mjs`);
     const changes = Object.values(context.status.phases?.[context.phase]?.changes ?? {});
@@ -273,10 +280,30 @@ function authorize(context, scenarioId, view) {
     .find(candidate => candidate.authorizedAt > lastAt && !spent.has(sha256(JSON.stringify(candidate))));
   if (!event) refuse(`${scenarioId}: a rerun is a B5 repair and needs an owner B5 authorization newer than ${lastAt} that no other rerun has used (kbd-boundary-authorize.mjs --boundary B5 --item ${scenarioId})`);
   requireRepairApproval(context, scenarioId, event, view);
-  const used = repairAttemptCount(context.ledger);
-  const ceiling = repairCeiling(context.snapshot);
-  if (used >= ceiling) refuse(`${scenarioId}: repair budget exhausted (${used} of ${ceiling} repairAttempts used)`);
+  const budgetBlocker = repairBudgetBlocker(context);
+  if (budgetBlocker) refuse(`${scenarioId}: ${budgetBlocker}`);
   return { boundary: 'B5', event };
+}
+
+// Allocate a B5 attempt and consume its phase-wide repair budget atomically.
+// The checked ledger stub is the reservation. Release before running the packet.
+export function reserveAttempt(context, scenarioId, authority, create) {
+  if (authority.boundary === 'B4') return create();
+  const release = acquireLock(path.join(context.phaseDir, 'boundary-authorization.lock'));
+  process.once('exit', release); // the existing CLI refusal functions exit directly
+  try {
+    const fresh = loadContext(context.phase);
+    if (fresh.binding.contractDigest !== context.binding.contractDigest || fresh.status.revision !== context.status.revision ||
+        fresh.disposition.closure) refuse('repair authority changed before dispatch');
+    const rechecked = authorize(fresh, scenarioId, fresh.journal ? readiness(fresh) : null);
+    if (rechecked.boundary !== 'B5' || stableJson(rechecked.event) !== stableJson(authority.event)) {
+      refuse('repair authority changed before dispatch');
+    }
+    return create();
+  } finally {
+    release();
+    process.removeListener('exit', release);
+  }
 }
 
 export { EXIT, GATE_JSON_MARKER, MAX_OUTPUT_BYTES, command, opt, flag, fail,

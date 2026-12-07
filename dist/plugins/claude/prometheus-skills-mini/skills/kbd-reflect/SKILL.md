@@ -102,6 +102,7 @@ Use the canonical phase name from the argument or `current-waypoint.json`. Emit 
 4. **Read native receipts and the terminal decision for scenario admission.** For a legacy phase use `closure-packet.md`, `closure.json`, `boundary-results.json` and the B4 step-5 QA/review receipts; compute the contract-accuracy metrics
 5. **Load all change data** — from `openspec/changes/archive/` if OpenSpec,
    or `.kbd-orchestrator/changes/archive/` if native KBD
+   Include the phase first-run failure count from the goal checker and its original receipts. Count each first-run oracle mismatch and each distinct failed prerequisite attempt once. Retain the count after a scoped B5 pass.
 6. **Write reflection** to `.kbd-orchestrator/phases/<phase>/reflection.md`
 7. **Advance only when authorized** through `/kbd-next-phase`. For a contract-bound phase that authorization is an operator-signed start-successor manifest (`--authorize-successor <manifest> --signature <sig>`); closure alone never starts a successor, and reflection text, review findings or memory cannot supply that authority — the Next Phase Seed is a proposal, never adopted scope
 8. **Trigger**: report that reflection is complete and the next step is to

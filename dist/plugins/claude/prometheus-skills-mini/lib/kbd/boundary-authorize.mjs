@@ -17,12 +17,14 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { acquireLock } from '../platform/lock.mjs';
+import { legacyFailure, legacyRepairApproval, repairBudgetBlocker } from './legacy-repair.mjs';
 import { atomicWrite } from '../platform/atomic-write.mjs';
 import { readLedger } from './worklist.mjs';
 import { frozenRepairApproval } from './focused-item.mjs';
 import { findKbdRoot, readCanonicalStatus } from './contract-adopt.mjs';
 import { readScenarioReadiness } from './scenario-readiness.mjs';
-import { readDisposition } from './phase-disposition.mjs';
+import { isClosed, readDisposition } from './phase-disposition.mjs';
 
 const PHASE_ID = /^[a-z0-9][a-z0-9._-]*$/;
 const BOUNDARIES = ['B4', 'B5'];
@@ -47,17 +49,31 @@ function readRecord(file, phase) {
  * Record one authorization. `options`: { phase, authorizer, boundary = 'B4', reason, project,
  * dispositionFile, spawn, now }. Never throws — returns { status, stdout, stderr }.
  */
-export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', item = '', project, dispositionFile, spawn, now = new Date() } = {}) {
+export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', item = '', describeFailure = false, project, dispositionFile, spawn, now = new Date() } = {}) {
   if (!phase || !PHASE_ID.test(phase)) return fail(1, '--phase <id> is required (kebab-case)');
-  if (!authorizer) return fail(1, '--authorizer <who> is required');
+  if (!authorizer && !describeFailure) return fail(1, '--authorizer <who> is required');
   if (!BOUNDARIES.includes(boundary)) return fail(1, '--boundary must be B4 or B5');
   if (item && boundary !== 'B5') return fail(1, '--item scopes a B5 repair authorization only');
+  if (describeFailure && boundary !== 'B5') return fail(1, '--describe-failure requires --boundary B5');
+  if (boundary === 'B5' && dispositionFile) return fail(3, 'B5 requires live canonical state; a fixture cannot grant authority');
   const start = path.resolve(project ?? process.cwd());
   const root = findKbdRoot(start);
   if (!root) return fail(1, 'no .kbd-orchestrator above the working directory');
   const phaseDir = path.join(root, '.kbd-orchestrator', 'phases', phase);
   if (!existsSync(phaseDir)) return fail(1, `phase directory ${phaseDir} does not exist`);
 
+  let release;
+  try {
+    if (!describeFailure) release = acquireLock(path.join(phaseDir, 'boundary-authorization.lock'));
+    return recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, dispositionFile, spawn, now, describeFailure });
+  } catch (error) {
+    return fail(1, error.message);
+  } finally {
+    release?.();
+  }
+}
+
+function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, dispositionFile, spawn, now, describeFailure }) {
   const disposition = readDisposition({ root, phase, dispositionFile, spawn });
   const digest = disposition.status === 0 ? disposition.json.binding?.contractDigest ?? null : null;
   if (!digest) {
@@ -78,6 +94,7 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
   const priorB4 = record.events.find((e) => e?.boundary === 'B4');
 
   let validationRepair;
+  let legacyRepair;
   if (boundary === 'B4') {
     if (priorB4) {
       return {
@@ -92,11 +109,19 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
     const journal = binding.scenarioAdmission != null;
     if (!journal && !priorB4) return fail(3, 'B5 needs a prior B4 authorization');
     if (!journal && !resultsExist) return fail(3, 'B5 needs a recorded boundary attempt');
-    if (journal && dispositionFile) return fail(3, 'scenario repair requires live canonical state');
-    const status = dispositionFile ? null : readCanonicalStatus({ root, spawn });
-    if (status && status.status !== 0) return fail(2, status.stderr);
+    if (isClosed(disposition.json.disposition)) return fail(3, 'a closed phase cannot authorize B5');
+    const status = readCanonicalStatus({ root, spawn });
+    if (status.status !== 0) return fail(2, status.stderr);
     if (journal && !status?.json.validationFreeze) return fail(3, 'scenario repair requires the frozen inventory');
-    if (status?.json.validationFreeze) {
+    if (!item) return fail(3, 'B5 requires one exact --item');
+    if (describeFailure) {
+      if (journal || status.json.validationFreeze) return fail(3, 'use the existing frozen repair gate receipt for this phase');
+      const failure = legacyFailure({ status: status.json, binding, phase, phaseDir, scenarioId: item,
+        contractDigest: digest, ledger: readLedger(phaseDir) });
+      if (!failure.failureDigest) return fail(3, failure.reason);
+      return { status: 0, stdout: `Legacy B5 repair ${item} after failure ${failure.failureDigest}\n`, stderr: '' };
+    }
+    if (status.json.validationFreeze) {
       let readiness;
       if (journal) {
         const result = readScenarioReadiness({ root, phase, contractDigest: digest, spawn });
@@ -110,12 +135,23 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
       if (record.events.some(event => event.validationRepair?.failedGateId === validationRepair.failedGateId)) {
         return fail(3, 'a frozen B5 authorization already exists for this failure');
       }
+    } else {
+      const context = { status: status.json, binding, phase, phaseDir, scenarioId: item, authorizer, ledger: readLedger(phaseDir) };
+      const proof = legacyRepairApproval(context);
+      if (!proof.approval) return fail(3, proof.reason);
+      const budgetBlocker = repairBudgetBlocker(context);
+      if (budgetBlocker) return fail(3, budgetBlocker);
+      legacyRepair = proof.approval;
+      if (record.events.some(event => event.legacyRepair?.failureDigest === legacyRepair.failureDigest ||
+          event.legacyRepair?.authoritySha256 === legacyRepair.authoritySha256)) {
+        return fail(3, 'a B5 grant already exists for this signed repair or failure');
+      }
     }
   }
 
   // Millisecond precision: the closure scan compares runner-output mtimes against this instant.
   const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(item ? { item } : {}), ...(reason ? { reason } : {}),
-    ...(validationRepair ? { validationRepair } : {}) };
+    ...(validationRepair ? { validationRepair } : {}), ...(legacyRepair ? { legacyRepair } : {}) };
   atomicWrite(file, `${JSON.stringify({ ...record, events: [...record.events, event] }, null, 2)}\n`);
   return { status: 0, stdout: `AUTHORIZED phase=${phase} boundary=${boundary} at=${event.authorizedAt} contract=${digest}\n`, stderr: '' };
 }

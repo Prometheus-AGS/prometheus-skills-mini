@@ -44,10 +44,31 @@ context change sends unfamiliar candidates back through review.
 
 A zero exit never passes. Product failures stay separate from prerequisite,
 fixture, permission and evidence failures. Earlier failures, consumed budget and
-unknown effects are kept. A repair is a complete implementation batch followed by
-one targeted rerun, with lineage retained. In `boundary-results.json` the
+unknown effects are kept. An independently authorized B5 repair is a complete
+implementation batch followed by one targeted rerun, with lineage retained. In `boundary-results.json` the
 evaluator treats only `PASS` and `FAIL` entries as decided; `BLOCKED` and
 `NOT_EXERCISED` leave the phase open.
+
+## End a goal session
+
+From the consumer project, record each scenario through the installed
+`kbd-item-run.mjs`. Use `record --receipt` for an enrolled native checker.
+For a legacy whole packet, supply the observed verdict and paths to the original
+output and source files. If an exercised scenario returned a pending order where
+the adopted oracle required a fulfilled order, the two commands would be:
+
+```text
+node "<package-root>/scripts/kbd-item-run.mjs" record-packet --phase orders --item CS-1 --verdict FAIL --attempted "node order.steps.mjs fulfilled.json" --observed "expected fulfilled, observed pending" --evidence "b4-receipt.json" --source "order.mjs"
+node "<package-root>/scripts/kbd-goal-check.mjs" --phase orders --record
+```
+
+Use the IDs, observations and files from the actual run. The CLI writes the
+structured evidence. At the default failure threshold, this example prints
+`STOP FAIL` and names the owner who can authorize a scoped B5 repair or close
+the goal unmet. A second reader can omit `--record` to read current readiness.
+The phase directory retains `goal-session.json` and terminal receipts under
+`evidence/goal-decisions/`. Phase closure still requires the phase evaluator.
+[Verdict flags](../skills/value-scenario-verify/SKILL.md#return-evidence-to-the-existing-writer) · [Goal decisions and owner signatures](../skills/kbd-goal-check/SKILL.md) · [Legacy B5 procedure](../skills/kbd-process-orchestrator/references/legacy-b5.md)
 
 ## Closure
 
@@ -74,6 +95,8 @@ authority separate. Unsupported closure vocabulary stays refused.
   service. Browser/video adapters and the full testing catalog are not shipped.
 - Node compatibility is not Windows qualification; untested environments are
   reported, not assumed.
-- Nothing here has been executed; this document claims no observed behavior.
+- For the 1.25.0 goal decision, both issue 118 acceptance scenarios reached
+  `STOP FAIL` in one turn on the macOS and Linux CLI and in prompted Codex on
+  macOS. Windows remains unverified. [Acceptance receipts and coverage](../evals/reports/goal-terminal-states/README.md)
 
 See also: `docs/phase-completion-contract.md`.

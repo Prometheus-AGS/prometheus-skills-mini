@@ -168,6 +168,7 @@ Contract (v2) required top-level fields: `contractVersion`, `kind`, `identity`, 
 | `productionEntry` | yes | string | Shipped script/CLI path and exact invocation. |
 | `realCollaborators` | yes | array |  |
 | `oracle` | yes | object (observation, expectedTruthSource, comparator) |  |
+| `oracleFiles` | no | object (features, steps) | Project-relative feature and step file SHA-256 digests frozen before generation. Required for new legacy PASS observations. |
 | `negativeControl` | yes | object (input, expectedRejection, commandRef) |  |
 | `fixtures` | yes | string | Fixture identity: scratch roots, content digests, isolation guarantees. |
 | `evidence` | yes | string | Required recorded evidence: argv, exit codes, stdout/stderr excerpts, digests. |

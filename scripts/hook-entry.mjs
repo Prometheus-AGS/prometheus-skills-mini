@@ -20,6 +20,7 @@ import path from 'node:path';
 // all 31 hooks carry `--hook`. The two spellings also differ
 // (`sessionstart:kbd-control` vs `sessionstart-kbd-control`).
 export const HOOK_MODULES = {
+  'pretool-vlbv-gate': () => import('../lib/hooks/pretool-vlbv-gate.mjs'),
   'sessionstart-kbd-control': () => import('../lib/hooks/sessionstart-kbd-control.mjs'),
   'sessionstart-detect-project-context': () =>
     import('../lib/hooks/sessionstart-detect-project-context.mjs'),
@@ -169,8 +170,8 @@ export async function dispatch(args, options = {}) {
       process.stderr.write(`hook-entry: ${hookId} exports no run function\n`);
       return 0;
     }
-    await loaded.run(payload);
-    return 0;
+    const result = await loaded.run(payload);
+    return hookId === 'pretool-vlbv-gate' && result === 2 ? 2 : 0;
   } catch (error) {
     const incomplete = classifyLoadFailure(error, options.pluginRoot);
     if (incomplete) {

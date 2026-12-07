@@ -286,8 +286,9 @@ handoffs, journals, or receipts.
 
 ### Value-scenario authoring and verification
 
-After the complete agreed production work, adopted scenario IDs may be authored
-with `bdd-cucumber-js author-only` (writes files only; `NOT_EXERCISED`). The
+Use the feature and step files frozen at adoption before generation. For a late
+replacement, route `bdd-cucumber-js author-only` to a checker isolated from
+the implementation diff and admit the replacement by signed amendment. The
 contract's boundary packet is run once, at B4 after the owner's authorization
 event (`node "<package-root>/scripts/kbd-boundary-authorize.mjs" --phase "<phase>" --authorizer "<who>"`),
 through `value-scenario-verify`. Read the native scenario decisions when the contract adopts

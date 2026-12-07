@@ -5,6 +5,8 @@ export type Harness = typeof harnesses[number];
 export type Target = Harness | 'bossfang';
 export type Tier = 'low' | 'medium' | 'hard';
 export interface ModelPolicy {
+  purpose?: import('./model-role-fit.mjs').ModelPurpose;
+  makerModel?: string;
   model?: string;
   tier?: Tier;
   capabilities?: string[];

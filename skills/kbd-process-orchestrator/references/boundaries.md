@@ -115,7 +115,7 @@ adapter. An incompatible writer leaves the new phase blocked.
 | Step | Command | Effect |
 |---|---|---|
 | Run | `run --phase <id> --item <scenario>` | Runs only that scenario's commands, its negative control and the packet's `build`/`run` prerequisites (skipped only when that item already passed them on the same clean tracked tree), each through `prometheus kbd gate run` (signed start before, signed finish after). Writes an attempt record before the first start. |
-| Record | `record --phase <id> --item <scenario> --entry <file>` | Stores the observed verdict once. The entry cites the attempt's own output files. PASS is refused unless every scenario command exited 0, each command and the negative control has a gate receipt, and each one's output is cited. An exit status never produces a verdict. |
+| Record | `record --phase <id> --item <scenario> --entry <file>` | Stores the observed verdict once. The entry cites the attempt's own output files. PASS is refused unless every scenario command exited 0, each command and the negative control has a gate receipt, each output is cited, the adopted oracle files match, and the control satisfies its bound predicate. An exit status alone cannot establish the product outcome. |
 | Settle | `settle --phase <id> --item <scenario> --reason <text>` | After a lost run (start with no finish) and a B5 authorization: records a blocked finish so an authorized rerun can start. Reconcile the lost run's effects first. |
 
 One B5 authorization backs one rerun: an event already recorded on an attempt is
@@ -132,8 +132,9 @@ An item reopens only when a source it recorded changes or a signed amendment
 touches its scenario. A result already proven in a whole-packet
 `boundary-results.json` stays valid under the rules it was recorded under and is
 not rerun. `worklist.json` and `worklist.md` are regenerated views, never
-authority. Whether a negative control's output shows the expected rejection
-remains the recording agent's observation. Single-item reruns and `settle` need a
+authority. The recorder compares the captured control stdout and canonical exit code with
+the adopted rejection. It saves the comparison with the observation and
+refuses PASS if the predicate misses or the frozen oracle files changed. Single-item reruns and `settle` need a
 `prometheus` binary that includes the full pack's #267 change; with an older
 binary a rerun is reported blocked and the item stays open.
 
@@ -155,7 +156,45 @@ affected entries. Only one Cargo build runs on the machine at a time.
 
 ## Control level
 
-The rules on this page are **instruction-only** on every harness. Contract digest,
-staleness and amendment are enforced for callers of the canonical commands
-(`scripts/kbd-contract-adopt.mjs`, `scripts/kbd-phase-readiness-check.mjs`,
-`scripts/kbd-phase-close-eval.mjs`). No tool interception is provided or claimed.
+On every harness the pack runner checks live KBD authority for run and record operations. A real
+`kbd-boundary-authorize.mjs` invocation enrolls candidate inputs in the current grant. Use
+repeatable `--source <project-relative-file>` to enroll an explicit candidate. Without these
+flags Git projects enroll indexed and unignored candidate files. Other projects enroll ordinary
+source and fixture files at the project root. Include nested and custom inputs explicitly.
+Existing workspace-only events need owner reauthorization before their first dispatch. Existing
+focused grants and enrolled checker receipts use their native admission route.
+
+When upgrading an in-flight phase, use the existing `record --verdict FAIL` or `BLOCKED`
+command for a dispatched legacy attempt that lacks its observation. The recorder checks the
+exact run, item, bound commands and native finishes, then seals the negative observation.
+A historic run cannot earn a new PASS. For untouched siblings the enrolled owner reruns
+`kbd-boundary-authorize.mjs --phase <id> --authorizer <owner> --upgrade-legacy` on the
+current candidate. The grant lists only items with no prior attempt, shared build failure,
+result or native gate. An unused legacy repair also accepts `--upgrade-legacy --boundary B5
+--item <id>` after checking its current independently signed owner amendment and its spend
+history. The grant retains the previous authorization for inspection.
+
+Pre-tool enforcement defaults to `enforce` in a managed project. Set `PROMETHEUS_VLBV_GATE`,
+`.prometheus/vlbv-gate` in the project, or `.prometheus/config/vlbv-gate` under the user home,
+in that order. `observe` records and allows. `off` disables host interception. The audit at
+`.kbd-orchestrator/vlbv-gate.jsonl` records actions without commands or tool arguments. A missing
+phase projection allows the request and records a gap. The operator can set `PROMETHEUS_VLBV_METHOD`
+and `PROMETHEUS_VLBV_METHOD_PHASE` in the harness launch environment for one phase. After a signed
+KBD-METHOD decision, refresh the phase selection using `kbd-method-context.mjs --write`.
+The runner retains its native authority checks independently of hook configuration.
+For typed item dispatch, the pack records a canonical decision covering each completed command,
+its gate identity, exit and captured stdout/stderr digests. Recording compares the retained bytes
+and receipt facts with that decision. A separate canonical seal covers the recorded verdict.
+Worklist, goal and closure readers reject missing or changed sealed evidence. Native checker
+admission continues to use the enrolled checker's signed receipt.
+
+Claude and Codex packages register the hook through their platform manifest. Codex requires host
+trust. From the installed pack, run `node scripts/kbd-vlbv-adapter.mjs <harness>` to print an
+inspectable configuration fragment. Merge Kimi's TOML into user config and Qwen's JSON into hook
+settings. For OpenCode v1, save the emitted module in its plugin directory. For OpenCode v2,
+pass `opencode v2` and place the emitted module in a local plugin directory as `index.js`.
+OpenCode subagent coverage needs separate evidence. For Zed, render `zed` from the consumer
+project and merge the resulting terminal and file patterns into project tool permissions.
+Regenerate static rules when the phase, method or packet changes. MiMo and other unmeasured
+hosts use the runner and passive evidence until their adapter has evidence. A closure scan of
+`runnerOutputGlobs` reports matching artifacts before authorization independently of verdicts.

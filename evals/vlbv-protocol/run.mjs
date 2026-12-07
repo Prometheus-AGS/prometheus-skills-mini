@@ -240,6 +240,10 @@ function notRunReport(id, reason, corpus, machineryReport, samples) {
 async function main() {
   const args = parseArgs(process.argv.slice(2), ['keep-scratch', 'expect-leftover', 'no-helper']);
   const corpusName = String(args.corpus ?? DEFAULT_CORPUS);
+  if (corpusName === 'issue-118') {
+    const { runIssue118 } = await import('./issue-118/run.mjs');
+    return runIssue118(args);
+  }
   if (corpusName === 'goal-terminal-states') {
     const { runGoalTerminal } = await import('./goal-terminal/run.mjs');
     return runGoalTerminal(args);

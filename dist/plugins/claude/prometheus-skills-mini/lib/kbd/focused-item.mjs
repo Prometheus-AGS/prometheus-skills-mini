@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { compareControl } from './oracle-contract.mjs';
 import {
   sha256, readJson, hashFile, gateId, scenarioScope, isSafeId, isDigest, supportsItems,
   selectCommands, receiptFor, activeGatesFor, stableJson
@@ -130,13 +131,32 @@ export function focusedInputBlocker({ manifest }) {
   return null;
 }
 
-export function focusedPassBlocker(status, attempt, { record, planned }) {
+// Native focused gates keep a real nonzero child exit as FAILED. Only the final
+// control can use that receipt to prove its separate, signed scenario predicate.
+export function focusedStepSatisfied(receipt, captured, step, planned, scenario, dir) {
+  if (!receipt || captured?.gateId !== receipt.gateId || receipt.outcome !== captured.outcome
+      || receipt.exitCode !== captured.exitCode) return false;
+  if (receipt.outcome === 'passed' && receipt.exitCode === 0) return true;
+  if (step.position !== planned.length - 1 || step.kind !== 'negativeControl' || !scenario?.oracleFiles
+      || step.id !== scenario.negativeControl?.commandRef || receipt.outcome !== 'failed'
+      || !Number.isInteger(receipt.exitCode) || receipt.exitCode <= 0
+      || receipt.summary !== 'command exited with ' + receipt.exitCode) return false;
+  const name = 'stdout-' + step.id + '.txt';
+  if (captured.stdout?.path !== name) return false;
+  try {
+    const bytes = fs.readFileSync(path.join(dir, name));
+    return sha256(bytes) === captured.stdout.sha256 && compareControl(scenario, bytes, receipt.exitCode).matches;
+  } catch { return false; }
+}
+
+export function focusedPassBlocker(status, attempt, { record, planned, original }, dir) {
   if (!Array.isArray(attempt.commands)) return 'receipt-mismatch(attempt command facts unavailable)';
+  const scenario = original.scenarioMatrix.find(candidate => candidate.id === attempt.scenarioId);
   for (const command of planned) {
     const receipt = focusedReceiptFor(status, record, command, attempt.phase);
     const captured = attempt.commands.find(facts => facts.commandId === command.id && facts.scope === command.scope);
     if (!receipt || captured?.gateId !== receipt.gateId) return `receipt-mismatch(${command.id})`;
-    if (receipt.outcome !== 'passed' || receipt.exitCode !== 0) return `gate-not-passed(${command.id})`;
+    if (!focusedStepSatisfied(receipt, captured, command, planned, scenario, dir)) return `gate-not-passed(${command.id})`;
   }
   return focusedInputBlocker(record);
 }

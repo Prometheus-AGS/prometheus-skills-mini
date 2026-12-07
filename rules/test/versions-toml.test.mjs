@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tempDir } from '../../lib/platform/paths.mjs';
 import { spawnExecutable } from '../../lib/platform/spawn.mjs';
+import { listGitlinks } from '../../lib/doctor/runtime.mjs';
 import { compareToTree, parseVersionsToml } from '../lib/versions-toml.mjs';
 
 // The gate five changes stand behind (openspec-fork-submodule, docs-site,
@@ -38,19 +39,7 @@ const lsTreeFromGit = (p, cwd = repoRoot) => {
  * A failed `git ls-tree` raises: returning `[]` would mean "no gitlinks", which passes the
  * completeness check vacuously. A gate that cannot read the tree has not verified the tree.
  */
-const listGitlinksFromGit = (cwd = repoRoot) => {
-  const result = spawnExecutable('git', ['ls-tree', '-r', 'HEAD'], { cwd });
-  if (result.status !== 0) {
-    throw new Error(
-      `git ls-tree -r HEAD failed (status ${result.status}); cannot verify submodule completeness: ${(result.stderr ?? '').trim()}`,
-    );
-  }
-  return (result.stdout ?? '')
-    .split('\n')
-    .map((line) => /^160000 commit [0-9a-f]{40}\t(.+)$/.exec(line))
-    .filter(Boolean)
-    .map((match) => match[1]);
-};
+const listGitlinksFromGit = (cwd = repoRoot) => listGitlinks(cwd);
 
 // `todo` does NOT skip a body in node:test — it runs it and demotes the failure. Marking
 // the whole test `todo` therefore demoted every exception inside it the moment the file

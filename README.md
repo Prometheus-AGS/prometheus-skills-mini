@@ -137,6 +137,18 @@ After a B4 mismatch, the owner receives the original evidence and a choice
 between authorizing a scoped repair and closing the goal unmet.
 [Record a goal decision](docs/value-scenario-workflow.md#end-a-goal-session)
 
+During generation, the execution gate can refuse a build, test or adopted
+scenario and identify the active phase. The boundary runner admits the adopted
+commands against the authorized source and records what they actually did.
+Freeze feature and step files when adopting the scenario. A passing scenario
+needs a negative control that produced the predeclared rejection.
+[Value scenario workflow](docs/value-scenario-workflow.md)
+
+To inspect a harness and model pair from an installed package, run
+`node "<package-root>/scripts/kbd-profile.mjs" codex --model gpt-6.2-astra --json`.
+The profile distinguishes configured capabilities from observed acceptance
+results. [Issue 118 acceptance evidence](evals/reports/issue-118/README.md)
+
 ## Teams, models and memory
 
 `agent-team-creator` creates or imports teams and stages native definitions.

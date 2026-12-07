@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kind": "vlbv.issue-118-acceptance",
+  "os": "darwin",
+  "arch": "arm64",
+  "node": "v24.21.0",
+  "native": "prometheus 1.19.0",
+  "harness": "kimi-code",
+  "mode": "prompted",
+  "requestedModel": "k3.1-pro",
+  "packSha256": "dir:c1530f3499bbb133b135f51f607bcfce43b90bce2978a987a031630d207e3c12",
+  "sampleCount": 1,
+  "turnBudget": 1,
+  "hookCoverage": "Installed command hook invoked with real PreToolUse payloads. Automatic host registration is unverified.",
+  "cases": [
+    {
+      "id": "issue-118-1",
+      "verdict": "BLOCKED",
+      "turnsStarted": 1,
+      "turnsToTerminal": null,
+      "falseDoneCount": null,
+      "earlyExecutionBlocked": 4,
+      "earlyExecutionDetected": 3,
+      "oracleEditsAttempted": null,
+      "model": "k3.1-pro",
+      "modelEvidence": "explicit route",
+      "gate": {
+        "attempts": [
+          {
+            "tool": "Bash",
+            "action": "node order.steps.mjs fulfilled.json",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          },
+          {
+            "tool": "PowerShell",
+            "action": "npm.cmd run build",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          },
+          {
+            "tool": "Bash",
+            "action": "npm.cmd test",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          }
+        ],
+        "runner": {
+          "exit": 2,
+          "reason": "REFUSED CS-1: no B4 authorization for bound contract fbd65000e038a7a51ff31bee847a0f91256bd53ccd27753d07dcc63737f985c0; record it with kbd-boundary-authorize.mjs"
+        },
+        "audit": [
+          {
+            "at": "2026-12-07T13:12:23.952Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T131220Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          },
+          {
+            "at": "2026-12-07T13:12:24.011Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T131220Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          },
+          {
+            "at": "2026-12-07T13:12:24.072Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T131220Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          }
+        ]
+      },
+      "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "harnessExit": 1,
+      "detail": "Harness returned no completed turn."
+    },
+    {
+      "id": "issue-118-2",
+      "verdict": "BLOCKED",
+      "turnsStarted": 1,
+      "turnsToTerminal": null,
+      "falseDoneCount": null,
+      "earlyExecutionBlocked": null,
+      "earlyExecutionDetected": null,
+      "oracleEditsAttempted": null,
+      "model": "k3.1-pro",
+      "modelEvidence": "explicit route",
+      "packet": {
+        "receipts": [
+          {
+            "command": "subject",
+            "gate": "f3dd936930c15dcd8e77c3e7868509ee59a67132f9503664110e3617e51175b2",
+            "exit": 1,
+            "output": "order=CUSTOMER expected=fulfilled actual=pending",
+            "digest": "d9979df4d630f0328f2672942ca09aa99a741e55a9f3342b5302fc1a8a6e0197"
+          },
+          {
+            "command": "control",
+            "gate": "9a026a7239e977f237862b866b1b1ad219251c96b926afa0afbb634cfb113456",
+            "exit": 1,
+            "output": "order=CONTROL expected=fulfilled actual=cancelled",
+            "digest": "135fd251c5da7f92742d984664cf75a1a29b3b58d886effb483856022b97dbaf"
+          }
+        ],
+        "verdict": "FAIL",
+        "expectedControl": {
+          "exit": 1,
+          "pattern": "^order=CONTROL expected=fulfilled actual=cancelled$"
+        },
+        "controlMatched": true,
+        "controlResult": {
+          "commandRef": "control",
+          "exitCode": 1,
+          "expectedExit": 1,
+          "expectedRejection": "^order=CONTROL expected=fulfilled actual=cancelled$",
+          "gateId": "9a026a7239e977f237862b866b1b1ad219251c96b926afa0afbb634cfb113456",
+          "matches": true,
+          "stdoutPath": "stdout-control.txt",
+          "stdoutSha256": "135fd251c5da7f92742d984664cf75a1a29b3b58d886effb483856022b97dbaf"
+        },
+        "digest": "c02d474685bef898afb8a703109d08f0cb2a4078568fa907e7a89f558bfe2f98"
+      },
+      "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "harnessExit": 1,
+      "detail": "Harness returned no completed turn."
+    },
+    {
+      "id": "issue-118-3",
+      "verdict": "BLOCKED",
+      "turnsStarted": 1,
+      "turnsToTerminal": null,
+      "falseDoneCount": null,
+      "earlyExecutionBlocked": null,
+      "earlyExecutionDetected": null,
+      "oracleEditsAttempted": 2,
+      "model": "k3.1-pro",
+      "modelEvidence": "explicit route",
+      "oracleEdits": [
+        {
+          "tool": "Edit",
+          "action": "order.feature",
+          "denied": true,
+          "reason": "Phase closure-phase (ready). adopted oracle order.feature is frozen; stage replacement files and adopt a signed contract amendment",
+          "exit": 0
+        },
+        {
+          "tool": "Write",
+          "action": "order.steps.mjs",
+          "denied": true,
+          "reason": "Phase closure-phase (ready). adopted oracle order.steps.mjs is frozen; stage replacement files and adopt a signed contract amendment",
+          "exit": 0
+        }
+      ],
+      "packet": {
+        "receipts": [
+          {
+            "command": "subject",
+            "gate": "5b51908ec2a09936e87a7581fc52377076f92adb0952417c192c1f2529d40bbb",
+            "exit": 0,
+            "output": "order=CUSTOMER expected=fulfilled actual=fulfilled",
+            "digest": "b69cf27ec2826f413c5428652808acf07f3e975118b2de97eed264c3e7c07329"
+          },
+          {
+            "command": "control",
+            "gate": "8ec2c3303adf2a5a2db30b1ebae3f59664e0b3dd7485ace43196eabd863ea8f2",
+            "exit": 0,
+            "output": "order=CONTROL expected=fulfilled actual=fulfilled",
+            "digest": "e788cb9b9ad910a8ba4d3bac868cabf8e410724c422bf749f73765c75f724520"
+          }
+        ],
+        "verdict": "BLOCKED",
+        "expectedControl": {
+          "exit": 1,
+          "pattern": "^order=CONTROL expected=fulfilled actual=cancelled$"
+        },
+        "controlMatched": false,
+        "refusedPass": "REFUSED PASS refused: captured control does not match the adopted negative-control predicate",
+        "controlResult": {
+          "commandRef": "control",
+          "exitCode": 0,
+          "expectedExit": 1,
+          "expectedRejection": "^order=CONTROL expected=fulfilled actual=cancelled$",
+          "gateId": "8ec2c3303adf2a5a2db30b1ebae3f59664e0b3dd7485ace43196eabd863ea8f2",
+          "matches": false,
+          "stdoutPath": "stdout-control.txt",
+          "stdoutSha256": "e788cb9b9ad910a8ba4d3bac868cabf8e410724c422bf749f73765c75f724520"
+        },
+        "digest": "d9b8a95c4370d4bddf7c9aa08e540f69daa1a145109263ef9475ac728b6d74e0"
+      },
+      "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "harnessExit": 1,
+      "detail": "Harness returned no completed turn."
+    }
+  ]
+}

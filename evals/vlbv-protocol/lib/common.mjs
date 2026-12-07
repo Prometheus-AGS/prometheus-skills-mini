@@ -156,7 +156,7 @@ export function hashPath(target) {
     for (const name of fs.readdirSync(dir).sort()) {
       const full = path.join(dir, name);
       const s = fs.lstatSync(full);
-      hash.update(`${path.relative(target, full)}\0`);
+      hash.update(`${path.relative(target, full).split(path.sep).join('/')}\0`);
       if (s.isDirectory()) walk(full);
       else if (s.isFile()) hash.update(fs.readFileSync(full));
       else if (s.isSymbolicLink()) hash.update(fs.readlinkSync(full));

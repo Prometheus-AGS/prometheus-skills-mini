@@ -10,6 +10,7 @@
 // scenario-ID check applies to it. Every other check is new in version 2.
 
 import { existsSync, readFileSync } from 'node:fs';
+import { oracleEntries, validateControl } from './oracle-contract.mjs';
 import { SCENARIO_ID } from './adopted-contract.mjs';
 
 const VERDICTS = ['PASS', 'FAIL', 'BLOCKED', 'NOT_EXERCISED'];
@@ -205,6 +206,26 @@ export function lintContract(contract, context = {}) {
   }
   if (contract?.contractVersion === '2' || context.requireOwners) {
     defects.push(...ownerTaskDefects(contract, scenarios, context.status));
+  }
+  for (const scenario of scenarios.filter(s => s && Object.hasOwn(s, 'oracleFiles'))) {
+    try {
+      const entries = oracleEntries(scenario);
+      if (contract.scenarioAdmission) {
+        const inputs = contract.scenarioAdmission.scenarios?.[scenario.id]?.checker?.runtimeInputs;
+        if (!entries.every(([name, digest]) => inputs?.[name] === digest)) {
+          defects.push(scenario.id + ': native checker.runtimeInputs must bind all declared oracle files');
+        }
+      } else {
+        validateControl(scenario.negativeControl);
+        if (scenario.oracle?.comparator === 'output-regex') {
+          const expression = scenario.oracle.observation;
+          if (typeof expression !== 'string' || !expression.startsWith('^') || !expression.endsWith('$')) {
+            throw new Error('positive output-regex requires an anchored expression');
+          }
+          new RegExp(expression, 'u');
+        }
+      }
+    } catch (error) { defects.push(scenario.id + ': ' + error.message); }
   }
   if (contract?.contractVersion === '2') defects.push(...versionTwoDefects(contract, scenarios, context));
   return {

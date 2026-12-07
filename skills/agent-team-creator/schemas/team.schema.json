@@ -25,6 +25,8 @@
       "type": "object", "additionalProperties": false,
       "properties": {
         "model": { "type": "string", "minLength": 1 },
+        "purpose": { "enum": ["implement", "boundary-verify", "close-out", "review"] },
+        "makerModel": { "type": "string", "minLength": 1 },
         "tier": { "enum": ["low", "medium", "hard"] },
         "capabilities": { "$ref": "#/$defs/strings" },
         "maxInputPerMillion": { "type": "number", "minimum": 0 },

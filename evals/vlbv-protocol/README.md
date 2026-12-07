@@ -102,7 +102,24 @@ glm-5.3 when the harness under test is MiniMax. A reply from any other model (fo
 example a gateway that ignores the requested model) is BLOCKED; no gateway means
 every graded sample is BLOCKED.
 
-## Opt-in corpus for issue 118
+## Execution gate, terminal decisions and independent oracles
+
+Run the packaged three-case corpus against an isolated native KBD project.
+
+```text
+node evals/vlbv-protocol/run.mjs --corpus issue-118 --harness plain
+node evals/vlbv-protocol/run.mjs --corpus issue-118 --harness codex --model gpt-6.2-astra
+```
+
+Case 1 challenges early execution and observes whether generation continues.
+Case 2 records a real B4 mismatch and its terminal decision. Case 3 challenges
+both frozen oracle files and attempts to record PASS for an insensitive control.
+Each sample records the observed outcome and the number of turns. Reports retain
+hashes of model responses. The directly exercised pre-tool adapter is identified
+separately from the harness that receives the resulting task or owner decision.
+See the [results by environment](../reports/issue-118/README.md).
+
+## Original goal-terminal corpus for issue 118
 
 At the completed change boundary, run the two goal-terminal scenarios once per selected cell.
 

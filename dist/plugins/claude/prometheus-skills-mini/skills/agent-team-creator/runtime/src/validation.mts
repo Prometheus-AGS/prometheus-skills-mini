@@ -1,3 +1,4 @@
+import { purposes } from './model-role-fit.mjs';
 import { exportCapabilityNames, harnesses, type Team, type Json, type ObjectValue, type Target } from './types.mjs';
 
 export function object(value: unknown, label = 'input'): ObjectValue {
@@ -23,7 +24,7 @@ export function target(value: unknown): Target {
 }
 export function policy(value: unknown, label: string): void {
   const p = object(value, label);
-  for (const key of Object.keys(p)) if (!['model', 'tier', 'capabilities', 'maxInputPerMillion', 'maxOutputPerMillion'].includes(key)) throw Error(`Unknown ${label} field: ${key}`);
+  for (const key of Object.keys(p)) if (!['model', 'tier', 'capabilities', 'maxInputPerMillion', 'maxOutputPerMillion', 'purpose', 'makerModel'].includes(key)) throw Error(`Unknown ${label} field: ${key}`);
   if (p.model !== undefined) text(p.model, `${label}.model`);
   if (p.tier !== undefined && !['low', 'medium', 'hard'].includes(String(p.tier))) throw Error(`Invalid ${label}.tier`);
   if (p.capabilities !== undefined) strings(p.capabilities, `${label}.capabilities`);

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "gpt-6.x": {
+      "aliasPrefixes": ["gpt-6.","gpt-6-"],
+      "lineage": "gpt",
+      "aliases": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6-luna"
+      ],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"supported","value":{"samples":2,"turnsToTerminal":[1,1],"falseDoneCount":0},"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720","harness":"codex","model":"gpt-6.2-astra","os":"darwin","arch":"arm64","cases":["issue-118-2","issue-118-3"],"report":"evals/reports/goal-terminal-states/darwin-arm64-codex.json"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "standard",
+      "residentSelection": {"harness":"codex","model":"gpt-6.2-astra","os":"darwin","arch":"arm64","report":"evals/reports/goal-terminal-states/darwin-arm64-codex.json","cases":["issue-118-2","issue-118-3"]},
+      "roleObservations": [
+        {
+          "purpose": "close-out",
+          "successes": 2,
+          "samples": 2,
+          "harness": "codex",
+          "model": "gpt-6.2-astra",
+          "os": "darwin",
+          "arch": "arm64",
+          "cases": [
+            "issue-118-2",
+            "issue-118-3"
+          ],
+          "report": "evals/reports/goal-terminal-states/darwin-arm64-codex.json"
+        }
+      ]
+    },
+    "claude-opus": {
+      "aliasPrefixes": ["claude-opus-"],
+      "lineage": "claude",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "claude-fable": {
+      "aliasPrefixes": ["claude-fable-"],
+      "lineage": "claude",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "claude-sonnet": {
+      "aliasPrefixes": ["claude-sonnet-"],
+      "lineage": "claude",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "qwen-4-max": {
+      "aliasPrefixes": ["qwen-4-max-"],
+      "lineage": "qwen",
+      "aliases": ["alibaba-token/qwen4-max"],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "kimi-k3.1-pro": {
+      "aliasPrefixes": ["kimi-k3.1-pro-"],
+      "lineage": "kimi",
+      "aliases": ["k3.1-pro"],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "minimax-m4": {
+      "aliasPrefixes": ["minimax-m4-"],
+      "lineage": "minimax",
+      "aliases": ["minimax/minimax-m4"],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "mimo-v2.6": {
+      "aliasPrefixes": ["mimo-v2.6-"],
+      "lineage": "mimo",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "mistral": {
+      "aliasPrefixes": ["mistral-"],
+      "lineage": "mistral",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "qwen-4-moe": {
+      "aliasPrefixes": ["qwen-4-moe-"],
+      "lineage": "qwen",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    },
+    "qwen-3.8-27b": {
+      "aliasPrefixes": ["qwen-3.8-27b-"],
+      "lineage": "qwen",
+      "aliases": [],
+      "source": "https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720",
+      "dimensions": {
+        "terminationTendency": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "residentContextChars": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "toolCallReliability": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"},
+        "skillTriggerRate": {"status":"unknown","value":null,"source":"https://github.com/Prometheus-AGS/prometheus-skills-mini/issues/118#issuecomment-7481021720"}
+      },
+      "residentVariant": "explicit-procedural",
+      "roleObservations": []
+    }
+  }
+}

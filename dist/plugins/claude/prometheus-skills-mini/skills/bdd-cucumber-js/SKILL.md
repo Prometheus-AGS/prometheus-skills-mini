@@ -27,11 +27,17 @@ service. Playwright, video proof and Rust BDD are not part of mini's skill set.
   hour, commit or reviewer request is not that boundary, and exit code zero is
   not an assertion.
 
-Define scenarios first (`value-scenario-discovery`), then author under the
-governing repository policy. Where that policy is production-first (mini's A-9),
-wait for the complete production implementation before writing these files.
-Unknown or unadopted IDs block. Available tools or example commands are not
-execution permission. Report authored artifacts as `NOT_EXERCISED`.
+Author calibrated scenarios before production generation. Add each feature and
+step path and its SHA-256 to the scenario's `oracleFiles.features` and
+`oracleFiles.steps` maps. The adoption writer checks the files and binds these
+maps in the scenario digest. Report authored artifacts as `NOT_EXERCISED`.
+
+For a late change, dispatch a checker with only the adopted contract and its
+calibration examples in a separate workspace free of the candidate and diff.
+Use the team CLI's `models-select` with `purpose: "boundary-verify"` and the
+actual `makerModel`. Prefer a different family where policy permits. Stage the
+replacement files at new paths and obtain the owner's signed contract amendment.
+An assertion of independence in a handoff cannot authorize the amendment.
 
 ## Layout
 

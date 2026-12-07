@@ -22,7 +22,7 @@ export function loadCapabilities(file = process.env.PROMETHEUS_HARNESS_PROFILES 
     throw new Error(`capabilities file is not JSON: ${file} (${error.message})`);
   }
   if (!parsed || typeof parsed.profiles !== 'object') throw new Error(`capabilities file has no profiles object: ${file}`);
-  return { file, aliases: parsed.aliases ?? {}, profiles: parsed.profiles };
+  return { file, schemaVersion: parsed.schemaVersion, aliases: parsed.aliases ?? {}, profiles: parsed.profiles };
 }
 
 /** Profile ids, excluding `_contract` and other underscore keys. */
@@ -41,7 +41,7 @@ export function resolveProfile(capabilities, name) {
 export function capabilityRows(profile) {
   return Object.entries(profile)
     .filter(([, value]) => value && typeof value === 'object' && 'status' in value)
-    .map(([capability, value]) => ({ capability, status: value.status, source: value.source ?? value.documentedAs ?? null }));
+    .map(([capability, value]) => ({ capability, status: value.status, ...(Object.hasOwn(value, 'value') ? { value: value.value } : {}), source: value.source ?? value.documentedAs ?? null }));
 }
 
 /** The JSON view: profile plus the capabilities that must not be relied on. */
@@ -59,7 +59,7 @@ export function renderProfile(id, profile) {
     `  rule files: ${(rules.precedence ?? []).join(' > ')}${rules.firstMatchOnly ? ' (first match only)' : ''}${rules.overrideFile ? `; override ${rules.overrideFile}` : ''}`,
     `  skill roots: project ${(roots.project ?? []).join(', ')}; user ${(roots.user ?? []).join(', ')}`,
     `  invocation: ${profile.invocation?.explicit ?? 'unknown'}`,
-    ...capabilityRows(profile).map((row) => `  ${row.status === 'supported' ? 'SUPPORTED' : String(row.status).toUpperCase()}  ${row.capability}${row.source ? `  (${row.source})` : ''}`),
+    ...capabilityRows(profile).map((row) => `  ${row.status === 'supported' ? 'SUPPORTED' : String(row.status).toUpperCase()}  ${row.capability}${row.value == null ? '' : ' = ' + JSON.stringify(row.value)}${row.source ? `  (${row.source})` : ''}`),
     `  verified: ${verified.exercised ? `${verified.date} ${verified.version} — ${verified.evidence}` : 'not exercised on a pack machine'}`,
     `  suppress before B4: ${(profile.builtinsToSuppress ?? []).join('; ') || 'none'}`,
   ];

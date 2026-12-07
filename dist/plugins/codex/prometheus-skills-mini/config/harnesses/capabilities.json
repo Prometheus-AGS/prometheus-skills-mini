@@ -1,11 +1,15 @@
 {
-  "schemaVersion": "2",
+  "$schema": "../../references/schemas/harness-capabilities.schema.json",
+  "schemaVersion": "3",
   "aliases": {
     "claude": "claude-code",
-    "kimi": "kimi-code"
+    "kimi": "kimi-code",
+    "qwen": "qwen-code",
+    "mimo": "mimo-code",
+    "minimax": "minimax-code"
   },
   "profiles": {
-    "_contract": "Harness capability profiles (VLBV CR-23), ported from full-pack shared/harnesses/capabilities.json. A field may be 'supported' only when verified.exercised is true, verified.evidence names a committed local evidence file, and the field carries its own evidence: {file} (committed) or {report, caseId} (a PASS case of the same harness in an evals/vlbv-protocol report whose corpus entry declares the field). Vendor documentation alone is 'unknown'. Gate: npm run check:harness-capabilities. Doctor prints these (node scripts/doctor.mjs profile); handoff packets carry the receiver profile. No skill may rely on an unknown capability.",
+    "_contract": "Each control has a value, source URL and documented, unknown or supported status. Only a local exercise of that field with committed evidence permits supported. A documented hook is a candidate adapter. The universal control is the pack runner and passive output comparison.",
     "claude-code": {
       "rulesFiles": {
         "precedence": [
@@ -35,29 +39,30 @@
       "hooks": {
         "sessionStart": "documented",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://code.claude.com/docs/en/hooks.md"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
       "verified": {
         "date": null,
         "version": null,
         "source": "https://code.claude.com/docs (CLAUDE.md does not read AGENTS.md unless it imports @AGENTS.md)",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":"command-hook","status":"documented","source":"https://code.claude.com/docs/en/hooks.md"},
+      "stopControl": {"value":"Stop","status":"documented","source":"https://code.claude.com/docs/en/hooks.md"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://code.claude.com/docs/en/hooks.md"},
+      "configScope": {"value":["project","user","managed"],"status":"documented","source":"https://code.claude.com/docs/en/hooks.md"},
+      "windowsShellTools": {"value":["Bash","PowerShell"],"status":"documented","source":"https://code.claude.com/docs/en/hooks.md"}
     },
     "codex": {
       "rulesFiles": {
@@ -76,7 +81,7 @@
         "user": [
           "~/.agents/skills"
         ],
-        "status": "supported",
+        "status": "documented",
         "source": "https://developers.openai.com/codex/skills",
         "evidence": {
           "file": "docs/decisions/harness-evidence/codex-skill-roots-2026-11-15.txt"
@@ -91,30 +96,31 @@
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://developers.openai.com/codex/hooks"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://developers.openai.com/codex/hooks"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://developers.openai.com/codex/hooks"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://developers.openai.com/codex/hooks"},
       "verified": {
         "date": "2026-11-15",
         "version": "codex-cli 0.166.0",
         "source": "https://developers.openai.com/codex/skills",
-        "exercised": true,
+        "exercised": false,
         "evidence": "docs/decisions/harness-evidence/codex-skill-roots-2026-11-15.txt",
         "note": "Evidence carried from full-pack 73d67417 (a codex-cli run on a pack machine); the harness root behavior is pack-independent."
-      }
+      },
+      "toolBlocking": {"value":"command-hook","status":"documented","source":"https://developers.openai.com/codex/hooks"},
+      "stopControl": {"value":"Stop","status":"documented","source":"https://developers.openai.com/codex/hooks"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://developers.openai.com/codex/hooks"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://developers.openai.com/codex/hooks"},
+      "hookTrust": {"value":"review exact non-managed hook definition","status":"documented","source":"https://developers.openai.com/codex/hooks"},
+      "configScope": {"value":["project","user","managed"],"status":"documented","source":"https://developers.openai.com/codex/hooks"},
+      "windowsShellTools": {"value":["Bash"],"status":"documented","source":"https://developers.openai.com/codex/hooks"}
     },
     "opencode": {
       "rulesFiles": {
@@ -149,29 +155,30 @@
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://opencode.ai/v1/docs/plugins/"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
       "verified": {
         "date": null,
         "version": null,
         "source": "https://opencode.ai/docs/skills",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":"plugin","status":"documented","source":"https://opencode.ai/v1/docs/plugins/"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
+      "subagentCoverage": {"value":"subagent calls may bypass tool.execute.before","status":"documented","source":"https://github.com/anomalyco/opencode/issues/5894"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://opencode.ai/v1/docs/plugins/"},
+      "configScope": {"value":["project","user"],"status":"documented","source":"https://opencode.ai/v1/docs/plugins/"},
+      "windowsShellTools": {"value":["bash"],"status":"documented","source":"https://opencode.ai/v1/docs/plugins/"}
     },
     "kimi-code": {
       "rulesFiles": {
@@ -205,29 +212,30 @@
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://moonshotai.github.io/kimi-code/en/customization/hooks"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
       "verified": {
         "date": null,
         "version": null,
         "source": "https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":"command-hook","status":"documented","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "stopControl": {"value":"Stop","status":"documented","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "hookFailureMode": {"value":"open","status":"documented","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "configScope": {"value":["user"],"status":"documented","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"},
+      "windowsShellTools": {"value":["Bash"],"status":"documented","source":"https://moonshotai.github.io/kimi-code/en/customization/hooks"}
     },
     "zed": {
       "rulesFiles": {
@@ -266,29 +274,30 @@
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://zed.dev/docs/ai/tool-permissions"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
       "verified": {
         "date": null,
         "version": null,
         "source": "https://zed.dev/docs/ai/skills ; https://zed.dev/docs/ai/instructions",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":"static-permissions","status":"documented","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "configScope": {"value":["user"],"status":"documented","source":"https://zed.dev/docs/ai/tool-permissions"},
+      "windowsShellTools": {"value":["terminal"],"status":"documented","source":"https://zed.dev/docs/ai/tool-permissions"}
     },
     "cursor": {
       "rulesFiles": {
@@ -299,7 +308,7 @@
         "firstMatchOnly": false,
         "overrideFile": null,
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://cursor.com/docs/agent/hooks"
       },
       "skillRoots": {
         "project": [
@@ -309,40 +318,41 @@
           "~/.cursor/skills"
         ],
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://cursor.com/docs/agent/hooks"
       },
       "invocation": {
         "explicit": "by name",
         "implicit": "unknown",
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://cursor.com/docs/agent/hooks"
       },
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://cursor.com/docs/agent/hooks"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
       "verified": {
         "date": null,
         "version": null,
         "source": "mini skill-system.json copy target; harness reading behavior not verified",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "configScope": {"value":null,"status":"unknown","source":"https://cursor.com/docs/agent/hooks"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://cursor.com/docs/agent/hooks"}
     },
     "gemini": {
       "rulesFiles": {
@@ -352,7 +362,7 @@
         "firstMatchOnly": false,
         "overrideFile": null,
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://geminicli.com/docs/hooks/reference/"
       },
       "skillRoots": {
         "project": [
@@ -362,40 +372,41 @@
           "~/.gemini/skills"
         ],
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://geminicli.com/docs/hooks/reference/"
       },
       "invocation": {
         "explicit": "by name",
         "implicit": "unknown",
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://geminicli.com/docs/hooks/reference/"
       },
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://geminicli.com/docs/hooks/reference/"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
       "verified": {
         "date": null,
         "version": null,
         "source": "mini skill-system.json copy target; harness reading behavior not verified",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":"BeforeTool","status":"documented","source":"https://geminicli.com/docs/hooks/reference/"},
+      "stopControl": {"value":"continue=false","status":"documented","source":"https://geminicli.com/docs/hooks/reference/"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
+      "configScope": {"value":null,"status":"unknown","source":"https://geminicli.com/docs/hooks/reference/"},
+      "windowsShellTools": {"value":["run_shell_command"],"status":"documented","source":"https://geminicli.com/docs/hooks/reference/"}
     },
     "windsurf": {
       "rulesFiles": {
@@ -406,7 +417,7 @@
         "firstMatchOnly": false,
         "overrideFile": null,
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.windsurf.com/windsurf/cascade/hooks"
       },
       "skillRoots": {
         "project": [
@@ -416,40 +427,41 @@
           "~/.windsurf/skills"
         ],
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.windsurf.com/windsurf/cascade/hooks"
       },
       "invocation": {
         "explicit": "by name",
         "implicit": "unknown",
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.windsurf.com/windsurf/cascade/hooks"
       },
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://docs.windsurf.com/windsurf/cascade/hooks"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
       "verified": {
         "date": null,
         "version": null,
         "source": "mini skill-system.json copy target; harness reading behavior not verified",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "configScope": {"value":null,"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://docs.windsurf.com/windsurf/cascade/hooks"}
     },
     "cline": {
       "rulesFiles": {
@@ -460,7 +472,7 @@
         "firstMatchOnly": false,
         "overrideFile": null,
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.cline.bot/features/hooks/overview"
       },
       "skillRoots": {
         "project": [
@@ -470,40 +482,205 @@
           "~/.cline/skills"
         ],
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.cline.bot/features/hooks/overview"
       },
       "invocation": {
         "explicit": "by name",
         "implicit": "unknown",
         "status": "unknown",
-        "source": "mini skill-system.json copy target; harness reading behavior not verified"
+        "source": "https://docs.cline.bot/features/hooks/overview"
       },
       "hooks": {
         "sessionStart": "unknown",
         "subagentStart": "unknown",
-        "status": "unknown"
+        "status": "unknown",
+        "source": "https://docs.cline.bot/features/hooks/overview"
       },
-      "subagents": {
-        "status": "unknown"
-      },
-      "contextBudget": {
-        "rulesChars": null,
-        "status": "unknown"
-      },
+      "subagents": {"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
       "builtinsToSuppress": [
         "openspec-apply-change before B4 (use kbd-apply)",
         "openspec-verify-change before the phase is CLOSED"
       ],
-      "canExecuteBoundary": {
-        "status": "unknown"
-      },
+      "canExecuteBoundary": {"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
       "verified": {
         "date": null,
         "version": null,
         "source": "mini skill-system.json copy target; harness reading behavior not verified",
         "exercised": false,
         "evidence": null
-      }
+      },
+      "toolBlocking": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "configScope": {"value":null,"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://docs.cline.bot/features/hooks/overview"}
+    },
+    "qwen-code": {
+      "rulesFiles": {
+        "status": "unknown",
+        "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"
+      },
+      "skillRoots": {
+        "status": "unknown",
+        "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"
+      },
+      "invocation": {
+        "status": "unknown",
+        "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"
+      },
+      "hooks": {
+        "sessionStart": "unknown",
+        "subagentStart": "unknown",
+        "status": "unknown",
+        "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"
+      },
+      "subagents": {"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "builtinsToSuppress": [
+        "openspec-apply-change before B4 (use kbd-apply)",
+        "openspec-verify-change before the phase is CLOSED"
+      ],
+      "canExecuteBoundary": {"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "verified": {
+        "date": null,
+        "version": null,
+        "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/",
+        "exercised": false,
+        "evidence": null
+      },
+      "toolBlocking": {"value":"command-hook","status":"documented","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "stopControl": {"value":"Stop","status":"documented","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "configScope": {"value":["project","user"],"status":"documented","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"},
+      "windowsShellTools": {"value":["run_shell_command"],"status":"documented","source":"https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/"}
+    },
+    "minimax-code": {
+      "rulesFiles": {
+        "status": "unknown",
+        "source": "https://agent.minimax.io/docs/cli/features.md"
+      },
+      "skillRoots": {
+        "status": "unknown",
+        "source": "https://agent.minimax.io/docs/cli/features.md"
+      },
+      "invocation": {
+        "status": "unknown",
+        "source": "https://agent.minimax.io/docs/cli/features.md"
+      },
+      "hooks": {
+        "sessionStart": "documented",
+        "subagentStart": "documented",
+        "status": "documented",
+        "source": "https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/proposals/hooks-v0.4-spec.md"
+      },
+      "subagents": {"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "builtinsToSuppress": [
+        "openspec-apply-change before B4 (use kbd-apply)",
+        "openspec-verify-change before the phase is CLOSED"
+      ],
+      "canExecuteBoundary": {"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "verified": {
+        "date": null,
+        "version": null,
+        "source": "https://agent.minimax.io/docs/cli/features.md",
+        "exercised": false,
+        "evidence": null
+      },
+      "toolBlocking": {"value":"mcode-0.4-inline-command-hook","status":"documented","source":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/proposals/hooks-v0.4-spec.md"},
+      "stopControl": {"value":"Stop is observation-only in mcode 0.4","status":"documented","source":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/proposals/hooks-v0.4-spec.md"},
+      "hookFailureMode": {"value":"nonzero exit defers to default in mcode 0.4","status":"documented","source":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/proposals/hooks-v0.4-spec.md"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "configScope": {"value":null,"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://agent.minimax.io/docs/cli/features.md"}
+    },
+    "mimo-code": {
+      "rulesFiles": {
+        "status": "unknown",
+        "source": "https://mimo.xiaomi.com/blog/mimo-code-long-horizon"
+      },
+      "skillRoots": {
+        "status": "unknown",
+        "source": "https://mimo.xiaomi.com/blog/mimo-code-long-horizon"
+      },
+      "invocation": {
+        "status": "unknown",
+        "source": "https://mimo.xiaomi.com/blog/mimo-code-long-horizon"
+      },
+      "hooks": {
+        "sessionStart": "unknown",
+        "subagentStart": "unknown",
+        "status": "unknown",
+        "source": "https://mimo.xiaomi.com/blog/mimo-code-long-horizon"
+      },
+      "subagents": {"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "builtinsToSuppress": [
+        "openspec-apply-change before B4 (use kbd-apply)",
+        "openspec-verify-change before the phase is CLOSED"
+      ],
+      "canExecuteBoundary": {"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "verified": {
+        "date": null,
+        "version": null,
+        "source": "https://mimo.xiaomi.com/blog/mimo-code-long-horizon",
+        "exercised": false,
+        "evidence": null
+      },
+      "toolBlocking": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "configScope": {"value":null,"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://mimo.xiaomi.com/blog/mimo-code-long-horizon"}
+    },
+    "goose": {
+      "rulesFiles": {
+        "status": "unknown",
+        "source": "https://github.com/block/goose"
+      },
+      "skillRoots": {
+        "status": "unknown",
+        "source": "https://github.com/block/goose"
+      },
+      "invocation": {
+        "status": "unknown",
+        "source": "https://github.com/block/goose"
+      },
+      "hooks": {
+        "sessionStart": "unknown",
+        "subagentStart": "unknown",
+        "status": "unknown",
+        "source": "https://github.com/block/goose"
+      },
+      "subagents": {"status":"unknown","source":"https://github.com/block/goose"},
+      "contextBudget": {"rulesChars":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "builtinsToSuppress": [
+        "openspec-apply-change before B4 (use kbd-apply)",
+        "openspec-verify-change before the phase is CLOSED"
+      ],
+      "canExecuteBoundary": {"status":"unknown","source":"https://github.com/block/goose"},
+      "verified": {
+        "date": null,
+        "version": null,
+        "source": "https://github.com/block/goose",
+        "exercised": false,
+        "evidence": null
+      },
+      "toolBlocking": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "stopControl": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "hookFailureMode": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "subagentCoverage": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "hookTrust": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "configScope": {"value":null,"status":"unknown","source":"https://github.com/block/goose"},
+      "windowsShellTools": {"value":[],"status":"unknown","source":"https://github.com/block/goose"}
     }
   }
 }

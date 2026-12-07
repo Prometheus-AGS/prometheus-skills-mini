@@ -115,7 +115,15 @@ async function dispatch(command: string, input: ObjectValue): Promise<unknown> {
       const role=named(permit.roles,text(input.roleId,'role'),'role');
       return routeDecision(object(role.brief,'approved role brief'),policy,state);
     }
-    return selectModel(validateTeam(input.team), text(input.roleId, 'roleId'), strings(input.skills ?? [], 'skills'), (input.taskPolicy ?? {}) as ModelPolicy, input.catalog);
+    return selectModel(
+      validateTeam(input.team), text(input.roleId, 'roleId'), strings(input.skills ?? [], 'skills'),
+      {
+        ...((input.taskPolicy ?? {}) as ModelPolicy),
+        ...(input.purpose === undefined ? {} : { purpose: input.purpose as ModelPolicy['purpose'] }),
+        ...(input.makerModel === undefined ? {} : { makerModel: text(input.makerModel, 'makerModel') }),
+      },
+      input.catalog
+    );
     case 'memory-queue': return mutateState(stateFile(input), revision(input), state => { queueMemory(state, object(input.entry, 'entry'), input); });
     case 'memory-publish': {
       let receipt: Json = null;

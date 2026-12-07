@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { sep } from 'node:path';
 import { integer, object, strings, text } from './state-validation.mjs';
+import { compareRoleFit, roleFit, roleProfiles, type RoleFit } from './model-role-fit.mjs';
 import { selectModel } from './models.mjs';
-import type { TeamState, Json, ObjectValue } from './types.mjs';
+import type { TeamState, Json, ObjectValue, ModelPolicy } from './types.mjs';
 
 export const lifecycleVersion = 'staged-agent-team-lifecycle/v1';
 export class LifecycleBlock extends Error {
@@ -133,7 +134,10 @@ export function routeDecision(brief: ObjectValue, policy: ObjectValue, state: Te
   const failures: ObjectValue[] = [],
     eligible: ObjectValue[] = [];
   const required = strings(req.capabilities, 'required capabilities');
-  for (const row of rows(policy.routes, 'configured routes')) {
+  const routes = rows(policy.routes, 'configured routes');
+  const fits = new Map<string, RoleFit>();
+  let registry: ReturnType<typeof roleProfiles> | undefined;
+  for (const row of routes) {
     const id = text(row.id, 'route id');
     const caps = strings(row.capabilities, 'route capabilities');
     const alias = text(row.alias ?? id, 'configured alias');
@@ -141,7 +145,7 @@ export function routeDecision(brief: ObjectValue, policy: ObjectValue, state: Te
       ? rows(object(policy.catalog, 'normalized route catalog').models, 'catalog models').find(m => m.id === alias)
       : null;
     const configured = {
-      id: alias,
+      id: alias, catalogId: row.model ?? null, family: row.family ?? null, lineage: row.lineage ?? null,
       available: row.authorized === true,
       capabilities: Object.fromEntries(caps.map(cap => [cap, true])),
       pricing: row.pricing ?? {},
@@ -216,11 +220,23 @@ export function routeDecision(brief: ObjectValue, policy: ObjectValue, state: Te
       integer(row.worstCaseSeconds, 'time estimate') > integer(budget.seconds, 'time ceiling')
     )
       reason = 'route-budget';
+    const effective = selected.policy as unknown as ModelPolicy;
+    if (!reason && effective.purpose) {
+      const makerRoute = routes.find(r => r.id === effective.makerModel || r.alias === effective.makerModel);
+      const makerAlias = makerRoute?.alias ?? effective.makerModel;
+      const makerCatalog = policy.catalog
+        ? rows(object(policy.catalog, 'catalog').models, 'catalog models').find(m => m.id === makerAlias) : undefined;
+      const maker = makerCatalog ?? (makerRoute && { id: makerAlias!, catalogId: makerRoute.model ?? null,
+        family: makerRoute.family ?? null, lineage: makerRoute.lineage ?? null });
+      registry ??= roleProfiles();
+      fits.set(id, roleFit(registry, catalog ?? configured, effective, text(brief.harness, 'harness'), maker));
+    }
     if (reason) failures.push({ id, reasonCode: reason, identity });
     else
       eligible.push({
         id,
         identity,
+        ...(fits.has(id) ? { roleFit: fits.get(id)! } : {}),
         priorAdmission: prior ?? null,
         modelRevision: row.modelRevision ?? null,
         observations: row.observations ?? [],
@@ -244,6 +260,7 @@ export function routeDecision(brief: ObjectValue, policy: ObjectValue, state: Te
   };
   eligible.sort(
     (a, b) =>
+      compareRoleFit(fits.get(String(a.id)), fits.get(String(b.id))) ||
       score(b) - score(a) ||
       Number(a.worstCaseCostMicros) - Number(b.worstCaseCostMicros) ||
       Number(a.worstCaseSeconds) - Number(b.worstCaseSeconds) ||

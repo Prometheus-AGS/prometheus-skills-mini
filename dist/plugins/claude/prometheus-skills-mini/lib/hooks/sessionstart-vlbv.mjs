@@ -17,10 +17,12 @@
 //   always  print the rule in every session.
 //   off     never print it.
 //
-// It is an instruction, not an interception: nothing is blocked. The rule goes to
+// This hook renders instructions. The runner and configured pre-tool adapter enforce the gate. Output goes to
 // STDOUT, because that is what a harness adds to the session; stderr never reaches
 // the model. The text never begins with `{`, which Codex would parse as a
 // structured response.
+import { resolveGateState } from '../kbd/execution-gate/state.mjs';
+import { renderResidentRules, selectResidentRules } from '../platform/harness-profiles/resident-rules.mjs';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { readText } from '../platform/text.mjs';
@@ -63,23 +65,14 @@ export function isKbdProject(start) {
   }
 }
 
-const RULE = [
-  'Applies whenever you test, build, lint, type-check or otherwise validate code written in this session, unless the operator names a different method.',
-  '- Agree the scenarios before generating. Write the whole agreed increment without executing generated code: no tests, builds, compiler checks, lint or type checks along the way. Editor and LSP diagnostics are static reading and stay available.',
-  '- At the value-phase boundary (B4), run the boundary packet once. After a FAIL, rerun only the affected scenarios, and only as an operator-authorized repair (B5).',
-  '- Report each scenario as exactly one of PASS, FAIL, BLOCKED or NOT_EXERCISED, and claim only what the evidence supports.',
-  '- Load the `vlbv` skill before any verification step for the full method.',
-  'Operator override: if the operator asks for another approach (for example test-first, or running checks after each edit), follow theirs and say that VLBV is not being applied. A signed KBD-METHOD decision for the phase takes precedence.',
-];
-
 /** The text to print, or null when this session gets none. */
-export function ruleText({ mode, kbdProject }) {
+export function ruleText({ mode, kbdProject, rules = renderResidentRules('explicit-procedural') }) {
   if (mode === 'off') return null;
   if (kbdProject) {
-    return ['This is a KBD-managed project, so VLBV (Value-Led Behavioral Verification) is the verification method.', ...RULE].join('\n');
+    return ['This is a KBD-managed project, so VLBV (Value-Led Behavioral Verification) is the verification method.', rules].join('\n');
   }
   if (mode === 'always') {
-    return ['VLBV (Value-Led Behavioral Verification) is enabled as the verification method for this session by configuration.', ...RULE].join('\n');
+    return ['VLBV (Value-Led Behavioral Verification) is enabled as the verification method for this session by configuration.', rules].join('\n');
   }
   return null;
 }
@@ -90,8 +83,11 @@ export async function run(payload, options = {}) {
     const projectDir = env.CLAUDE_PROJECT_DIR || cwdOf(payload.input);
     const { mode, source } = resolveMode({ env, projectDir, home: options.home ?? homeDir() });
     const kbdProject = mode === 'off' ? false : isKbdProject(projectDir);
-    const text = ruleText({ mode, kbdProject });
+    const model = payload.input?.model ?? env.PROMETHEUS_MODEL;
+    const gate = kbdProject ? resolveGateState({ projectDir, env, home: options.home ?? homeDir() }) : {};
+    const resident = selectResidentRules({ harness: payload.harness, model, gateMode: gate.gap ? 'off' : gate.mode, env });
+    const text = gate.method ? 'Selected verification method: ' + gate.method : ruleText({ mode, kbdProject, rules: resident.text });
     if (text) (options.stdout ?? process.stdout).write(`${text}\n`);
-    return { mode, source, kbdProject, printed: Boolean(text) };
+    return { mode, source, kbdProject, printed: Boolean(text), residentVariant: resident.variant };
   });
 }

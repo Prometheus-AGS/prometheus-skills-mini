@@ -5,7 +5,7 @@
 //
 // Globs are project-relative and use `/`; `**` crosses directories, `*` and `?` do not.
 
-import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 const SKIPPED_DIRECTORIES = new Set(['.git', 'node_modules']);
@@ -46,6 +46,8 @@ function literalBase(glob) {
 function walkFiles(root, base) {
   const start = path.join(root, ...base.split('/').filter(Boolean));
   if (!existsSync(start)) return [];
+  const relative = path.relative(realpathSync(root), realpathSync(start));
+  if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return [];
   const startStat = lstatSync(start);
   if (startStat.isFile()) return [{ rel: base, mtimeMs: startStat.mtimeMs }];
   const found = [];
@@ -73,9 +75,7 @@ export function preAuthorizationScan({ contract, phaseDir, projectRoot }) {
   const event = (authorization?.events ?? []).find((e) => e?.boundary === 'B4');
   const authorizedAt = event?.authorizedAt ?? null;
   if (globs.length === 0) return { status: 'no-globs', authorizedAt, globs, scanned: 0, artifacts: [] };
-  if (!authorizedAt || Number.isNaN(Date.parse(authorizedAt))) {
-    return { status: 'no-authorization', authorizedAt: null, globs, scanned: 0, artifacts: [] };
-  }
+  const hasAuthorization = authorizedAt && Number.isFinite(Date.parse(authorizedAt));
   const authMs = Date.parse(authorizedAt);
   const seen = new Map();
   for (const glob of globs) {
@@ -85,8 +85,9 @@ export function preAuthorizationScan({ contract, phaseDir, projectRoot }) {
     }
   }
   const artifacts = [...seen.entries()]
-    .filter(([, mtimeMs]) => mtimeMs < authMs)
+    .filter(([, mtimeMs]) => !hasAuthorization || mtimeMs < authMs)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([file, mtimeMs]) => ({ path: file, mtime: new Date(mtimeMs).toISOString() }));
-  return { status: artifacts.length > 0 ? 'found' : 'none', authorizedAt, globs, scanned: seen.size, artifacts };
+  const status = artifacts.length ? 'found' : hasAuthorization ? 'none' : 'no-authorization';
+  return { status, authorizedAt: hasAuthorization ? authorizedAt : null, globs, scanned: seen.size, artifacts };
 }

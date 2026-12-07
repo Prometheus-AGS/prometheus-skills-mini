@@ -15,7 +15,7 @@ description: >
   a different verification method, or for debugging a failure in code outside
   the current change.
 license: MIT
-compatibility: Instruction-only. Node.js 22.20 or newer is needed only by the KBD scripts it points to; no shell, Python helper, browser or service is required.
+compatibility: The pack runner and optional host adapters use Node.js 22.20 or newer. The boundary guidance also works on hosts without hooks.
 metadata:
   version: "1.1.0"
   tags: "testing, verification, vlbv, method, kbd, bdd, boundary"
@@ -96,7 +96,7 @@ exception.
 | Moment | Invoke | Produces |
 |---|---|---|
 | Before generation: choose what to verify | the `value-scenario-discovery` skill | Calibrated scenario candidates → the phase's adopted contract (`scenarioMatrix`, `boundaryPacket`), adopted with `node <pack-root>/scripts/kbd-contract-adopt.mjs` (`--lint-only` runs the adoption lint alone) |
-| After all production is written | the `bdd-cucumber-js` skill in `author-only` mode | Features, real assertions, steps — not run |
+| Before generation, after owner calibration | `bdd-cucumber-js author-only` | Adopt feature and step path digests with the scenario. A late replacement requires a diff-blind checker and a signed amendment. |
 | B4 / B5 | the `value-scenario-verify` skill, after `node <pack-root>/scripts/kbd-boundary-authorize.mjs --phase <id> --authorizer <who>` | Native checker and control receipts for `scenarioAdmission`; legacy phases record per-scenario verdicts in `boundary-results.json` |
 | Closure | `node <pack-root>/scripts/kbd-phase-close-eval.mjs --phase <id>` (via `kbd-execute` / `kbd-reflect`) | Native terminal decision for `scenarioAdmission`; legacy closure object and packet |
 
@@ -127,6 +127,8 @@ approval gates (the supersession record's acceptance check).
 
 ## Control level
 
-These are instruction-only rules on every harness. The contract digest, staleness
-and amendment checks are enforced for callers of the canonical KBD commands. No
-tool interception is provided or claimed.
+Pack-owned run and record commands check the current candidate and boundary grant. An
+installed, trusted Claude Code, Codex, Kimi Code or Qwen Code hook can deny a matched
+shell command or frozen edit. OpenCode has a before-tool plugin. Zed rules are static.
+Other hosts rely on the runner, resident guidance and passive output detection.
+See the [boundary controls](../kbd-process-orchestrator/references/boundaries.md#control-level).

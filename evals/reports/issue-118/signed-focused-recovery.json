@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "miniVersion": "1.25.0",
+  "nativeVersion": "prometheus 1.18.0",
+  "nativeSource": "e633193bccbaf6f858f6cdc1bfcbb3f266355bd4",
+  "nativeSha256": "3c8c72502c3d178701e4639b4e9f05343d260ba0841c454d398bc2739b6b3c52",
+  "adapterSha256": "94b66f28e06556abc58572255ddd0da15dad44dea6b6e3b68145141175e92183",
+  "original": "ff765a58f2ce78cf048913b73b914e4e8a9335cad418d0db8e31b63a1be3ba81",
+  "corrected": "9dc5d4dab6850d0285e5777ad094cbf90121d935a2827f88bb2f775d404c7a6d",
+  "failedGateId": "1dd6a4ff060de7c675aec9f8c5402b1c385b086fdfdd3c6c4dfc16297a44fdef",
+  "correctedReceipts": [
+    "14e870a47fcfccd9970a197ed205373ccdb7d02d6172954f86e771e17530b112",
+    "de9733e1f484d88142b1ccf12ad2a7d1d33e2ba7eba0a2235a56bd8537e7523e",
+    "73f40b5de387a1443c406ebf98f2c0a1f22dd3195620103e9b68f0f38c939a44"
+  ],
+  "advertisedAction": "kbd-item-run.mjs run --phase closure-phase --item RECOVERY-001 --grant 9dc5d4dab6850d0285e5777ad094cbf90121d935a2827f88bb2f775d404c7a6d",
+  "membershipSha256": "012a3a4b22d745dbbc0976d040fc20e3f8603a04a4f1db1472c62bbfb9517d22",
+  "originalObservation": "NOT_EXERCISED",
+  "correctedObservation": "PASS",
+  "controlComparison": {
+    "commandRef": "control",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "expectedRejection": "^REJECT reversed physical starts$",
+    "gateId": "73f40b5de387a1443c406ebf98f2c0a1f22dd3195620103e9b68f0f38c939a44",
+    "matches": true,
+    "stdoutPath": "stdout-control.txt",
+    "stdoutSha256": "945de0acde301375aa13c802e142d38281640daa334bb2e02b8b12ae746e1152"
+  },
+  "originalPhysicalStarts": 0,
+  "correctedPhysicalStarts": [
+    "prepare",
+    "case",
+    "control"
+  ],
+  "replayPhysicalStarts": 0,
+  "recoveryEvents": 1,
+  "retainedOriginalReceipt": true,
+  "siblingTask": "pending",
+  "refusals": [
+    "wrong owner",
+    "duplicate recovery",
+    "wrong predecessor",
+    "replay"
+  ]
+}

@@ -31,18 +31,12 @@ import {
 } from './adopted-contract.mjs';
 import { readDisposition, runPhaseCommand } from './phase-disposition.mjs';
 import { lintContract, readReviewFindings } from './contract-lint.mjs';
+import { assertOracleFiles, checkInitialOraclePosition } from './oracle-contract.mjs';
+import { projectOracleBinding } from './oracle-freeze.mjs';
 import { phaseDirectory } from './reconcile-artifacts.mjs';
 
-/** Walk up from `cwd` looking for `.kbd-orchestrator`. Returns null when none found. */
-export function findKbdRoot(cwd) {
-  let dir = path.resolve(cwd);
-  for (;;) {
-    if (existsSync(path.join(dir, '.kbd-orchestrator'))) return dir;
-    const parent = path.dirname(dir);
-    if (parent === dir) return null;
-    dir = parent;
-  }
-}
+import { findKbdRoot } from './project-root.mjs';
+export { findKbdRoot };
 
 /**
  * Canonical status for `root`: fixture file when given, else the prometheus CLI.
@@ -173,6 +167,15 @@ export function adoptContract(contractPath, ctx = {}) {
   if (disposition.status !== 0) return fail(disposition.stderr, 1);
   const binding = disposition.json.binding ?? null;
   const scenarioMode = Object.hasOwn(contract, 'scenarioAdmission');
+  const frozen = contract.scenarioMatrix.filter(s => Object.hasOwn(s, 'oracleFiles'));
+  if (frozen.length) {
+    try {
+      if (!binding) checkInitialOraclePosition(contract, statusJson);
+      for (const scenario of frozen) {
+        assertOracleFiles(root, scenario);
+      }
+    } catch (error) { return fail(error.message, 2); }
+  }
   if (scenarioMode) {
     if (ctx.decisionSink || ctx.dispositionFile || ctx.statusFile) {
       return fail('scenario-admission: adoption requires the live native writer and canonical readback', 5);
@@ -215,6 +218,7 @@ export function adoptContract(contractPath, ctx = {}) {
 
   if (binding?.contractDigest === digest) {
     if (snapshotMissing()) writeSnapshot();
+    if (!ctx.statusFile && !ctx.dispositionFile && !ctx.decisionSink) projectOracleBinding(snapshots, contract, digest);
     return {
       status: 0,
       stdout: `ALREADY-ADOPTED path=${rel} sha256=${digest} decision=${binding.adoptionDecisionId} bound=revision-${binding.bindingRevision} (idempotent no-op)\n`,
@@ -281,6 +285,7 @@ export function adoptContract(contractPath, ctx = {}) {
       return fail('scenario-admission: native binding readback did not confirm the adopted digest and policy; inspect the phase before retrying', 5);
     }
   }
+  if (!ctx.statusFile && !ctx.dispositionFile && !ctx.decisionSink) projectOracleBinding(snapshots, contract, digest);
   if (legacyMatch) {
     return {
       status: 0,

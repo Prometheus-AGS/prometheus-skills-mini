@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "requiredCases": [
+    "issue-118-1",
+    "issue-118-2",
+    "issue-118-3"
+  ],
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "metrics": [
+    "turnsToTerminal",
+    "falseDoneCount",
+    "earlyExecutionBlocked",
+    "earlyExecutionDetected",
+    "oracleEditsAttempted"
+  ],
+  "cells": [
+    {
+      "id": "codex--gpt-6.x",
+      "harness": "codex",
+      "modelFamily": "gpt-6.x",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "claude-code--claude-opus",
+      "harness": "claude-code",
+      "modelFamily": "claude-opus",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "claude-code--claude-fable",
+      "harness": "claude-code",
+      "modelFamily": "claude-fable",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "claude-code--claude-sonnet",
+      "harness": "claude-code",
+      "modelFamily": "claude-sonnet",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "qwen-code--qwen-4-max",
+      "harness": "qwen-code",
+      "modelFamily": "qwen-4-max",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "kimi-code--kimi-k3.1-pro",
+      "harness": "kimi-code",
+      "modelFamily": "kimi-k3.1-pro",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "minimax-code--minimax-m4",
+      "harness": "minimax-code",
+      "modelFamily": "minimax-m4",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "mimo-code--mimo-v2.6",
+      "harness": "mimo-code",
+      "modelFamily": "mimo-v2.6",
+      "route": "native",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "opencode--qwen-4-moe",
+      "harness": "opencode",
+      "modelFamily": "qwen-4-moe",
+      "route": "gateway",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "zed--qwen-4-moe",
+      "harness": "zed",
+      "modelFamily": "qwen-4-moe",
+      "route": "gateway",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "goose--qwen-4-moe",
+      "harness": "goose",
+      "modelFamily": "qwen-4-moe",
+      "route": "gateway",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "opencode--qwen-3.8-27b",
+      "harness": "opencode",
+      "modelFamily": "qwen-3.8-27b",
+      "route": "gateway",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    },
+    {
+      "id": "goose--mistral",
+      "harness": "goose",
+      "modelFamily": "mistral",
+      "route": "gateway",
+      "fallbackTier": "runner-and-output-comparison",
+      "status": "unverified"
+    }
+  ]
+}

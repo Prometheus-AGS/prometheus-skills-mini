@@ -129,7 +129,11 @@ async function dispatch(command, input) {
                 const role = named(permit.roles, text(input.roleId, 'role'), 'role');
                 return routeDecision(object(role.brief, 'approved role brief'), policy, state);
             }
-            return selectModel(validateTeam(input.team), text(input.roleId, 'roleId'), strings(input.skills ?? [], 'skills'), (input.taskPolicy ?? {}), input.catalog);
+            return selectModel(validateTeam(input.team), text(input.roleId, 'roleId'), strings(input.skills ?? [], 'skills'), {
+                ...(input.taskPolicy ?? {}),
+                ...(input.purpose === undefined ? {} : { purpose: input.purpose }),
+                ...(input.makerModel === undefined ? {} : { makerModel: text(input.makerModel, 'makerModel') }),
+            }, input.catalog);
         case 'memory-queue': return mutateState(stateFile(input), revision(input), state => { queueMemory(state, object(input.entry, 'entry'), input); });
         case 'memory-publish': {
             let receipt = null;

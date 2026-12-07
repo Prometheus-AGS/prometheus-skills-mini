@@ -131,6 +131,12 @@ scenario-result evidence — FAIL never closes, missing or stale evidence is BLO
 and reflection alone never creates a successor phase. See
 [Phase completion contract](docs/phase-completion-contract.md).
 
+At the end of a goal turn, `kbd-goal-check` records whether the session should
+end or take one more authorized action. Only `CONTINUE` requests another turn.
+After a B4 mismatch, the owner receives the original evidence and a choice
+between authorizing a scoped repair and closing the goal unmet.
+[Record a goal decision](docs/value-scenario-workflow.md#end-a-goal-session)
+
 ## Teams, models and memory
 
 `agent-team-creator` creates or imports teams and stages native definitions.

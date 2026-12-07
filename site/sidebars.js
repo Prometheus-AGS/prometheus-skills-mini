@@ -15,6 +15,7 @@ const sidebars = {
       items: [
         'kbd/overview',
         'kbd/skills',
+        'kbd/goal-decisions',
         'kbd/task-model-assignments',
         'kbd/openspec-lifecycle',
         'kbd/completion-contract',

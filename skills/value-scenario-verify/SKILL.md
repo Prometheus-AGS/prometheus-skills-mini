@@ -147,7 +147,16 @@ the enrolled checker's gate ID. Native readiness determines the result.
 node "<package-root>/scripts/kbd-item-run.mjs" record --phase "<phase>" --item "<scenario>" --receipt "<checker-gate-id>"
 ```
 
-For a legacy item attempt, name its own captured outputs and the production sources.
+For a legacy item attempt, cite the runner's own control stdout and production
+sources. Record uses the signed gate's exit code and SHA-256-checked stdout.
+`negativeControl.expectedRejection` may specify an anchored expression over
+the entire stdout (with CRLF normalized). `negativeControl.exitCode` specifies
+an exact gate exit status. If both are declared, both must match. A mismatch
+refuses PASS. Record FAIL for a product mismatch or BLOCKED for an insensitive
+control; the recorded `controlResult` preserves the comparison. The file digests
+in `oracleFiles.features` and `oracleFiles.steps` must still match the
+adopted snapshot. Native admission applies its enrolled checker, signed
+observation and adopted `controlPredicate`.
 For a legacy whole packet, use project-relative paths to the original runner output.
 Supply the observed verdict, what was attempted, and the actual observation.
 
@@ -157,18 +166,26 @@ node "<package-root>/scripts/kbd-item-run.mjs" record-packet --phase "<phase>" -
 ```
 
 Repeat `--evidence` for assertions and control observations, and `--source` for
-each relevant production input. A whole-packet `PASS` requires a bound `output-regex`
-oracle comparator with an anchored pattern in `oracle.observation`, and a
-separate anchored `negativeControl.expectedRejection`. Name the two actual
-captures with `--positive-evidence <path> --control-evidence <path>`. The
-positive capture must match the adopted oracle, and the control must miss it
-and match the adopted rejection. For narrative or exit-dependent predicates,
-use the signed item or enrolled checker receipt. An unusable oracle is
+each relevant production input. For a whole-packet PASS, name the item runner's
+actual captures with `--positive-evidence <project-relative path>` and
+`--control-evidence <project-relative path>`. This records the item against
+its original signed gates. Standalone output files support reporting FAIL or
+BLOCKED; a new PASS requires runner provenance. An adopted `output-regex`
+positive comparator must match each scenario stdout and miss the control. An unusable oracle is
 `BLOCKED`. Add `--harness`, `--harness-version`, and
 `--model` for executor identity. For cumulative accounting, supply
 `--budget-source "<meter>"` and repeat `--budget timeMinutes=measured:4`
 for the reported dimensions (timeMinutes, toolCalls, repairAttempts, noProgress
 and tokens; measured or estimate). Unreported meters remain unknown.
+
+A historical whole-packet result remains readable. For an untyped packet that
+has already run, retain its original outputs and use `record-packet --verdict
+BLOCKED` when the runner cannot authenticate a new PASS. The owner can close
+unmet or sign a migration to a version 2 contract with typed scenario/control
+commands, frozen paths and a mechanical rejection. A new execution needs
+separate boundary authority. A focused grant's signed executable hashes and
+command order establish which commands ran. They cannot supply a missing
+sensitivity predicate retroactively.
 
 For a failed whole-packet build use `record-packet --phase "<phase>" --failed-build
 "<build-command-id>" --receipt "<gate receipt file>" --verdict BLOCKED` with

@@ -65,3 +65,27 @@ CLI runs on macOS and Linux and in prompted Codex on macOS with
 `gpt-6.2-astra`. Windows, individual shells, queue and hook integration, and
 successful signed B5 consumption remain unverified for this change.
 [Acceptance report](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/evals/reports/goal-terminal-states/README.md)
+
+## During generation
+
+An installed pre-tool gate can refuse an early scenario, build or test and name
+the active phase. Continue the active generation task after the refusal. The
+packaged item runner checks the authorization for the candidate and command
+before dispatch. On a harness without pre-tool interception, preserve output
+evidence when a command runs early.
+
+Adopt the feature and step files by digest before generating the implementation.
+The boundary runner records the positive case and its negative control. A PASS
+requires the captured control to match its declared rejection. A control that
+also accepts the bad case leaves the owner a decision about the oracle.
+
+Inspect the capability and evidence profile for the actual harness and model
+from the consumer project.
+
+```text
+node "<package-root>/scripts/kbd-profile.mjs" codex --model gpt-6.2-astra --json
+```
+
+Reports identify the OS, harness, model and scenarios exercised. Direct hook
+invocation and a turn in a live harness establish different capabilities.
+[Issue 118 acceptance evidence](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/evals/reports/issue-118/README.md)

@@ -310,6 +310,13 @@ export function phaseCloseEval(phase, ctx = {}) {
   if (budget.outcome === 'exceeded') {
     return blocked(`budget-exceeded(${budget.hits.join(',')}) ceilings=${JSON.stringify(budget.ceilings)} source=${budget.source}`);
   }
+  // An explicit evidence file is a compatibility entry point, not a substitute for
+  // the captured controls of scenarios adopted under the new freeze contract.
+  if (!worklistMode && contract.scenarioMatrix.some(scenario => scenario.oracleFiles)) {
+    const cleared = derive(contract).cleared;
+    const missing = contract.scenarioMatrix.find(s => s.oracleFiles && !cleared.some(item => item.id === s.id && item.kind === 'ledger'));
+    if (missing) return blocked('missing-oracle-receipt(' + missing.id + ')');
+  }
   const passReason = budget.outcome === 'at-ceiling' ? 'budget-exhausted' : '';
 
   // --- close the phase (typed canonical writer; append-only; no tasks, no successor) ---

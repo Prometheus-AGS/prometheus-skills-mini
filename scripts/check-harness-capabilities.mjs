@@ -9,8 +9,11 @@
 // Entry points parse arguments, call lib/, print and exit. No logic lives here.
 
 import path from 'node:path';
-import { loadCapabilities, PACK_ROOT } from '../lib/platform/harness-profiles/profiles.mjs';
+import { loadCapabilities, PACK_ROOT, profileIds } from '../lib/platform/harness-profiles/profiles.mjs';
 import { checkProfileEvidence } from '../lib/platform/harness-profiles/evidence-gate.mjs';
+
+import { loadCells, loadModels } from '../lib/platform/harness-profiles/model-profiles.mjs';
+import { checkModelMatrix } from '../lib/platform/harness-profiles/matrix-evidence.mjs';
 
 function parseArgs(argv) {
   const args = { capabilities: undefined };
@@ -28,6 +31,7 @@ try {
   const args = parseArgs(process.argv.slice(2));
   const capabilities = loadCapabilities(args.capabilities);
   const { failures, supported } = checkProfileEvidence(capabilities, PACK_ROOT);
+  if (!args.capabilities) failures.push(...checkModelMatrix(loadModels(), loadCells(), profileIds(capabilities), PACK_ROOT));
   const label = path.relative(PACK_ROOT, capabilities.file).split(path.sep).join('/');
   if (failures.length) {
     for (const failure of failures) console.error(`check-harness-capabilities: ✗ ${failure}`);

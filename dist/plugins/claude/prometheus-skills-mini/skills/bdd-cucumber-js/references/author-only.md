@@ -7,8 +7,10 @@ Invocation is a skill instruction, not a cucumber flag:
 1. Read the governing repository policy, the selected method and the latest
    non-superseded adopted contract. Reuse reviewed calibration and permissions;
    never repeat an approval already given for this scope. Scenario definitions
-   precede generation. Where policy is production-first, wait for the complete
-   agreed production implementation before writing these artifacts.
+   precede generation. Write the feature and steps from the calibrated contract
+   before generation. For a late replacement, give a separate checker only the
+   adopted contract and examples. Keep the candidate and its diff out of that
+   workspace. Stage new paths and submit the replacement to signed amendment.
 2. Resolve only adopted stable scenario IDs with their owner tasks, production
    entries, fixtures and required evidence. Refuse unknown IDs, stale identities
    or missing authoring authority without inventing scope.
@@ -22,7 +24,8 @@ Invocation is a skill instruction, not a cucumber flag:
    lint or typecheck, invoke runner help or discovery, or dry-run. Cucumber
    dry-run loads support code and cannot establish this boundary. Do not modify
    protected scenarios without their existing signed approval.
-5. Report exact files, the approved IDs mapped, assumptions and missing fixtures,
+5. Put exact project-relative paths and their SHA-256 values in each scenario’s
+   `oracleFiles.features` and `oracleFiles.steps` before binding. Report exact files, the approved IDs mapped, assumptions and missing fixtures,
    and "authored only; NOT_EXERCISED". This is not behavioral acceptance.
 
 Execution is a different invocation: `value-scenario-verify`, at the complete

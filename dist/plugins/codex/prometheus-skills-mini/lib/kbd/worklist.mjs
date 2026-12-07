@@ -15,6 +15,7 @@ import {
   focusedSourceDigestMatches, focusedAttemptSelection, focusedBindingBlocker,
   focusedPassBlocker, focusedRecoveryBlocker
 } from './focused-item.mjs';
+import { itemOracleObservation } from './oracle-observation.mjs';
 export * from './item-contract.mjs';
 
 const PREREQUISITE_DIR = '_prerequisites';
@@ -174,6 +175,13 @@ function attemptBlocker({ entry, scenarioId, snapshot, status, binding, phaseDir
     if (!captured.has(file) || captured.get(file) !== digest) return `evidence-mismatch(${file})`;
     if (hashFile(path.join(dir, file)) !== digest) return `evidence-mismatch(${file})`;
   }
+  if (snapshot.scenarioMatrix.find(s => s.id === scenarioId)?.oracleFiles) {
+    try {
+      const result = itemOracleObservation({ context: { root: projectRoot, status, snapshot, binding, phase }, scenarioId,
+        selected: required, attempt, dir, verdict: 'PASS', cited: [...cited.keys()] });
+      if (stableJson(result) !== stableJson(observation.controlResult)) return 'evidence-mismatch(control comparison)';
+    } catch (error) { return 'evidence-mismatch(' + error.message + ')'; }
+  }
   const sources = Object.entries(observation.sourceDigests ?? {});
   if (!sources.length) return 'stale-source(no source digests recorded)';
   for (const [source, digest] of sources) {
@@ -249,6 +257,8 @@ export function deriveWorklist({ snapshot, status, binding, phase, phaseDir, pro
       source = { kind: 'ledger', attemptId: entry.attempt?.attemptId ?? entry.name, entry };
     } else if (entries.length) {
       reason = classicFile ?? classicBlocker(entries);
+      const scenario = snapshot.scenarioMatrix?.find(s => s.id === scenarioId);
+      if (!reason && scenario?.oracleFiles) reason = 'evidence-mismatch(frozen oracle requires the item runner capture)';
       source = { kind: 'classic', entries };
     } else {
       reason = 'never-run';

@@ -7,6 +7,10 @@ recorded in the git history and in `COMPARE.md`; this file starts at 1.16.0.
 
 ## [1.25.0] - Unreleased
 
+- Gate early product execution during VLBV generation and bind admitted commands to the current candidate. Record refused calls and detect early output on harnesses with limited interception.
+- Freeze adopted feature and step identities and compare negative-control output and exit status with the adopted rejection before admitting a scenario PASS.
+- Inspect harness and model capabilities separately, including the evidence for a specific harness, model and operating system.
+
 - Record portable goal terminal states, bounded running-job waits and phase first-run failure counts. Legacy B5 repair requires independent owner approval tied to the failed attempt.
 
 ## [1.24.0] - Unreleased

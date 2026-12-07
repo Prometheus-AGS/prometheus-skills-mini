@@ -28,7 +28,7 @@ export function target(value) {
 export function policy(value, label) {
     const p = object(value, label);
     for (const key of Object.keys(p))
-        if (!['model', 'tier', 'capabilities', 'maxInputPerMillion', 'maxOutputPerMillion'].includes(key))
+        if (!['model', 'tier', 'capabilities', 'maxInputPerMillion', 'maxOutputPerMillion', 'purpose', 'makerModel'].includes(key))
             throw Error(`Unknown ${label} field: ${key}`);
     if (p.model !== undefined)
         text(p.model, `${label}.model`);

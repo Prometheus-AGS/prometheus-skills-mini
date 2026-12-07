@@ -1,3 +1,4 @@
+import { compareRoleFit, roleFit, roleProfiles } from './model-role-fit.mjs';
 import { assertNoCredentials, endpoint, object, requestJson, text } from './models-http.mjs';
 import { policy as validatePolicy } from './validation.mjs';
 const tiers = ['low', 'medium', 'hard'];
@@ -80,6 +81,8 @@ function normalize(input, rows, kind, discovery) {
             : kind === 'uar' ? (typeof row.enabled === 'boolean' ? row.enabled : null) : true;
         return {
             id, provider: provider ?? stringOrNull(row.provider), catalogId, available,
+            family: stringOrNull(maybeObject(own(maybeObject(input.families), id)).family) ?? stringOrNull(row.family),
+            lineage: stringOrNull(maybeObject(own(maybeObject(input.families), id)).lineage) ?? stringOrNull(row.lineage),
             tier: own(annotations, id) ?? null, capabilities, pricing,
             provenance: { discovery, catalog: mapping ? metadata.provenance : null,
                 availabilityBasis: kind === 'declared' ? 'operator-declared' : 'configured-discovery-response',
@@ -177,7 +180,14 @@ export function selectModel(team, roleId, skills, taskPolicy, catalog) {
         const input = numberOrNull(pricing.inputPerMillion), output = numberOrNull(pricing.outputPerMillion);
         return input === null || output === null ? Infinity : input + output;
     };
-    accepted.sort((a, b) => (totalPrice(a) - totalPrice(b)) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
+    const fits = new Map();
+    if (policy.purpose) {
+        const registry = roleProfiles();
+        const maker = normalized.models.map(value => object(value, 'catalog model')).find(model => model.id === policy.makerModel);
+        for (const model of accepted)
+            fits.set(String(model.id), roleFit(registry, model, policy, team.harness, maker));
+    }
+    accepted.sort((a, b) => compareRoleFit(fits.get(String(a.id)), fits.get(String(b.id))) || (totalPrice(a) - totalPrice(b)) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
     const selected = accepted[0] ?? null;
     const warnings = [];
     if (selected) {
@@ -190,8 +200,12 @@ export function selectModel(team, roleId, skills, taskPolicy, catalog) {
         if (provenance.availabilityBasis === 'operator-declared')
             warnings.push('Availability is operator-declared; no live discovery was performed for this list.');
     }
-    const result = { selected, policy: policy, appliedLayers: applied, rejected,
-        explanation: selected ? 'All declared constraints satisfied; ordered by lowest known input+output USD per million, then exact identifier. Unknown costs rank last.' : 'No declared available model satisfies every constraint.',
+    const fit = selected ? fits.get(String(selected.id)) : undefined;
+    if (fit?.separation === 'same-family' || fit?.separation === 'unknown') {
+        warnings.push('No different-family checker could be established within the eligible policy.');
+    }
+    const result = { selected, ...(policy.purpose ? { roleFit: fit ?? null } : {}), policy: policy, appliedLayers: applied, rejected,
+        explanation: selected && policy.purpose ? 'Eligible models ranked by checker independence, measured purpose success on the same deployment, price and identifier.' : selected ? 'All declared constraints satisfied; ordered by lowest known input+output USD per million, then exact identifier. Unknown costs rank last.' : 'No declared available model satisfies every constraint.',
         warnings, diagnostics: normalized.diagnostics ?? [], catalogProvenance: normalized.catalogProvenance ?? null, catalogFreshness: normalized.catalogFreshness ?? null };
     assertNoCredentials(result);
     return result;

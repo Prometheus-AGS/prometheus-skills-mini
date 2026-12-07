@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness capability matrix",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "3"
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "patternProperties": {
+        "^(?!_)": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": [
+        "value",
+        "source",
+        "status"
+      ],
+      "properties": {
+        "value": {},
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "documented",
+            "supported"
+          ]
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "rulesFiles",
+        "skillRoots",
+        "invocation",
+        "canExecuteBoundary",
+        "verified",
+        "toolBlocking",
+        "stopControl",
+        "hookFailureMode",
+        "subagentCoverage",
+        "hookTrust",
+        "configScope",
+        "windowsShellTools"
+      ],
+      "properties": {
+        "toolBlocking": {
+          "$ref": "#/$defs/field"
+        },
+        "stopControl": {
+          "$ref": "#/$defs/field"
+        },
+        "hookFailureMode": {
+          "$ref": "#/$defs/field"
+        },
+        "subagentCoverage": {
+          "$ref": "#/$defs/field"
+        },
+        "hookTrust": {
+          "$ref": "#/$defs/field"
+        },
+        "configScope": {
+          "$ref": "#/$defs/field"
+        },
+        "windowsShellTools": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

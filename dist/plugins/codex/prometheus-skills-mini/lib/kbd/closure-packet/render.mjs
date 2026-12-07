@@ -6,13 +6,13 @@ const list = (items, empty = 'none') => (items.length ? items.map((item) => `- $
 function scanSection(scan) {
   if (scan.status === 'no-globs') return '- no runnerOutputGlobs declared in the contract; scan not possible';
   if (scan.status === 'no-authorization') {
-    return '- no B4 authorization event recorded (boundary-authorization.json); scan not possible';
+    return '- no B4 authorization or matching runner artifacts recorded';
   }
   if (scan.status === 'none') {
     return `- none found (${scan.scanned} runner artifact(s) under ${scan.globs.join(', ')}, all modified at or after the B4 authorization at ${scan.authorizedAt})`;
   }
   return scan.artifacts
-    .map((a) => `- ${a.path} (modified ${a.mtime}, before the B4 authorization at ${scan.authorizedAt})`)
+    .map((a) => `- ${a.path} (modified ${a.mtime}, ${scan.authorizedAt ? 'before the B4 authorization at ' + scan.authorizedAt : 'no B4 authorization recorded'})`)
     .join('\n');
 }
 

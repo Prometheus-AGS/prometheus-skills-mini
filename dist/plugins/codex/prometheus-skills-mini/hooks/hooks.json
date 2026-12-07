@@ -26,6 +26,19 @@
         "matcher": "*"
       }
     ],
+    "PreToolUse": [
+      {
+        "description": "Check managed boundary execution and adopted oracle edits",
+        "hooks": [
+          {
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/hook-entry.mjs --hook pretool-vlbv-gate --harness codex",
+            "timeout": 5000,
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
     "SessionStart": [
       {
         "description": "Bounded canonical KBD session adapter",

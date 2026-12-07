@@ -106,11 +106,12 @@ test('every import-map entry resolves to a module file that exists', async () =>
   }
 });
 
-test('the manifest registers exactly the six ported hook ids, the learning hook and the VLBV hook', () => {
+test('the manifest registers the six ported hook ids, the learning hook and both VLBV hooks', () => {
   const ported = [
     'sessionstart-kbd-control',
     'sessionstart-detect-project-context',
     'sessionstart-vlbv',
+    'pretool-vlbv-gate',
     'posttool-write-position-reminder',
     'subagent-fallback-checkpoint',
     'taskcompleted-kbd-receipt',
@@ -120,7 +121,7 @@ test('the manifest registers exactly the six ported hook ids, the learning hook 
 
   const ids = hookEntries().map(({ hook }) => valueAfter(hook.args, '--hook'));
 
-  assert.equal(new Set(ids).size, 8);
+  assert.equal(new Set(ids).size, 9);
   assert.deepEqual([...new Set(ids)].sort(), [...ported].sort());
 });
 

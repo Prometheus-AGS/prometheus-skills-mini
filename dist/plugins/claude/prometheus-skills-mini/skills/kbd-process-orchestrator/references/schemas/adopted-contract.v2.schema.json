@@ -234,6 +234,33 @@
             },
             "additionalProperties": false
           },
+          "oracleFiles": {
+            "type": "object",
+            "description": "Project-relative feature and step file SHA-256 digests frozen before generation. Required for new legacy PASS observations.",
+            "required": [
+              "features",
+              "steps"
+            ],
+            "properties": {
+              "features": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "steps": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
           "negativeControl": {
             "type": "object",
             "required": [
@@ -248,7 +275,14 @@
               },
               "expectedRejection": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "description": "Anchored expression matched against the full captured control stdout, or a description when exitCode supplies the mechanical predicate."
+              },
+              "exitCode": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255,
+                "description": "Expected exit of the adopted control gate. When an anchored expectedRejection pattern is also supplied, both must match."
               },
               "commandRef": {
                 "type": "string",

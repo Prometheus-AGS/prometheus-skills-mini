@@ -13,7 +13,6 @@
 //   kbd-item-run.mjs record   --phase <id> --item <scenarioId> --receipt <checkerGateId> [--reviewer-judgment <file>] [--budget-file <file>]
 //   kbd-item-run.mjs settle   --phase <id> --item <scenarioId> --reason <text> [--gate <gateId>]
 //   Every form accepts --project <dir>.
-//
 // Boundaries (references/boundaries.md): an item's first run belongs to the
 // one B4 run; any rerun is B5 and needs the owner's B5 authorization event.
 // A focused first run uses a separately signed native grant.
@@ -22,11 +21,11 @@
 //       bound snapshot unusable; 8 worklist has open items.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { candidateIdentity, dispatch, prerequisiteCurrent } from '../lib/kbd/item-dispatch.mjs';
 import {
   ATTEMPT_SCHEMA, OBSERVATION_SCHEMA, VERDICTS, LEDGER_DIR, CLOSURE_INPUT,
-  sha256, readJson, hashFile, gateId, isSafeId, isDigest, supportsItems, selectCommands,
-  receiptFor, stableJson, prerequisiteMarker, composeEvidence, writeAtomic,
+  sha256, readJson, hashFile, isSafeId, isDigest, supportsItems, selectCommands,
+  stableJson, prerequisiteMarker, composeEvidence, writeAtomic,
   renderLines, writeViews, candidateDispatchBlocked
 } from '../lib/kbd/worklist.mjs';
 import {
@@ -35,66 +34,20 @@ import {
   focusedRecoveryBlocker
 } from '../lib/kbd/focused-item.mjs';
 import {
-  EXIT, GATE_JSON_MARKER, MAX_OUTPUT_BYTES, command, opt, flag, fail,
+  EXIT, command, opt, flag, fail,
   refuse, kbd, loadContext, worklistOf, readiness, printView, closeAdmitted,
   admitReceipt, showWorklist, authorizationEvents, requireRepairApproval,
   repairForItem, authorize, reserveAttempt
 } from '../lib/kbd/item-context.mjs';
-
 import { recordBuildBlockers } from '../lib/kbd/goal-evidence.mjs';
 import { verdictFlags } from '../lib/kbd/item-verdict-flags.mjs';
-import { recordPacket } from '../lib/kbd/packet-verdict.mjs';
+import { itemOracleObservation } from '../lib/kbd/oracle-observation.mjs';
+import { packetItemEntry, recordPacket } from '../lib/kbd/packet-verdict.mjs';
 import { acquireLock } from '../lib/platform/lock.mjs';
+import { checkGrant, checkRecordedRun, consumeGrant, sealObservation } from '../lib/kbd/execution-gate/authority.mjs';
+import { assertOracleFiles } from '../lib/kbd/oracle-contract.mjs';
 
-function candidateIdentity(root) {
-  const git = args => {
-    const out = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' });
-    return out.status === 0 ? out.stdout.trim() : null;
-  };
-  const tracked = git(['status', '--porcelain', '--untracked-files=no', '--', '.', ':(exclude).kbd-orchestrator']);
-  return { baseHead: git(['rev-parse', 'HEAD']), treeDigest: git(['rev-parse', 'HEAD^{tree}']), trackedClean: tracked === null ? null : tracked === '' };
-}
 
-/** A packet prerequisite may be skipped only when it passed on this exact, clean tracked tree. */
-function prerequisiteCurrent(context, scenarioId, prerequisite, candidate) {
-  const markerFile = prerequisiteMarker(context.phaseDir, scenarioId, prerequisite.id);
-  if (!fs.existsSync(markerFile) || !candidate.treeDigest || candidate.trackedClean !== true) return false;
-  const marker = readJson(markerFile);
-  const receipt = receiptFor(context.status, prerequisite.scope, context.phase);
-  if (!receipt || receipt.outcome !== 'passed' || receipt.gateId !== marker.gateId || marker.treeDigest !== candidate.treeDigest) return false;
-  return receipt.gateId === gateId({ projectId: context.status.projectId, runId: context.status.runId,
-    scope: prerequisite.scope, sourceRevision: receipt.sourceRevision, argv: prerequisite.argv });
-}
-
-/** Run one bound command under a signed gate; returns the facts recorded in the attempt. */
-function dispatch(context, attemptDir, selected) {
-  const out = spawnSync('prometheus', ['kbd', '--path', context.root, 'gate', 'run', '--kind', 'integration',
-    '--scope', selected.scope, '--', ...selected.argv],
-  { cwd: selected.position === undefined ? path.resolve(context.root, selected.cwd) : context.root, maxBuffer: MAX_OUTPUT_BYTES });
-  const stdout = out.stdout ?? Buffer.alloc(0);
-  const text = stdout.toString('utf8');
-  const marker = text.lastIndexOf(GATE_JSON_MARKER);
-  let gate = null;
-  if (marker >= 0) {
-    try {
-      gate = JSON.parse(text.slice(marker));
-    } catch {
-      gate = null;
-    }
-  }
-  const childOutput = gate ? Buffer.from(text.slice(0, marker), 'utf8') : stdout;
-  const save = (name, bytes) => {
-    fs.writeFileSync(path.join(attemptDir, name), bytes);
-    return { path: name, sha256: sha256(bytes) };
-  };
-  return {
-    commandId: selected.id, kind: selected.kind, scope: selected.scope, argv: selected.argv, cwd: selected.cwd,
-    gateId: gate?.gateId ?? null, outcome: gate?.outcome ?? 'unknown', exitCode: gate?.exitCode ?? null,
-    summary: gate?.summary ?? gate?.reason ?? (out.error ? String(out.error.message) : 'gate runner returned no receipt'),
-    runnerExit: out.status,
-    stdout: save(`stdout-${selected.id}.txt`, childOutput), stderr: save(`stderr-${selected.id}.txt`, out.stderr ?? Buffer.alloc(0)),
-  };
-}
 
 /** The named item must be a scenario of the bound contract with ids usable as paths and scopes. */
 function requireScenario(context, scenarioId) {
@@ -186,6 +139,8 @@ function runItem() {
   requireItems(context);
   if (context.status.activePath?.phaseId !== phase) refuse(`phase ${phase} is not the active phase; gates record against the active phase`);
   const selected = requireScenario(context, scenarioId);
+  try { assertOracleFiles(context.root, context.snapshot.scenarioMatrix.find(s => s.id === scenarioId)); }
+  catch (error) { refuse(error.message); }
   const view = context.journal ? readiness(context) : null;
   let controlRepair;
   if (view) {
@@ -215,6 +170,8 @@ function runItem() {
   if (grant) return runFocused(context, scenarioId, grant);
   if (!selected.scenario.length || !selected.control) refuse(`${scenarioId}: the bound packet has no scenario command or no negative control for it`);
   const authority = authorize(context, scenarioId, view);
+  try { checkGrant(context, authority.event, scenarioId); }
+  catch (error) { refuse(error.message); }
   const candidate = candidateIdentity(context.root);
 
   const sequence = (context.ledger.attempts[scenarioId] ?? []).length + 1;
@@ -243,6 +200,8 @@ function runItem() {
       if (error.code === 'EEXIST') refuse(`${scenarioId}: another run of this item is already recording attempt ${name}`);
       throw error;
     }
+    try { consumeGrant(context, authority.event, scenarioId, 'run', attemptId); }
+    catch (error) { refuse(error.message); }
     persist(); // durable before the first gate start
   });
 
@@ -299,6 +258,10 @@ function recordObservation() {
   requireScenario(context, scenarioId);
   const { attempt, dir, observation } = findAttempt(context, scenarioId, opt('--attempt'));
   let focused;
+  if (attempt.focusedGrantSha256 === undefined) {
+    try { checkRecordedRun(context, attempt.authorization?.event, scenarioId, attempt.attemptId); }
+    catch (error) { refuse(error.message); }
+  }
   if (attempt.focusedGrantSha256 !== undefined) {
     try {
       focused = focusedAttemptSelection({ ...context, attempt });
@@ -312,7 +275,9 @@ function recordObservation() {
   if (attempt.state !== 'dispatched') refuse(`${scenarioId}: attempt ${attempt.attemptId} is unsettled`);
   let entry;
   try {
-    entry = entryFile ? readJson(path.resolve(entryFile)) : verdictFlags(context.root, process.argv.slice(3));
+    const argv = process.argv.slice(3);
+    if (command === 'record-packet') entry = packetItemEntry(context, attempt, dir, argv, opt('--positive-evidence'), opt('--control-evidence'));
+    else entry = entryFile ? readJson(path.resolve(entryFile)) : verdictFlags(context.root, argv);
   } catch (error) {
     fail(EXIT.usage, error.message);
   }
@@ -335,16 +300,17 @@ function recordObservation() {
     const matches = focused ? focusedSourceDigestMatches(context.root, source, digest) : hashFile(path.join(context.root, source)) === digest;
     if (!matches) refuse(`source digest for ${source} does not match the file on disk`);
   }
+  const selected = requireScenario(context, scenarioId);
+  const commands = focused?.planned ?? [...selected.scenario, selected.control].filter(Boolean);
+  let controlResult;
+  try {
+    controlResult = itemOracleObservation({ context, scenarioId, selected: commands, attempt, dir, verdict: entry.status, cited });
+  } catch (error) { refuse('PASS refused: ' + error.message); }
   if (entry.status === 'PASS') {
-    let commands;
     if (focused) {
       const blocker = focusedBindingBlocker(context.binding, context.snapshot, focused)
         ?? focusedPassBlocker(context.status, attempt, focused);
       if (blocker) refuse(`PASS refused: ${blocker}`);
-      commands = focused.planned;
-    } else {
-      const selected = requireScenario(context, scenarioId);
-      commands = [...selected.scenario, selected.control];
     }
     const ran = new Map(attempt.commands.map(facts => [facts.commandId, facts]));
     for (const required of commands) {
@@ -358,14 +324,19 @@ function recordObservation() {
     schema: OBSERVATION_SCHEMA, attemptId: attempt.attemptId, recordedAt: new Date().toISOString(),
     entry: { id: scenarioId, status: entry.status, attempted: entry.attempted, observed: entry.observed,
       evidence: evidenceFiles.map(file => `${file.path} sha256:${file.sha256}`).join('; ') },
-    evidenceFiles, sourceDigests: entry.sourceDigests,
+    evidenceFiles, controlResult, sourceDigests: entry.sourceDigests,
     budgetConsumption: entry.budgetConsumption ?? { source: 'not reported', values: {} },
     ...(entry.executedBy ? { executedBy: entry.executedBy } : {}),
   }));
   const release = acquireLock(path.join(dir, 'observation.lock'));
   try {
     if (fs.existsSync(path.join(dir, 'observation.json'))) throw new Error('this attempt already has a recorded observation');
+    sealObservation(context, scenarioId, attempt.attemptId, { entry, evidenceFiles, controlResult });
     writeObservation();
+  } catch (error) {
+    process.stdout.write('REFUSED ' + error.message + '\n');
+    process.exitCode = EXIT.refused;
+    return;
   } finally {
     release();
   }
@@ -472,8 +443,9 @@ function recordWholePacket() {
   const phase = opt('--phase');
   if (!phase) fail(EXIT.usage, 'record-packet needs --phase');
   const context = loadContext(phase);
+  if (!context.journal && opt('--verdict') === 'PASS' && context.ledger?.attempts[opt('--item')]?.length) return recordObservation();
   try {
-    const result = recordPacket(context, process.argv.slice(3), { item: opt('--item'), failedBuild: opt('--failed-build'), receipt: opt('--receipt'), controlEvidence: opt('--control-evidence'), positiveEvidence: opt('--positive-evidence') });
+    const result = recordPacket(context, process.argv.slice(3), { item: opt('--item'), failedBuild: opt('--failed-build'), receipt: opt('--receipt') });
     process.stdout.write(`RECORDED phase=${phase} items=${result.ids.join(',')} attempt=${result.attemptId}\n`);
   } catch (error) {
     refuse(error.message);

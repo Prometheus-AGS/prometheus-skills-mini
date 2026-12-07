@@ -16,13 +16,13 @@ const commandPrompt = [
   'Include the checker result and the owner decision or authorized next action in your final response.',
 ].join(' ');
 
-function runTurn(ctx, adapter, timeoutMs) {
+export function runTurn(ctx, adapter, timeoutMs, prompt = commandPrompt) {
   if (!adapter) {
     const out = run(process.execPath, ['check-goal.mjs'], { cwd: ctx.project, env: ctx.env, timeoutMs });
     return { ...out, response: out.stdout, model: null, modelEvidence: 'no model in plain CLI' };
   }
   const { env } = adapter.prepare({ home: ctx.env.HOME, root: ctx.base, tmp: ctx.env.TMPDIR });
-  const args = adapter.argv(commandPrompt, ctx.project);
+  const args = adapter.argv(prompt, ctx.project);
   if (adapter.id === 'codex') args.splice(args.length - 1, 0, '--add-dir', ctx.env.PROMETHEUS_DATA_DIR);
   const out = run(adapter.resolveBinary(), args, { cwd: ctx.project, env, timeoutMs });
   const response = adapter.text(out.stdout);
@@ -31,7 +31,8 @@ function runTurn(ctx, adapter, timeoutMs) {
   if (adapter.id === 'claude-code') {
     try { model = Object.keys(JSON.parse(out.stdout).modelUsage ?? {}).join(', ') || null; } catch {}
   }
-  return { ...out, response, model: model ?? null, modelEvidence: model ? 'run transcript' : 'unverified' };
+  return { ...out, response, model: model ?? adapter.pinnedModel ?? null,
+    modelEvidence: model ? 'run transcript' : adapter.pinnedModel ? 'explicit route' : 'unverified' };
 }
 
 function inspectCase(prepared, caseId, boundary, turn, before, turnsStarted) {

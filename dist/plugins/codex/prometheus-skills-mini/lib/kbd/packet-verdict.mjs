@@ -5,6 +5,7 @@ import { mergeAccounting } from './goal-accounting.mjs';
 import { classicEntries } from './worklist.mjs';
 import { acquireLock } from '../platform/lock.mjs';
 import { atomicWrite } from '../platform/atomic-write.mjs';
+import { checkGrant, consumeGrant } from './execution-gate/authority.mjs';
 import { stableJson, readJson, hashFile, sha256, isDigest, gateId } from './item-contract.mjs';
 import { projectFile, verdictFlags } from './item-verdict-flags.mjs';
 
@@ -32,39 +33,33 @@ function readPacket(ctx, file) {
   return packet;
 }
 
-// Whole-packet contracts with narrative oracles carry no mechanical positive
-// predicate. Their signed item or enrolled checker route remains available.
-function adoptedPattern(source) {
-  if (typeof source !== 'string' || !source.startsWith('^') || !source.endsWith('$')) {
-    throw new Error('PASS needs an anchored output pattern declared in the adopted contract; use a signed item or enrolled checker receipt');
+// The whole-packet spelling can reference the item's actual recorded output files.
+export function packetItemEntry(ctx, attempt, dir, argv, positive, control) {
+  if (!positive || !control) throw new Error('PASS requires --positive-evidence and --control-evidence');
+  const original = verdictFlags(ctx.root, argv);
+  const files = new Map();
+  for (const command of attempt.commands) {
+    for (const stream of ['stdout', 'stderr']) {
+      const output = command[stream];
+      if (output?.path === stream + '-' + command.commandId + '.txt') {
+        files.set(fs.realpathSync(path.join(dir, output.path)), { name: output.path, kind: command.kind, stream });
+      }
+    }
   }
-  return new RegExp(source, 'u');
+  const reference = name => {
+    const file = files.get(projectFile(ctx.root, name));
+    if (!file) throw new Error('whole-packet evidence must cite the item runner capture: ' + name);
+    return file;
+  };
+  const good = reference(positive);
+  const bad = reference(control);
+  if (good.kind !== 'scenario' || bad.kind !== 'negativeControl' || good.stream !== 'stdout' || bad.stream !== 'stdout') {
+    throw new Error('PASS requires distinct positive and negative stdout captures from the adopted commands');
+  }
+  return { ...original, evidence: [...new Set([...original.evidence, positive, control].map(name => reference(name).name))] };
 }
 
-function matchesOutput(pattern, file) {
-  const output = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '');
-  const match = pattern.exec(output);
-  return !!match && match.index === 0 && match[0].length === output.length;
-}
-
-function checkPass(ctx, item, captures, controlFile, positiveFile) {
-  const scenario = ctx.snapshot.scenarioMatrix.find(s => s.id === item);
-  if (scenario?.oracle?.comparator !== 'output-regex' || scenario.negativeControl?.exitCode !== undefined) {
-    throw new Error('whole-packet PASS needs adopted output-regex predicates; use signed item or enrolled checker receipts for this contract');
-  }
-  const expected = adoptedPattern(scenario.oracle.observation);
-  const rejected = adoptedPattern(scenario.negativeControl.expectedRejection);
-  const positive = captures.find(f => f.originalPath === positiveFile);
-  const control = captures.find(f => f.originalPath === controlFile);
-  if (!positive || !control || positive.sha256 === control.sha256) throw new Error('PASS requires distinct positive and control outputs');
-  const good = path.join(ctx.root, positive.path);
-  const bad = path.join(ctx.root, control.path);
-  if (!matchesOutput(expected, good) || matchesOutput(expected, bad) || !matchesOutput(rejected, bad)) {
-    throw new Error('retained positive and negative outputs do not satisfy the adopted oracle and sensitivity challenge');
-  }
-}
-
-export function recordPacket(ctx, argv, { item, failedBuild, receipt, controlEvidence, positiveEvidence }) {
+export function recordPacket(ctx, argv, { item, failedBuild, receipt }) {
   if (ctx.journal || ctx.disposition.closure) throw new Error('packet recording requires an open legacy binding');
   const auth = readJson(path.join(ctx.phaseDir, 'boundary-authorization.json'));
   const b4 = auth.events.find(event => event.boundary === 'B4' && event.contractDigest === ctx.binding.contractDigest);
@@ -91,19 +86,16 @@ export function recordPacket(ctx, argv, { item, failedBuild, receipt, controlEvi
     if (!values.evidence.includes(receipt)) values.evidence.push(receipt);
   } else {
     if (!ids.includes(item)) throw new Error('record-packet requires one adopted --item');
-    if (values.status === 'PASS') {
-      if (!controlEvidence || !positiveEvidence) throw new Error('PASS requires --positive-evidence and --control-evidence');
-      for (const name of [positiveEvidence, controlEvidence]) if (!values.evidence.includes(name)) values.evidence.push(name);
-    }
+    if (values.status === 'PASS') throw new Error('PASS requires captures from an authorized item attempt or an enrolled checker receipt');
     affected = [item];
   }
   if (!affected.length || affected.some(id => !ids.includes(id))) throw new Error('build dependencies must belong to the adopted packet');
+  for (const id of affected) checkGrant(ctx, b4, id);
   const file = path.join(ctx.phaseDir, 'boundary-results.json');
   const release = acquireLock(file + '.lock');
   try {
     const packet = readPacket(ctx, file);
     const output = values.evidence.map(name => capturedOutput(ctx.root, ctx.phaseDir, name));
-    if (values.status === 'PASS') checkPass(ctx, item, output, controlEvidence, positiveEvidence);
     const evidence = output.map(f => f.path + ' sha256:' + f.sha256).join('; ');
     const attemptId = sha256(stableJson([ctx.binding.contractDigest, b4, failedBuild ?? item, buildReceipt ?? null, output]));
     const retained = new Set();
@@ -117,6 +109,10 @@ export function recordPacket(ctx, argv, { item, failedBuild, receipt, controlEvi
       }
       if (Object.hasOwn(ctx.ledger.attempts, id)) throw new Error('this scenario already uses the item ledger');
     }
+    const releaseAuthority = acquireLock(path.join(ctx.phaseDir, 'boundary-authorization.lock'));
+    const claim = sha256(stableJson({ attemptId, affected, values }));
+    try { consumeGrant(ctx, b4, affected, 'record-packet', claim, true); }
+    finally { releaseAuthority(); }
     for (const id of affected.filter(id => !retained.has(id))) {
       packet.scenarios.push({ id, attemptId, boundary: 'B4', status: values.status,
         attempted: values.attempted, observed: values.observed, sourceDigests: values.sourceDigests,

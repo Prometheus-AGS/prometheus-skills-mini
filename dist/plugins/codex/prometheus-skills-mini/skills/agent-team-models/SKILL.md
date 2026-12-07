@@ -47,6 +47,10 @@ policy and why the selected model qualifies. This is a configured policy order,
 not a security boundary: a task override may intentionally change a budget.
 Stale prices are estimates, not a guarantee of current provider charges.
 
+For VLBV assignments, set `purpose` to `implement`, `boundary-verify`, `close-out` or `review` in the role or task model policy. For a checker, supply the concrete `makerModel` from the implementation assignment. `models-select` also accepts both fields at the top of an unstaged selection request. Inspect `roleFit.separation`, sample count and evidence. The selector prefers an eligible different-family checker and uses measured role performance on the same deployment before price. An unknown family or a single eligible lineage is reported. The staged route keeps its existing authorization, deployment limits, context isolation and cost checks.
+
+Map gateway IDs to catalog models through discovery aliases. For opaque names, a catalog's `families` map can bind an ID to `{"family":"claude-opus","lineage":"claude"}`. The family registry groups related Claude and Qwen variants when checking independence. A standalone copy can load the pack registry from `PROMETHEUS_PACK_ROOT` or an operator-specified `PROMETHEUS_MODEL_PROFILES` file.
+
 Save the concrete chosen ID in the role’s `modelPolicy.model` (or task policy
 for a task-specific invocation) through a reviewed manifest/state update.
 Re-run selection when the skills or task change. Skill policies influence

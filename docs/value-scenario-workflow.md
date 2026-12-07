@@ -18,10 +18,13 @@ independently published VLBV paper cited in `value-scenario-discovery`.
 
 1. **Define** in Assess/Spec/Plan with `value-scenario-discovery`. Only
    owner-adopted cases enter `adopted-contract.json` `scenarioMatrix`.
-2. **Implement** every planned production change. No test, build, lint or probe
-   runs against unfinished code (A-9).
-3. **Author** with `author-only` after the complete production work. Result:
-   files plus "authored only; NOT_EXERCISED".
+2. **Author** from the owner-calibrated scenario IDs before generation. Freeze
+   feature and step paths and their SHA-256 values in each scenario's
+   `oracleFiles`. For a late replacement, give a separate checker the adopted
+   contract and examples in a workspace without the candidate or its diff.
+   Stage replacement paths, then adopt them through a signed amendment.
+3. **Implement** every planned production change. The frozen assertion files
+   and their expected rejection are available throughout generation.
 4. **Verify** once the complete value phase is implemented and separate authority
    names the actual boundary, candidate and effects. A task, hour, commit,
    checkpoint, reviewer request or compiler problem is not that boundary.
@@ -89,8 +92,9 @@ authority separate. Unsupported closure vocabulary stays refused.
 
 ## Limits
 
-- Instruction-only: enforcement is exactly what the host and KBD runtime provide;
-  no skill can intercept arbitrary commands or override host rules.
+- Pack-owned run and record commands check boundary authority on every harness. Trusted
+  command hooks can deny early shell calls. OpenCode uses its plugin API, and Zed accepts
+  static terminal permissions. The closure packet reports matching early runner artifacts.
 - API and CLI scenarios need no browser, Rust toolchain, shell/Python helper or
   service. Browser/video adapters and the full testing catalog are not shipped.
 - Node compatibility is not Windows qualification; untested environments are

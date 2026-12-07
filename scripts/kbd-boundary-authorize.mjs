@@ -18,11 +18,19 @@ const VALUE_FLAGS = {
   '--reason': 'reason', '--item': 'item', '--project': 'project', '--disposition-file': 'dispositionFile',
 };
 
-const options = {};
+const options = { sources: [] };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i += 1) {
+  if (argv[i] === '--upgrade-legacy') {
+    options.upgradeLegacy = true;
+    continue;
+  }
   if (argv[i] === '--describe-failure') {
     options.describeFailure = true;
+    continue;
+  }
+  if (argv[i] === '--source' && argv[i + 1]) {
+    options.sources.push(argv[++i]);
     continue;
   }
   const key = VALUE_FLAGS[argv[i]];

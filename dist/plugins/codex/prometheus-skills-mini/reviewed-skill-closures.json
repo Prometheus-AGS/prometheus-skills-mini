@@ -23,6 +23,14 @@
       "sha256": "sha256:010a03c16a48ff70a9d408a5fe5e7b3b88dfa9731a9712fdb93606ae5e64d655"
     },
     {
+      "path": "lib/distribution/canonical-bytes.mjs",
+      "sha256": "sha256:e10235bdb542a0f8628670152d1d8b8c79e9a0025caf388017b1d07aef3ed1c4"
+    },
+    {
+      "path": "lib/distribution/package-digest.mjs",
+      "sha256": "sha256:4eceda58b56730d3e43422cd8645aeb4dd7605854332a4f3838c0453a8f65415"
+    },
+    {
       "path": "lib/hooks/context.mjs",
       "sha256": "sha256:b146300cd99f3de690fb55b7da5aee401488962b89df67c97e87faa06949788f"
     },
@@ -120,7 +128,7 @@
     },
     {
       "path": "lib/kbd/boundary-authorize.mjs",
-      "sha256": "sha256:cddb43e680cde6d9885d96ff5426378442879e2980c51ef0bd7b0879d7ee215c"
+      "sha256": "sha256:aa4f5a7a7c411cf464e852015781e6ca29d625e7450db6ce31758fa638896072"
     },
     {
       "path": "lib/kbd/closure-packet/index.mjs",
@@ -148,15 +156,23 @@
     },
     {
       "path": "lib/kbd/execution-gate/authority.mjs",
-      "sha256": "sha256:61586a5ba9c61bfe642a86e3571128db5ff503d2a60e9b4ebdf81c2f4867d165"
+      "sha256": "sha256:3257c22bbd4e456ab5b12ea078d3cec1f4f2e8757a7df5d45153464e2369fd00"
     },
     {
       "path": "lib/kbd/execution-gate/commands.mjs",
-      "sha256": "sha256:dda929e6d29d23fb2b3f5b83407f661794c7a3e8871019957ad0ce5bbfc3348e"
+      "sha256": "sha256:f0feb9cf4f43bc522a2d8806c3ab98800634a7e97e6210d2d61130327fac7e1a"
     },
     {
       "path": "lib/kbd/execution-gate/decision.mjs",
       "sha256": "sha256:5e52b3e42e59a6efcb80eed6ae3f5bd6f236c3ec2d4b28fc510bf98c11d013dd"
+    },
+    {
+      "path": "lib/kbd/execution-gate/legacy.mjs",
+      "sha256": "sha256:da4942a74989970133ece4eb096fc81ba6d0f41e7575e93ef7fdd6b45880bab7"
+    },
+    {
+      "path": "lib/kbd/execution-gate/seals.mjs",
+      "sha256": "sha256:d6988068d481fb98991300ec2e59fd49d5f07880c6492950705505b28991b1d3"
     },
     {
       "path": "lib/kbd/execution-gate/state.mjs",
@@ -164,7 +180,7 @@
     },
     {
       "path": "lib/kbd/focused-item.mjs",
-      "sha256": "sha256:b530d0f1873440ccd2d00a9f078ba382e0d1f7b70f521ee9f456c638cbaa4dc6"
+      "sha256": "sha256:25a8731e7f63d57104bef25b439df15ca9d1c5df0309bf377fafafdf9cc2d434"
     },
     {
       "path": "lib/kbd/goal-accounting.mjs",
@@ -172,7 +188,7 @@
     },
     {
       "path": "lib/kbd/goal-evidence.mjs",
-      "sha256": "sha256:c5d92e3b481aad4dd69cc95793ba2a38c48c0b7ce86cd2f730c1ca013c663c94"
+      "sha256": "sha256:b7746c2f6d562e47ccb64cc77d8c954fe6749d3ae0b7d1ab96a44574a923bc09"
     },
     {
       "path": "lib/kbd/goal/check.mjs",
@@ -236,7 +252,7 @@
     },
     {
       "path": "lib/kbd/item-dispatch.mjs",
-      "sha256": "sha256:a0597d75217c2304c60e8a50f1b8164727cbac6a0cce92f6579827fbb3ba9949"
+      "sha256": "sha256:ea3963d95c8056176c47ea6d8c1cf23474afe96a8265fe80825fa8a833304235"
     },
     {
       "path": "lib/kbd/item-verdict-flags.mjs",
@@ -276,7 +292,7 @@
     },
     {
       "path": "lib/kbd/oracle-contract.mjs",
-      "sha256": "sha256:dc35123f35d2ac837a792b0ff846f85d287734574044f79c6a9a2b6405b4a3d1"
+      "sha256": "sha256:73c7eb0bf3a6edbcfe72c9a1dfb52a891b2220a2880f59392de42c1c991c0b32"
     },
     {
       "path": "lib/kbd/oracle-freeze.mjs",
@@ -284,15 +300,15 @@
     },
     {
       "path": "lib/kbd/oracle-observation.mjs",
-      "sha256": "sha256:124223b89ce1616494343cdadbcc676a50a15478e46fd427276c1c4c4104b8ae"
+      "sha256": "sha256:496682490f84f6292beed50c419dd3b2561c9bd23dd49dae95777db0dd56a00d"
     },
     {
       "path": "lib/kbd/packet-verdict.mjs",
-      "sha256": "sha256:8c0ef8f595336d048564698aefc2fa880091bc6b0a0cbded1d77f3326c02ae06"
+      "sha256": "sha256:1646e69bfa06e9440e1742159b30a56d806699cb4e6b2ab3fe7bd5440117e4f0"
     },
     {
       "path": "lib/kbd/phase-close-eval.mjs",
-      "sha256": "sha256:0c76a3fbd7abf26b54e310e6474b25676eeb7310f9aa9c64e689fffade03ac32"
+      "sha256": "sha256:6c18eb8023ad85739508073d984768b1e2f6440051612b5bfc13f30e86b8c17c"
     },
     {
       "path": "lib/kbd/phase-disposition.mjs",
@@ -368,7 +384,7 @@
     },
     {
       "path": "lib/kbd/worklist.mjs",
-      "sha256": "sha256:c75ccea9c14deb112c857eb64c8f3cad10b6e183bdb4f7c3089b96be1cff672a"
+      "sha256": "sha256:4b578569d023cd90a6e3de608f95c545b55bbd27236c04fb3a67c3656f0c5db2"
     },
     {
       "path": "lib/learning/envelope.mjs",
@@ -388,11 +404,11 @@
     },
     {
       "path": "lib/platform/harness-profiles/certification.mjs",
-      "sha256": "sha256:d65e80ef8ca3af3b4f8a8515796b3816a543312bd4579672adebb41842df1033"
+      "sha256": "sha256:1d0f8bd9a6627adf97779fb61abf2df7464a376dfe635e589e44d7d62eed7151"
     },
     {
       "path": "lib/platform/harness-profiles/inspect.mjs",
-      "sha256": "sha256:d81c13d58864d55bde90c4d5a6138575e05468409ce495b1b2fd65e99e4e296c"
+      "sha256": "sha256:06986f4895513d1309020b780d15f70d30b9554f9414895947d387990a3b50b5"
     },
     {
       "path": "lib/platform/harness-profiles/matrix-evidence.mjs",
@@ -480,7 +496,7 @@
     },
     {
       "path": "scripts/kbd-boundary-authorize.mjs",
-      "sha256": "sha256:850ad8449ef44fa7d65c7299994ca08a19414a44b276e45dd842bee90cedd8f1"
+      "sha256": "sha256:b50055993f8c641dcf559298f0dd987050b4a9c59a3e2168c8c4dd767c12c163"
     },
     {
       "path": "scripts/kbd-child-exit.mjs",
@@ -504,7 +520,7 @@
     },
     {
       "path": "scripts/kbd-item-run.mjs",
-      "sha256": "sha256:7bba7e9ee87c77bd6e6ee482173e0389c36427a42b47d7c1e0f7117cb93542ff"
+      "sha256": "sha256:94b66f28e06556abc58572255ddd0da15dad44dea6b6e3b68145141175e92183"
     },
     {
       "path": "scripts/kbd-memory-recall.mjs",
@@ -2368,7 +2384,7 @@
     },
     {
       "path": "skills/kbd-process-orchestrator/references/boundaries.md",
-      "sha256": "sha256:ced2d24ec6cfb62cab02186cb3a76558154541a83f77b820d4d13bd66ad18726"
+      "sha256": "sha256:254f5962560f11f47ad6b5825b3c43539d0fd3a6a09ac99b5a5fe1820542dab7"
     },
     {
       "path": "skills/kbd-process-orchestrator/references/hooks.md",
@@ -3076,7 +3092,7 @@
     },
     {
       "path": "skills/value-scenario-verify/SKILL.md",
-      "sha256": "sha256:98aa7e827b9937035117ce8b389d5e90d821640b0066636495d132f420fd0e14"
+      "sha256": "sha256:cd4a80e74a357799b6a541e207c8067344126479b787825e22d80b57bde99474"
     },
     {
       "path": "skills/variant/LICENSE",
@@ -3710,6 +3726,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -3744,6 +3762,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -3857,7 +3877,7 @@
           "skills/adversarial-review/references/model-configuration.md",
           "skills/adversarial-review/references/output-contract.md"
         ],
-        "digest": "sha256:0c345aead43973ecce9a326418b6ed079d5aa8db83babd226486084a991f9abc"
+        "digest": "sha256:ea618abe4cc8665db555486d691d253efac5cac776ef23f73a801151b8c68bff"
       }
     },
     {
@@ -3882,6 +3902,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -3916,6 +3938,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -4179,7 +4203,7 @@
           "skills/agent-team-creator/vendor/js-yaml.LICENSE",
           "skills/agent-team-creator/vendor/js-yaml.mjs"
         ],
-        "digest": "sha256:76b8d8cacb49ebefb24ffeeb9ece3bd9e1e3f88dfcb9b5d2eda7afad3acb29bc"
+        "digest": "sha256:cdda7ab9fb9e1e644f4f9814706ca594bcdec395bd5b6bf069d955cc61381571"
       }
     },
     {
@@ -4204,6 +4228,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -4238,6 +4264,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -4343,7 +4371,7 @@
           "skills/agent-team-handoff/SKILL.md",
           "skills/agent-team-handoff/agents/openai.yaml"
         ],
-        "digest": "sha256:dd9ee2d8afae762d560a6c8d1593a2bb1496a4b00cf5bdd65e042626ef083c49"
+        "digest": "sha256:2eb9e54edae5039e189350170564a0bed8af2e7a93befb6acf5eb5c226b11eb5"
       }
     },
     {
@@ -4368,6 +4396,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -4402,6 +4432,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -4507,7 +4539,7 @@
           "skills/agent-team-manage/SKILL.md",
           "skills/agent-team-manage/agents/openai.yaml"
         ],
-        "digest": "sha256:3f7bb3c535612e2e65cec9933f4eff168752cbb0dd38c1d0909b346bcfa93b5a"
+        "digest": "sha256:5dc1a9e28753f5c240ba37f549d60de419bd98e4fac80aff428cd505639d1ea7"
       }
     },
     {
@@ -4532,6 +4564,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -4566,6 +4600,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -4671,7 +4707,7 @@
           "skills/agent-team-models/SKILL.md",
           "skills/agent-team-models/agents/openai.yaml"
         ],
-        "digest": "sha256:68b0a6bda301f7d7b1b186441ffaaca17fa63ac95eaab242e659b090917d3665"
+        "digest": "sha256:5ed2df653da0c5f7dfe388f12b21924e257c8ead9b488cf68d1f0afb8ca564be"
       }
     },
     {
@@ -4696,6 +4732,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -4730,6 +4768,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -4847,7 +4887,7 @@
           "skills/android-compose-adaptive/references/android/develop/ui/compose/tooling/debug.md",
           "skills/android-compose-adaptive/references/android/guide/navigation/navigation-3/recipes/material-listdetail.md"
         ],
-        "digest": "sha256:9cc2e11f008429f1244c899c129b03004070291efba7eb7135f9c66a367ab69c"
+        "digest": "sha256:acac12050751c37fe4e40550d409415d8636a8d509c030ad7409d1057cf25e92"
       }
     },
     {
@@ -4872,6 +4912,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -4906,6 +4948,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5012,7 +5056,7 @@
           "skills/android-edge-to-edge/PROVENANCE.md",
           "skills/android-edge-to-edge/SKILL.md"
         ],
-        "digest": "sha256:67d0e6cc4bd01929d19bdfe627addf6834f02782510d23b2933c605cb2531b10"
+        "digest": "sha256:94c7e08762c41063e3534b9a765c08f02945bec686149fc09feecbac141bd599"
       }
     },
     {
@@ -5037,6 +5081,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5071,6 +5117,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5175,7 +5223,7 @@
           "scripts/record-progress.mjs",
           "skills/artifact-refiner/SKILL.md"
         ],
-        "digest": "sha256:b756652ade0f0a1142778cf9625a0d822dae631ae05c46d4a52c3d0c54401a92"
+        "digest": "sha256:f42cb29b4d5bbdaa5adfcdd805831dacf1951c163a02928205db429649b78482"
       }
     },
     {
@@ -5200,6 +5248,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5234,6 +5284,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5339,7 +5391,7 @@
           "skills/bdd-cucumber-js/SKILL.md",
           "skills/bdd-cucumber-js/references/author-only.md"
         ],
-        "digest": "sha256:3721d104dcd3f66a2644ee323c9cea0f187d50fe12e23b9e9328fcfab423b137"
+        "digest": "sha256:33caf0d049ffc497f5294961ca771b32cd0cbc7e08aa2a1703a748d495e9d06d"
       }
     },
     {
@@ -5364,6 +5416,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5398,6 +5452,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5511,7 +5567,7 @@
           "skills/better-accessibility/screen-readers.md",
           "skills/better-accessibility/semantics-and-aria.md"
         ],
-        "digest": "sha256:b7d5a415f819cede33fc88966db2f0122a60b9c53f5a03f6cea7bc024647db57"
+        "digest": "sha256:fc5f82657c9adfbee19564ded7620529c7110c44d9023000cc1776d44b7879b6"
       }
     },
     {
@@ -5536,6 +5592,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5570,6 +5628,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5683,7 +5743,7 @@
           "skills/better-colors/palette-structure.md",
           "skills/better-colors/token-naming.md"
         ],
-        "digest": "sha256:4f13057b6297c369ab842c652d72e02d613207236b507852ecfab0e3672fa182"
+        "digest": "sha256:08506d61c3d4b782286ee7e1d7ba5bda90a5ab0d9c7b79697087b0c87253a273"
       }
     },
     {
@@ -5708,6 +5768,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5742,6 +5804,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -5850,7 +5914,7 @@
           "skills/better-interface/agents/openai.yaml",
           "skills/better-interface/review-format.md"
         ],
-        "digest": "sha256:2bff1046953fdcbcc95fe3539db68033b24b3ac1973790026e1d6be59e7ce706"
+        "digest": "sha256:930e9761ea697cdb703604f7f36d20b620425c49651921f3c1d7a458fe1edc31"
       }
     },
     {
@@ -5875,6 +5939,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -5909,6 +5975,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6018,7 +6086,7 @@
           "skills/better-layout/grouping-and-alignment.md",
           "skills/better-layout/spacing-and-adaptivity.md"
         ],
-        "digest": "sha256:918f9eb41de298f70a869d70502b077152884251a96b370c5980bf2524270676"
+        "digest": "sha256:996e258d2f1bf0e1c47d7ae14da992e2c61b0d38d8b8706236c74b6c9dfde105"
       }
     },
     {
@@ -6043,6 +6111,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6077,6 +6147,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6190,7 +6262,7 @@
           "skills/better-typography/variable-fonts-and-opentype.md",
           "skills/better-typography/wrapping-and-punctuation.md"
         ],
-        "digest": "sha256:766cd2afbb21daf607a131fe05f26a440425457a0d71f2d4deee59e1cbcc935b"
+        "digest": "sha256:81d8252d1119a4e8043b93bb8d3836fd0d55239509656a04c7bce35b3a91a20c"
       }
     },
     {
@@ -6215,6 +6287,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6249,6 +6323,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6362,7 +6438,7 @@
           "skills/better-ui/performance.md",
           "skills/better-ui/surfaces.md"
         ],
-        "digest": "sha256:302585ba8ab94e49814cf4e9f603474b2b8d6e85ff8495bb4c3853cf098e9f39"
+        "digest": "sha256:3bb1596cfbf15c98337f4224124bd07ecbd58eb4f45b191ef3465ff41986180d"
       }
     },
     {
@@ -6387,6 +6463,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6421,6 +6499,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6528,7 +6608,7 @@
           "skills/better-writing/SKILL.md",
           "skills/better-writing/agents/openai.yaml"
         ],
-        "digest": "sha256:d2f11d95a99e1a4cd87e7dc8e9ae8a8b7732cd96837c3a429da8a5137331a24e"
+        "digest": "sha256:a02b831befe4b33daf3f6cc55e665330b231852ac9f1af799cb2ba0800521024"
       }
     },
     {
@@ -6553,6 +6633,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6587,6 +6669,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6695,7 +6779,7 @@
           "skills/break/agents/openai.yaml",
           "skills/break/scenarios.md"
         ],
-        "digest": "sha256:6c0917061b84b13cd46c0f27ec2d73363619b8a5f8505f7167dd8acc43720378"
+        "digest": "sha256:9e8909e9a10cafbc802657e44f8780d8cd6e4bb1ac66a80f175f71793816af59"
       }
     },
     {
@@ -6720,6 +6804,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6754,6 +6840,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -6858,7 +6946,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-pdf/SKILL.md"
         ],
-        "digest": "sha256:80fe0cb9fb6857e86c66acb8045fc210021082fdc7f3125a4d389a26df621e2b"
+        "digest": "sha256:56bc342beb401de28564e7acec45eb0e86ea4503a2f46564d4371532eb2acd8b"
       }
     },
     {
@@ -6883,6 +6971,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -6917,6 +7007,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7021,7 +7113,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-htmx-react/SKILL.md"
         ],
-        "digest": "sha256:c28f10e3db986a415e225940b9f3e643b208f1c650303ad643bbabf9963ae52a"
+        "digest": "sha256:c614a0ccc1311d272391fb57d7b37bc56b028dde93d848c50f7d648aab7e03a8"
       }
     },
     {
@@ -7046,6 +7138,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7080,6 +7174,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7184,7 +7280,7 @@
           "scripts/record-progress.mjs",
           "skills/convert-md-to-htmx/SKILL.md"
         ],
-        "digest": "sha256:6726ec42e890e5472bfa6121d0dd2f3e9f5b602d6296c6862405cd6d5045dec4"
+        "digest": "sha256:d27598054aa59027689b99ffa5879919d64dc8a3cd87ca78c93025a30af8f82f"
       }
     },
     {
@@ -7209,6 +7305,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7243,6 +7341,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7411,7 +7511,7 @@
           "skills/delivery-cadence/scripts/publication-receipt.mjs",
           "skills/delivery-cadence/scripts/sync-mini.mjs"
         ],
-        "digest": "sha256:0227ac19f181d0331f6b4d7676217492e71474220f2246721d5017187d69b7ce"
+        "digest": "sha256:12a94756c133972937e34e413223f0819a97ad57896acca268e0093e585cce97"
       }
     },
     {
@@ -7436,6 +7536,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7470,6 +7572,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7574,7 +7678,7 @@
           "scripts/record-progress.mjs",
           "skills/design-svg-logo/SKILL.md"
         ],
-        "digest": "sha256:93484bff64ce12743cba8a280501e2440a119d52aa917325caa090eafaad27b6"
+        "digest": "sha256:486d389daa9e47e79d844ab88d8a2fd68ea47282e0df73584d6d8d36e4b1d174"
       }
     },
     {
@@ -7599,6 +7703,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7633,6 +7739,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7739,7 +7847,7 @@
           "skills/design-taste-frontend-v1/PROVENANCE.md",
           "skills/design-taste-frontend-v1/SKILL.md"
         ],
-        "digest": "sha256:68c4509ea1791eadf63ae4fe2abc69c478b9d79954b53ce913797d1dfcc0ca6a"
+        "digest": "sha256:4417588a64388aa668c0de1212e793d5104a717904fbf428d56da1c55b2cd26b"
       }
     },
     {
@@ -7764,6 +7872,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7798,6 +7908,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -7904,7 +8016,7 @@
           "skills/design-taste-frontend/PROVENANCE.md",
           "skills/design-taste-frontend/SKILL.md"
         ],
-        "digest": "sha256:961bd550a6d950a327466756b806863ff7c9d1850d1370410b813a584d390968"
+        "digest": "sha256:b248231bab29523b5b1b0022f7adc3074d159f6abcf2bee7d62f3dc84c289e13"
       }
     },
     {
@@ -7929,6 +8041,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -7963,6 +8077,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8067,7 +8183,7 @@
           "scripts/record-progress.mjs",
           "skills/doctor/SKILL.md"
         ],
-        "digest": "sha256:3c73ec7e5c0e0aa93ffe151f45157594bef6638039978820b78e9e8e6e3f5a6c"
+        "digest": "sha256:a111b7278b2b1dd0c252104a26b8f9caa9a57b67ee11407cd0eb29f952e57a41"
       }
     },
     {
@@ -8092,6 +8208,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8126,6 +8244,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8237,7 +8357,7 @@
           "skills/explain-interface/no-browser.md",
           "skills/explain-interface/read-the-system.md"
         ],
-        "digest": "sha256:4e46ccc3188056596e6e829f2e78799c4810c05384baea5f38af3c135b5dc51b"
+        "digest": "sha256:86e7ce3373b5d2588ee3dc2084fbfb60a56e7e88eb5366a158ba7f1c85b0e53f"
       }
     },
     {
@@ -8262,6 +8382,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8296,6 +8418,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8405,7 +8529,7 @@
           "skills/expo-animation/SKILL.md",
           "skills/expo-animation/agents/openai.yaml"
         ],
-        "digest": "sha256:dce0ced887074776b440ed02cee8172e408a2502f388e5780d086a1102a84090"
+        "digest": "sha256:36b8d734570d153de38968a4a0ab0bbacf6ab46327aa85f7a4d04a5925c760e9"
       }
     },
     {
@@ -8430,6 +8554,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8464,6 +8590,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8573,7 +8701,7 @@
           "skills/expo-design-system/references/audit.md",
           "skills/expo-design-system/references/native-slop.md"
         ],
-        "digest": "sha256:b509c985aa2914a00757300b5c8100b945e4ffad294fc3b07933abb5efc7bdfd"
+        "digest": "sha256:027d1583d065d704535b2c1b240bb63b261416e2ae64650b1029b782122c9e2f"
       }
     },
     {
@@ -8598,6 +8726,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8632,6 +8762,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8746,7 +8878,7 @@
           "skills/expo-native-ui/references/visual-effects.md",
           "skills/expo-native-ui/references/webgpu-three.md"
         ],
-        "digest": "sha256:58c383b82791d3e7cd2f01b2106614bba2779203fb5246be78853e0cb066cd68"
+        "digest": "sha256:803ad30ab75d2f612447e37e27695ae4806642692946f86cec743ec447663d5f"
       }
     },
     {
@@ -8771,6 +8903,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8805,6 +8939,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -8918,7 +9054,7 @@
           "skills/expo-router/references/toolbar-and-headers.md",
           "skills/expo-router/references/zoom-transitions.md"
         ],
-        "digest": "sha256:79a65303446ea5e90d5d8c19d8da820b205674998ffeefb4d26bf9f6be5aa863"
+        "digest": "sha256:9f499565f6d35d025344c1b1d7ee1c85babf342ceead15f24be3cc198868beef"
       }
     },
     {
@@ -8943,6 +9079,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -8977,6 +9115,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9089,7 +9229,7 @@
           "skills/expo-ui/references/universal.md",
           "skills/expo-ui/scripts/list-components.mjs"
         ],
-        "digest": "sha256:ca38fdd150c82a2cc45d6c54da3e6ef77a198408c750d385f74d34332b910961"
+        "digest": "sha256:c3ebf605dbc074abdb342aa9e0453ac41fbcd5b70ff46beaa1e19f23718a0c17"
       }
     },
     {
@@ -9114,6 +9254,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9148,6 +9290,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9254,7 +9398,7 @@
           "skills/flutter-build-responsive-layout/PROVENANCE.md",
           "skills/flutter-build-responsive-layout/SKILL.md"
         ],
-        "digest": "sha256:4372230671e17c588a1a917444448e5ad2a1def1367fdcc8550b0efabb1f212b"
+        "digest": "sha256:60af1f0c3cae47148a43dc43fc100bd85acc12824226b7b4ad6c0bcb9f811d66"
       }
     },
     {
@@ -9279,6 +9423,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9313,6 +9459,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9419,7 +9567,7 @@
           "skills/flutter-fix-layout-issues/PROVENANCE.md",
           "skills/flutter-fix-layout-issues/SKILL.md"
         ],
-        "digest": "sha256:a8307a4380b3a56c15affdc1006eaf689136c76975b6b1b8d75c6c762387ba00"
+        "digest": "sha256:6f475075d7c93de021a10ed954a3260af1fdca24be837b71f94dea56edd87cce"
       }
     },
     {
@@ -9444,6 +9592,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9478,6 +9628,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9584,7 +9736,7 @@
           "skills/flutter-setup-declarative-routing/PROVENANCE.md",
           "skills/flutter-setup-declarative-routing/SKILL.md"
         ],
-        "digest": "sha256:28eabef8e8fcd70bab6de716815aa4483062a1a933261796234a2595e0a3bab5"
+        "digest": "sha256:205da0e116d5b2b0275af4ea8762624cb5b636d47b69e77023a544db9e9ea0c0"
       }
     },
     {
@@ -9609,6 +9761,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9643,6 +9797,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9749,7 +9905,7 @@
           "skills/flutter-setup-localization/PROVENANCE.md",
           "skills/flutter-setup-localization/SKILL.md"
         ],
-        "digest": "sha256:93195ec78e56d060978734f6c67f01e99cf35ee516fa7dc9dc1c3fa5b79588d0"
+        "digest": "sha256:1a04ae9fc0facd07045095bc382b513e9c991ce317f02bd50af787bd69b98598"
       }
     },
     {
@@ -9774,6 +9930,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9808,6 +9966,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -9914,7 +10074,7 @@
           "skills/full-output-enforcement/PROVENANCE.md",
           "skills/full-output-enforcement/SKILL.md"
         ],
-        "digest": "sha256:05a42ee1aafd861beccdcd8f9c09141b8d3e270681c4d002f8206499550008d6"
+        "digest": "sha256:640786649fb81a8b356d27b2facfdc51559f5c656be95307b6d7d42e9c7a96da"
       }
     },
     {
@@ -9939,6 +10099,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -9973,6 +10135,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10079,7 +10243,7 @@
           "skills/gpt-taste/PROVENANCE.md",
           "skills/gpt-taste/SKILL.md"
         ],
-        "digest": "sha256:22d9be75292d2df2eca145fa5e7c1fcb6a1b31119f5eb411bc8423f23de0e3f9"
+        "digest": "sha256:225b07934dfc8b3adc55cefd5647b4d27ee135c682d62e0c3a82fcfb0d7e14ee"
       }
     },
     {
@@ -10104,6 +10268,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10138,6 +10304,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10244,7 +10412,7 @@
           "skills/high-end-visual-design/PROVENANCE.md",
           "skills/high-end-visual-design/SKILL.md"
         ],
-        "digest": "sha256:bd33c7dc5238e8101915c9373e72988063a9011d5e049ba3ba6d388c71afe84a"
+        "digest": "sha256:b6deca150a458a892d422e08f7aec2dec43f6e64aa9bb4f1f633d58068ea208e"
       }
     },
     {
@@ -10269,6 +10437,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10303,6 +10473,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10408,7 +10580,7 @@
           "skills/ideation-mindmap/SKILL.md",
           "skills/ideation-mindmap/references/harness-delivery.md"
         ],
-        "digest": "sha256:ee20224d6c6740090a94285e70623b984e20e013769b7e2e770d1ba28c988861"
+        "digest": "sha256:091c8b2d9dbd8ef2c9332abf3a53f80dba834b4f260bc5e4c07ee5c92151d509"
       }
     },
     {
@@ -10433,6 +10605,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10467,6 +10641,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10573,7 +10749,7 @@
           "skills/industrial-brutalist-ui/PROVENANCE.md",
           "skills/industrial-brutalist-ui/SKILL.md"
         ],
-        "digest": "sha256:5678db26760c948eb78a843936fe1987167402c7cbd9d292a759bfe1f2c0f191"
+        "digest": "sha256:3705f139c67b4b621134ecde7fcfa9b238aa061ddb714bf9e33a06e32bd364c3"
       }
     },
     {
@@ -10598,6 +10774,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10632,6 +10810,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10741,7 +10921,7 @@
           "skills/interface-review/removed-signals.md",
           "skills/interface-review/scope-resolution.md"
         ],
-        "digest": "sha256:c86f58b337c2be88d6f9de4ed233b532e21e33856378e1d9e65b07cf29730adb"
+        "digest": "sha256:fea723beaf9cbb155dbb918eea800d6fb88372f193cc42b39bb3d483c1d4ab91"
       }
     },
     {
@@ -10766,6 +10946,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10800,6 +10982,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -10904,7 +11088,7 @@
           "scripts/record-progress.mjs",
           "skills/karpathy-progress-memory/SKILL.md"
         ],
-        "digest": "sha256:afa238291b09d12a0b4de1aceafa03109cc221663e8fb7584979692575b833e0"
+        "digest": "sha256:e45c7a58a50d3448e46f50151aa7797d41702ed59ab3a78c2a5db321c5ffada8"
       }
     },
     {
@@ -10929,6 +11113,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -10963,6 +11149,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11067,7 +11255,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-analyze/SKILL.md"
         ],
-        "digest": "sha256:1265fc753bf18657bc4fd35dbbffa678e317188a9d4880d900ff5d8cd03ca915"
+        "digest": "sha256:189d86438b0f8bd294815b917fa16476eea7662eadf6f70a9353ecd207f3cccd"
       }
     },
     {
@@ -11092,6 +11280,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11126,6 +11316,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11230,7 +11422,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-apply/SKILL.md"
         ],
-        "digest": "sha256:603fb848233310b5b13b9410660ad4e0005683023b6f79c0057f5c58f726fba2"
+        "digest": "sha256:786c121cd1445ba6df078590884636d37892329e86034f4d3305d73688218045"
       }
     },
     {
@@ -11255,6 +11447,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11289,6 +11483,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11393,7 +11589,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-assess/SKILL.md"
         ],
-        "digest": "sha256:aa91b2e1c721a8b997fed439ded558a4ccf23b48e75e6b8cc0fb43ce604757b8"
+        "digest": "sha256:1938c24b857ea38dba78d90dfd4f2d58e5ec2ed935362c8361906e3004d39470"
       }
     },
     {
@@ -11418,6 +11614,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11452,6 +11650,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11556,7 +11756,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-audit/SKILL.md"
         ],
-        "digest": "sha256:a41c2e5008a9ace0ebb2946df9d2cf38a1da476c4870b81dd8b268523ac80b1d"
+        "digest": "sha256:6d1131fdfb5950beb77905a1718907118dec50d55d31feb2c9e5100b441a1b05"
       }
     },
     {
@@ -11581,6 +11781,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11615,6 +11817,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11719,7 +11923,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-bottleneck-detector/SKILL.md"
         ],
-        "digest": "sha256:7360746fbfb3f64e7271a9b35d6da9bef30bab4b32f837ff638219ee47dc02f7"
+        "digest": "sha256:85a9184564349f99958d9460112068cf1fe2a34f37e6e3820ba270eb7b04bcb7"
       }
     },
     {
@@ -11744,6 +11948,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11778,6 +11984,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -11882,7 +12090,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-cancel/SKILL.md"
         ],
-        "digest": "sha256:6b52a74c578218ffd23ed55b52baa5e197d2a52b83c4a32e5d9f39c3d9407413"
+        "digest": "sha256:e3a4c565495cc2f5450e7811bcad6f08b8d9c6880887dea95f4c5f3ee10d9801"
       }
     },
     {
@@ -11907,6 +12115,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -11941,6 +12151,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12045,7 +12257,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-child-exit/SKILL.md"
         ],
-        "digest": "sha256:f44a169288070eae62c21aa4e3eaa8829d6052d4205adcfd3d86c819ac6316ad"
+        "digest": "sha256:89a4557b923a321feef3c410ad0e7f8749f8188de66a3aaf8e95a5d09974bd59"
       }
     },
     {
@@ -12070,6 +12282,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12104,6 +12318,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12210,7 +12426,7 @@
           "skills/kbd-evolve/references/criteria.md",
           "skills/kbd-evolve/references/landscape-research.md"
         ],
-        "digest": "sha256:4a6571ea1d278649bebba95f15326b63ff9c6c3b844d426f18f83e25da3009ac"
+        "digest": "sha256:1b78077964684b7e2f95b24aee9dcebed07ea3aa03c295c9f2954eb9428863bb"
       }
     },
     {
@@ -12235,6 +12451,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12269,6 +12487,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12373,7 +12593,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-execute/SKILL.md"
         ],
-        "digest": "sha256:c1c51d2e81670bbf5d589553e1afa5fd290b5363c2812023e5b20c119bafad16"
+        "digest": "sha256:308faa551de3441749f29fdb601d63c921fd34a5310c856a9d9a0ee7c2ae82c2"
       }
     },
     {
@@ -12398,6 +12618,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12432,6 +12654,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12536,7 +12760,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal-check/SKILL.md"
         ],
-        "digest": "sha256:a4b13b53fe9f3ee014d0b1ad8973c8d5b596c7a1eccaf9d3b895d00c8751edd8"
+        "digest": "sha256:3846396fab814842e4a7fe25ff8f398f57f81e18abad3829dbe03975febe1558"
       }
     },
     {
@@ -12561,6 +12785,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12595,6 +12821,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12699,7 +12927,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-goal/SKILL.md"
         ],
-        "digest": "sha256:e560ab7e1f33adc2f3ef77dc8b86133bfabf698baca32f2ccc6bf513013a367a"
+        "digest": "sha256:bd2bdf12969af38906979d4f522eeccc9ae8b38122a20236adc5d7a35d87e345"
       }
     },
     {
@@ -12724,6 +12952,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12758,6 +12988,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -12862,7 +13094,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-handoff/SKILL.md"
         ],
-        "digest": "sha256:710b1fba5b244504724ec8e9a5574d11d4a8b42fe7f900c65c575e8af6c1d40a"
+        "digest": "sha256:5e0f443a85fbd78a38cb68fdeba4a019984e9ac55e4a7b15d5a0c5fbf1c44a25"
       }
     },
     {
@@ -12887,6 +13119,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -12921,6 +13155,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13030,7 +13266,7 @@
           "skills/kbd-init/references/workspace-context.md",
           "skills/kbd-init/scripts/kbd-init-validate.mjs"
         ],
-        "digest": "sha256:b65200f9e2bc2ea159654960b320020ab697781baf294f93589248393d8fc211"
+        "digest": "sha256:f9984f63efcc9481d7b303ab2deecb35e896f885dd3c99cc3ecb705ca0e00218"
       }
     },
     {
@@ -13055,6 +13291,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13089,6 +13327,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13197,7 +13437,7 @@
           "skills/kbd-inject-agent-rules/references/template-agent-rules.md",
           "skills/kbd-inject-agent-rules/references/template-uiux-routing.md"
         ],
-        "digest": "sha256:48935723a2eb5c1df33b54b1eb9886adbdaa6a9cd5480890e3c99bbac63bc064"
+        "digest": "sha256:257373d7d4fa2cbe376fdc0b79fd2cdff34298bdb4782114849c5243fd384470"
       }
     },
     {
@@ -13222,6 +13462,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13256,6 +13498,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13360,7 +13604,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-loop/SKILL.md"
         ],
-        "digest": "sha256:408fa27b317bf7c913e5bcf4632e28ae69e436891c9e0a4011ade332b88e8425"
+        "digest": "sha256:3875d161f333707cd06074f98b5e41a60e0eeb7a2ef07921e593309a6d90ba8a"
       }
     },
     {
@@ -13385,6 +13629,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13419,6 +13665,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13523,7 +13771,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-memory-recall/SKILL.md"
         ],
-        "digest": "sha256:fca6e79442f1abd2526b6ef711a0e6f87754724add45c5224bca988adbcd41bd"
+        "digest": "sha256:ff4972688a389bdb59acdacad0e2dc6cf7007bb6c59535ed7c875f12c97c1964"
       }
     },
     {
@@ -13548,6 +13796,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13582,6 +13832,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13686,7 +13938,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-child/SKILL.md"
         ],
-        "digest": "sha256:30246f337651d4c0ba6731c840689cad0cc0089e715efab15f6b2a75a03d0e77"
+        "digest": "sha256:dc19e898333aa603d85d30e936dd50ed824d7c2c7f2ce79f1c37a9e9ae4cd50f"
       }
     },
     {
@@ -13711,6 +13963,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13745,6 +13999,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -13849,7 +14105,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-new-phase/SKILL.md"
         ],
-        "digest": "sha256:61526d9858da25ade69226ba54e8c0565a71eb57f087681cb047c3c912e67331"
+        "digest": "sha256:fbf9c78840919cbe3ababbe63b187ac9eb03f4d316d7ab5c11ababd4699b0fde"
       }
     },
     {
@@ -13874,6 +14130,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -13908,6 +14166,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14012,7 +14272,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-child/SKILL.md"
         ],
-        "digest": "sha256:54ddce0d177ad68736010c8b94fd589d64edbcae0570fa77da338b19b26b296b"
+        "digest": "sha256:134f806999c60cfa65b4ba4c1de79154ab235335a635f77ebb03309e27883a96"
       }
     },
     {
@@ -14037,6 +14297,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14071,6 +14333,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14175,7 +14439,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-next-phase/SKILL.md"
         ],
-        "digest": "sha256:47ce1be5be0ee0a2a38396187f94cbd775ecba3410f49fa0f68b350344825b0a"
+        "digest": "sha256:f8dd478bb71a31776cb17c8fbca465360c6b09d6b48f29bb7e552b4f1601adb5"
       }
     },
     {
@@ -14200,6 +14464,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14234,6 +14500,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14338,7 +14606,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-pause/SKILL.md"
         ],
-        "digest": "sha256:52f82285cb862d8abed45c3e7a36fd69b761babccc51e7f402212fb0d36d5699"
+        "digest": "sha256:02810ccb9a00e30770db924efee1c0c8b4cc29c3855d2dccfdd842184b2e6d83"
       }
     },
     {
@@ -14363,6 +14631,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14397,6 +14667,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14502,7 +14774,7 @@
           "skills/kbd-plan/SKILL.md",
           "skills/kbd-plan/references/task-model-selection.md"
         ],
-        "digest": "sha256:9d593574a5ebcbd1936a2f405e30c8bb2efc3cfe82f20d8d509b7f2ff73fec05"
+        "digest": "sha256:526681fc9721751563f6e45838aad8d6002cb0ea009175db277a5d42be0c66a3"
       }
     },
     {
@@ -14527,6 +14799,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14561,6 +14835,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14676,7 +14952,7 @@
           "skills/kbd-process-orchestrator/references/templates/acceptance.template.md",
           "skills/kbd-process-orchestrator/references/templates/adopted-contract.template.md"
         ],
-        "digest": "sha256:0434201e01c77aa416678f40c2f10a5802bf65ce85dee270ca55667f470bfc36"
+        "digest": "sha256:2e0757fce4b98f63398d98cf8179eecce8cf599618b8574f7483f38b0c76bff6"
       }
     },
     {
@@ -14701,6 +14977,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14735,6 +15013,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -14839,7 +15119,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-reflect/SKILL.md"
         ],
-        "digest": "sha256:21aa9627a6805c0c637261eabafa92dbaa226ff78f5a5875e5a3e734f393b943"
+        "digest": "sha256:dc3f434d97a321cd43012a98e6dfe24699959ed697aa3ab166a2c905633fc5d2"
       }
     },
     {
@@ -14864,6 +15144,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -14898,6 +15180,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15002,7 +15286,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-resume/SKILL.md"
         ],
-        "digest": "sha256:68d3440b1af62d2e494b56f6b74abb19030af8204ac08a554a41106ca853ede4"
+        "digest": "sha256:0125553f3784fd4ae5118fe298d57d52e3248fea73e2329baceb8e15265748ae"
       }
     },
     {
@@ -15027,6 +15311,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15061,6 +15347,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15165,7 +15453,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-spec/SKILL.md"
         ],
-        "digest": "sha256:1d1e63b002b1c599f635ab43e0c053e4bc53ae8b7036fe58c6dbbe1243dfd51c"
+        "digest": "sha256:2edfc2dca91288aca6011efc4649caf81424c162580562fd6a44e455bdf2b100"
       }
     },
     {
@@ -15190,6 +15478,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15224,6 +15514,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15328,7 +15620,7 @@
           "scripts/record-progress.mjs",
           "skills/kbd-status/SKILL.md"
         ],
-        "digest": "sha256:5d8f5ffca5a158410e39b2c900fa02450d2eddc8105f6d5d80d53a5b0006d879"
+        "digest": "sha256:965fb20351709ced2d3e6d84e686408db1b5eb9e5d7225f08cdb92b6e82586ac"
       }
     },
     {
@@ -15353,6 +15645,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15387,6 +15681,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15493,7 +15789,7 @@
           "skills/minimalist-ui/PROVENANCE.md",
           "skills/minimalist-ui/SKILL.md"
         ],
-        "digest": "sha256:b500b337d4669a8b359e55cf1febdc8a195682448c8625fef46612a3237f6b8c"
+        "digest": "sha256:ea520b2b012a87be23636bc0b46b55a612d29c8ac91ed9fdd55e481b22e5fdbf"
       }
     },
     {
@@ -15518,6 +15814,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15552,6 +15850,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15663,7 +15963,7 @@
           "skills/prometheus-context-bootstrap/scripts/maintain-project.mjs",
           "skills/prometheus-context-bootstrap/scripts/rules-audit.mjs"
         ],
-        "digest": "sha256:68b85e7c54ab0beb82e3e7c2fdcd77759fe1f0bd5f73c5501229c4a132ec66d1"
+        "digest": "sha256:f0a96becfda7453a3e705bc8d53c17e36ff05bda9ea0e29c0721ca8091515968"
       }
     },
     {
@@ -15688,6 +15988,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15722,6 +16024,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15829,7 +16133,7 @@
           "skills/prometheus-impeccable-core/references/impeccable-context-and-modes.md",
           "skills/prometheus-impeccable-core/references/impeccable-craft-floor.md"
         ],
-        "digest": "sha256:903b0dab91903f27e3d967d93acc33d2dfe145f9a9abebde3eb599f356b0adc6"
+        "digest": "sha256:8961fe16b644fe20a927fe5e1b4ca61811e1b3e2dd7c5349dd15c48a94876b04"
       }
     },
     {
@@ -15854,6 +16158,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -15888,6 +16194,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -15994,7 +16302,7 @@
           "skills/prometheus-rust-workspace/references/phase-gated-verification.md",
           "skills/prometheus-rust-workspace/references/skill-routing.md"
         ],
-        "digest": "sha256:048b3e76dca11c147b7c2c7cdeb790288050326112077b98ed09c927da998573"
+        "digest": "sha256:5ef1c8e68f8f04c1961777658d366a92f785acc6cd4493e796f91c5870661eb4"
       }
     },
     {
@@ -16019,6 +16327,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16053,6 +16363,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16157,7 +16469,7 @@
           "scripts/record-progress.mjs",
           "skills/prometheus-ui-review/SKILL.md"
         ],
-        "digest": "sha256:9928fa80f76de83e95087b626f2ae3b58d7670be954ef77c8398c210ced1c574"
+        "digest": "sha256:0d23fb8d2766a3ef16e6cb6c33ce20b31e852b88479e969dda39453b7e6f6f6d"
       }
     },
     {
@@ -16182,6 +16494,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16216,6 +16530,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16333,7 +16649,7 @@
           "skills/prometheus-ui-ux/scripts/install.mjs",
           "skills/prometheus-ui-ux/scripts/routing.mjs"
         ],
-        "digest": "sha256:639e686baa3c9a44c3a0d2aa145ffe4602436e9c8ad580bd2386862803819865"
+        "digest": "sha256:d4309296839baafcb4f574dd9feaf751afa319af193415f9304d9786b7d006f3"
       }
     },
     {
@@ -16358,6 +16674,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16392,6 +16710,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16496,7 +16816,7 @@
           "scripts/record-progress.mjs",
           "skills/rebrand-artifact/SKILL.md"
         ],
-        "digest": "sha256:4fe58b90553419ff0cc69e4f0ff53ddacacf06ab7ee774dcfde1d7eb8517a788"
+        "digest": "sha256:6d322734e54376c351106de56eefbfaacd8e40387196428bfb745773c0b3ae38"
       }
     },
     {
@@ -16521,6 +16841,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16555,6 +16877,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16661,7 +16985,7 @@
           "skills/redesign-existing-projects/PROVENANCE.md",
           "skills/redesign-existing-projects/SKILL.md"
         ],
-        "digest": "sha256:014cd36d278b892243f353b7b3ee60aea14171a9de9d21bb461c935c2ffb28dc"
+        "digest": "sha256:5c4f6889b53f9f38c3e93b65aafabea34d9c2c1d025088261e7c6b5561b971f0"
       }
     },
     {
@@ -16686,6 +17010,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16720,6 +17046,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16824,7 +17152,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-a2ui/SKILL.md"
         ],
-        "digest": "sha256:a2e89d311bdcafdd4585142d345c2c9a5242495dde8f6b9cfeea4613ed2ece87"
+        "digest": "sha256:02ed9c962109bbaf14c177987050ef6b8be210e881d62d39f6b8f97c7eb2781c"
       }
     },
     {
@@ -16849,6 +17177,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -16883,6 +17213,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -16987,7 +17319,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-content/SKILL.md"
         ],
-        "digest": "sha256:140855a05ea7251ac54d3dbfd107ac131a7e35e70e7e4bc77d465b55cef0427d"
+        "digest": "sha256:3b098a723d00121e7ac3e6d1cbe3b56e54d9a90a8041efabf9999cfb0d00d854"
       }
     },
     {
@@ -17012,6 +17344,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17046,6 +17380,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17150,7 +17486,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-image/SKILL.md"
         ],
-        "digest": "sha256:94af54e736b1d6f0696998645b9c539e2167960c171c6f44daed3e678dad94d3"
+        "digest": "sha256:51c93e45d168c7d1811fdfb73484de4ae911ce725e92f88e27e2a3b6c05a2bf9"
       }
     },
     {
@@ -17175,6 +17511,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17209,6 +17547,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17313,7 +17653,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-logo/SKILL.md"
         ],
-        "digest": "sha256:c5d7e3fd5b9bc5da6dc47a22e9cb171f6c3de32b51e6961fb4a2faee4c2bbd3d"
+        "digest": "sha256:2a31fba07487e0bb2e4379bd0569497a3dc4e52d3812d717ee04714bc3619023"
       }
     },
     {
@@ -17338,6 +17678,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17372,6 +17714,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17476,7 +17820,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-mcp-ui/SKILL.md"
         ],
-        "digest": "sha256:5d55b8155ccb48907e022a5ee7223deea6f7408f6b5c3abc0e6355e1c3eb859f"
+        "digest": "sha256:7ea504b2548e48e8b45ae480ab781d4cb3004f607d3ef2b0d748a3dfffbe8cc0"
       }
     },
     {
@@ -17501,6 +17845,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17535,6 +17881,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17639,7 +17987,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-moodboard/SKILL.md"
         ],
-        "digest": "sha256:68185c93ecf890d5a64d587e463d07f19942bd806af708a1cdc0d3ef56c88d82"
+        "digest": "sha256:501b164cd882089dba1f2cdd6df9f02056331db5e9d8de9f08619994cb667f72"
       }
     },
     {
@@ -17664,6 +18012,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17698,6 +18048,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17802,7 +18154,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-status/SKILL.md"
         ],
-        "digest": "sha256:5b991cdb1cf41050d5f10c7d1aa1fb2d737b253fb2549cefd09a10ae23552646"
+        "digest": "sha256:ca66f0630532a8c2eb53b237754b56bb1c71b6ca665fc7b3be4644d34505fdda"
       }
     },
     {
@@ -17827,6 +18179,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -17861,6 +18215,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -17965,7 +18321,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-ui/SKILL.md"
         ],
-        "digest": "sha256:9e1558ee8dafed3c20fab0b80974f38cd9d0558021bdca6d5c4c29dba65d5d46"
+        "digest": "sha256:928a4191c8696b50ce9aa77cbbb375c3177785aeaf2b6e6548357580dc8033be"
       }
     },
     {
@@ -17990,6 +18346,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18024,6 +18382,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18128,7 +18488,7 @@
           "scripts/record-progress.mjs",
           "skills/refine-validate/SKILL.md"
         ],
-        "digest": "sha256:e75ce462da87f0f687b9ef44a54210aaabfcf1aef1acf7248fdd85c84f07b3ba"
+        "digest": "sha256:b08c1ec21ca18ef6162e831bc28fbae8910a038727231f7566f1510428da872c"
       }
     },
     {
@@ -18153,6 +18513,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18187,6 +18549,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18292,7 +18656,7 @@
           "skills/rust-async-patterns/SKILL.md",
           "skills/rust-async-patterns/references/details.md"
         ],
-        "digest": "sha256:8d458ef3cbfdd61ea157cd94f1b998ea47ef959934d18f8b8b97cfdd27ff7497"
+        "digest": "sha256:a754e5caa759012d0ffb7386d419cd5d05b0e5219b7ee18328acaf1befed0f2f"
       }
     },
     {
@@ -18317,6 +18681,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18351,6 +18717,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18464,7 +18832,7 @@
           "skills/rust-best-practices/references/chapter_08.md",
           "skills/rust-best-practices/references/chapter_09.md"
         ],
-        "digest": "sha256:591d93e843b956e16077c9c34e1f2fae56764ba6614978ead9d258489c05fab4"
+        "digest": "sha256:8dd59f650b09354534061d5ba8f730a0597dc5589087c42c61ee558f14dfa65b"
       }
     },
     {
@@ -18489,6 +18857,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18523,6 +18893,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18628,7 +19000,7 @@
           "skills/rust-mcp-server-generator/SKILL.md",
           "skills/rust-mcp-server-generator/references/generator.md"
         ],
-        "digest": "sha256:b59ba743c88e6eb2fc7c5277fd10e82e3aa031296a17fbe62a6c97c208cd6996"
+        "digest": "sha256:20d48d2618dd6d2a88b9bd9425f1bc314e687ccdc0c34dede63dea3655c3ba33"
       }
     },
     {
@@ -18653,6 +19025,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18687,6 +19061,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18791,7 +19167,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-flutter-a2ui/SKILL.md"
         ],
-        "digest": "sha256:2a37355cc8956de265bc6cc6550c72503bbba5b2a5c13e4da8b11cdde86399c7"
+        "digest": "sha256:232e88aa9ca28b6254d53c96e622e949f3e286eee28fc57f9dd979a022ee46e8"
       }
     },
     {
@@ -18816,6 +19192,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -18850,6 +19228,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -18954,7 +19334,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-a2ui/SKILL.md"
         ],
-        "digest": "sha256:c9cc339926aaa5483674194eb676ade0144333c1a69ce850c35e8bb1b57d71ef"
+        "digest": "sha256:3fa7da1302a28d922b0ce02505822d826251f7c4381e510fff2238bf7d8b0eeb"
       }
     },
     {
@@ -18979,6 +19359,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19013,6 +19395,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19117,7 +19501,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-agui/SKILL.md"
         ],
-        "digest": "sha256:1cf3902902b380eef728766dc26235c0720d1347d909a4d5cf7cb90412b5e39e"
+        "digest": "sha256:3de092202a245e3c1b6343b1bb4e74585ae580ad5172ef5d2f2588ac622c5af8"
       }
     },
     {
@@ -19142,6 +19526,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19176,6 +19562,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19280,7 +19668,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite-tauri/SKILL.md"
         ],
-        "digest": "sha256:1e49f46b9ef90c721dbcfbc53195adc9cee3b33a9194fc6ff5e8f1d9f39a9265"
+        "digest": "sha256:3af490b6ba545099c28c099c3c40d8c567720cbd90873b9a5d7d0e5ccdbf301c"
       }
     },
     {
@@ -19305,6 +19693,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19339,6 +19729,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19443,7 +19835,7 @@
           "scripts/record-progress.mjs",
           "skills/scaffold-react-vite/SKILL.md"
         ],
-        "digest": "sha256:50bf89e48ac045ec2f2d2adef6d062ee57a4c232a70ca8c4627416b02542f394"
+        "digest": "sha256:73065713d0c89123d6f46e5bf74a740c2823885c3c1568fcfd4167fee453eda7"
       }
     },
     {
@@ -19468,6 +19860,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19502,6 +19896,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19615,7 +20011,7 @@
           "skills/skill-certification/scripts/run-evals.mjs",
           "skills/skill-certification/scripts/summarize-evals.mjs"
         ],
-        "digest": "sha256:4bf20c622928151baddb31f7f29bce1acbcd21c798ff7cc39fb92eac7885df9c"
+        "digest": "sha256:bcb0b4d6f9a35705fd77dc606b1b414f39552fa94f603591cfaaf93da3436280"
       }
     },
     {
@@ -19640,6 +20036,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19674,6 +20072,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19781,7 +20181,7 @@
           "skills/stitch-design-taste/PROVENANCE.md",
           "skills/stitch-design-taste/SKILL.md"
         ],
-        "digest": "sha256:4ca2bc2f446a18ffefc65241fe49d762b6238a85409b84c3ca98fc1d28864cd8"
+        "digest": "sha256:339c93613d965442bd882b2f4803cad64c47e1890341c80d9fb73b1c502d3551"
       }
     },
     {
@@ -19806,6 +20206,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -19840,6 +20242,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -19958,7 +20362,7 @@
           "skills/swiftui-pro/references/swift.md",
           "skills/swiftui-pro/references/views.md"
         ],
-        "digest": "sha256:ffae6987bc2fde62ad905dbbaeef26c4f4251bfa94ad9c0c0424a0eea524e39c"
+        "digest": "sha256:fc4fc024a331d76ef37215b9e268155cc782d1affded9482adbb2bb1de1cde46"
       }
     },
     {
@@ -19983,6 +20387,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20017,6 +20423,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -20187,7 +20595,7 @@
           "skills/ui-ux-pro-max/scripts/reasoning.mjs",
           "skills/ui-ux-pro-max/scripts/search.mjs"
         ],
-        "digest": "sha256:dd4431651de28c08ea3e0437dc953faa7dd1db437020eff0345cf3e0228fb449"
+        "digest": "sha256:acb2251cefb2a7193f0b8569b17facfaf605f30a956de53b102f39641826b3a4"
       }
     },
     {
@@ -20212,6 +20620,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20246,6 +20656,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -20350,7 +20762,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-discovery/SKILL.md"
         ],
-        "digest": "sha256:67ba948b018f987ee20034c9d1e8f6010435fe20047cb1120eec977b4ed3edce"
+        "digest": "sha256:ab93e1bbfc35d3854d3351d8ec46721657ca8906eb46f342bfe231beaf34d2c3"
       }
     },
     {
@@ -20358,7 +20770,7 @@
         "id": null,
         "name": "value-scenario-verify",
         "version": "1.2.0",
-        "artifactDigest": "sha256:98aa7e827b9937035117ce8b389d5e90d821640b0066636495d132f420fd0e14"
+        "artifactDigest": "sha256:cd4a80e74a357799b6a541e207c8067344126479b787825e22d80b57bde99474"
       },
       "entrypoint": "skills/value-scenario-verify/SKILL.md",
       "roots": [
@@ -20375,6 +20787,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20409,6 +20823,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -20513,7 +20929,7 @@
           "scripts/record-progress.mjs",
           "skills/value-scenario-verify/SKILL.md"
         ],
-        "digest": "sha256:313882c3d9203fda854b255b9de9bffc9189839b6dfa764c39628defb6435e9a"
+        "digest": "sha256:fba62ff292669513a20a98fcf03e7dc3fca5e9a8b721f6fb47e385445214b3af"
       }
     },
     {
@@ -20538,6 +20954,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20572,6 +20990,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -20680,7 +21100,7 @@
           "skills/variant/agents/openai.yaml",
           "skills/variant/picker.md"
         ],
-        "digest": "sha256:1c90bcd8547114efda2fa1adc1bc45b1e19bb6961644c7071514d5bfd26af093"
+        "digest": "sha256:c9d1288f6f0d614639a64a305e68f9b90bf33359f7ee79539fac5e930f82bd74"
       }
     },
     {
@@ -20705,6 +21125,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20739,6 +21161,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -20858,7 +21282,7 @@
           "skills/vercel-composition-patterns/rules/state-decouple-implementation.md",
           "skills/vercel-composition-patterns/rules/state-lift-state.md"
         ],
-        "digest": "sha256:a74fa437e8c16b9885ad6575c1be5376c4f339e23f95099d2a9d46b3585053b5"
+        "digest": "sha256:08524ec54791d9fc4d6e4d8a98726977c6604d6e05414f19fcad4fed1c81fb57"
       }
     },
     {
@@ -20883,6 +21307,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -20917,6 +21343,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -21098,7 +21526,7 @@
           "skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
           "skills/vercel-react-best-practices/rules/server-serialization.md"
         ],
-        "digest": "sha256:8a2dace6db2c1a1efe4f30865316bd5b9b88be6e223abe826313b8202fae3ae7"
+        "digest": "sha256:23da7226f5d15f2fdeb71d33fd8f9974f6305c61c5857d2d75bbdfb4596bc821"
       }
     },
     {
@@ -21123,6 +21551,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -21157,6 +21587,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -21304,7 +21736,7 @@
           "skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md",
           "skills/vercel-react-native-skills/rules/ui-styling.md"
         ],
-        "digest": "sha256:8a6fcbd20fb2236e946c3871d5d33d501aa9635a1b5b6a2a8de5612d51065b41"
+        "digest": "sha256:3fdfa368c69e4a748e38ce30427aa15309a295615f52fcfc71e52de18f1909e0"
       }
     },
     {
@@ -21329,6 +21761,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -21363,6 +21797,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -21470,7 +21906,7 @@
           "skills/vlbv/references/requirements.md",
           "skills/vlbv/references/supersession.template.md"
         ],
-        "digest": "sha256:7f25a3d22504bf5f78a7deeb43af671beea55cbe5f8fe191989d0bc939035367"
+        "digest": "sha256:73945f624fd111d70c7a02cb2382b2279db524f6a69db2bb309b488f24c5d558"
       }
     },
     {
@@ -21495,6 +21931,8 @@
           "lib/cadence-adapters/io.mjs",
           "lib/cadence-adapters/karpathy.mjs",
           "lib/cadence-adapters/kbd.mjs",
+          "lib/distribution/canonical-bytes.mjs",
+          "lib/distribution/package-digest.mjs",
           "lib/hooks/context.mjs",
           "lib/hooks/method-reanchor.mjs",
           "lib/hooks/opencode-vlbv-plugin.mjs",
@@ -21529,6 +21967,8 @@
           "lib/kbd/execution-gate/authority.mjs",
           "lib/kbd/execution-gate/commands.mjs",
           "lib/kbd/execution-gate/decision.mjs",
+          "lib/kbd/execution-gate/legacy.mjs",
+          "lib/kbd/execution-gate/seals.mjs",
           "lib/kbd/execution-gate/state.mjs",
           "lib/kbd/focused-item.mjs",
           "lib/kbd/goal-accounting.mjs",
@@ -21637,9 +22077,9 @@
           "skills/web-design-guidelines/references/LICENSE.web-interface-guidelines",
           "skills/web-design-guidelines/references/web-interface-guidelines.md"
         ],
-        "digest": "sha256:f86eb1688603c5c21cc042fb81033f46524b6b94d50068b79d4379c5b60faabb"
+        "digest": "sha256:21c607212fbb1b6458eaea4949e1c19160e8706e738c7476023fcbf28d66eec1"
       }
     }
   ],
-  "inventoryDigest": "sha256:7caa052b95d3f77babac0e4421230d59fbd14e910e0c00f7e864a98f91965e1f"
+  "inventoryDigest": "sha256:03762aec25dcfda6c6f88d5a7bc01aac1de28d3049e585acfa101efcab3796c7"
 }

@@ -182,6 +182,11 @@ phase projection allows the request and records a gap. The operator can set `PRO
 and `PROMETHEUS_VLBV_METHOD_PHASE` in the harness launch environment for one phase. After a signed
 KBD-METHOD decision, refresh the phase selection using `kbd-method-context.mjs --write`.
 The runner retains its native authority checks independently of hook configuration.
+For typed item dispatch, the pack records a canonical decision covering each completed command,
+its gate identity, exit and captured stdout/stderr digests. Recording compares the retained bytes
+and receipt facts with that decision. A separate canonical seal covers the recorded verdict.
+Worklist, goal and closure readers reject missing or changed sealed evidence. Native checker
+admission continues to use the enrolled checker's signed receipt.
 
 Claude and Codex packages register the hook through their platform manifest. Codex requires host
 trust. From the installed pack, run `node scripts/kbd-vlbv-adapter.mjs <harness>` to print an

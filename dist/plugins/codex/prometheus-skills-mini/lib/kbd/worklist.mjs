@@ -16,6 +16,7 @@ import {
   focusedPassBlocker, focusedRecoveryBlocker
 } from './focused-item.mjs';
 import { itemOracleObservation } from './oracle-observation.mjs';
+import { ledgerBlocker, packetBlocker } from './execution-gate/seals.mjs';
 export * from './item-contract.mjs';
 
 const PREREQUISITE_DIR = '_prerequisites';
@@ -140,7 +141,7 @@ function attemptBlocker({ entry, scenarioId, snapshot, status, binding, phaseDir
   if (!status.latestGateReceipts) return 'receipts-unavailable(update prometheus)';
   const required = focused?.planned ?? [...selected.scenario, ...(selected.control ? [selected.control] : [])];
   if (focused) {
-    const blocker = focusedPassBlocker(status, attempt, focused);
+    const blocker = focusedPassBlocker(status, attempt, focused, dir);
     if (blocker) return blocker;
     const applicable = snapshot.boundaryPacket.commands.filter(command => ['build', 'run'].includes(command.kind)
       ? !(command.scenarioIds ?? []).length || command.scenarioIds.includes(scenarioId)
@@ -263,6 +264,9 @@ export function deriveWorklist({ snapshot, status, binding, phase, phaseDir, pro
     } else {
       reason = 'never-run';
     }
+    const sealError = ledgerBlocker(status, phase, scenarioId, attempts) ||
+      (!attempts.length && packetBlocker(status, phase, scenarioId, classic?.contractDigest ?? binding.contractDigest, entries));
+    if (sealError) reason = 'evidence-seal(' + sealError + ')';
     const priorGrant = source?.entry?.attempt?.focusedGrantSha256;
     let candidateGrant;
     if (priorGrant) {

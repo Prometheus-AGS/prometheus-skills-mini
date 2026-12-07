@@ -38,17 +38,47 @@ try {
   const {proofSuite} = await import(pathToFileURL(path.join(suiteRoot,'kbd-validation-proof-fixture.mjs')));
   const {recoveryWorld} = await import(pathToFileURL(path.join(suiteRoot,'kbd-focused-recovery-fixture.mjs')));
   suite = proofSuite({root:suiteRoot, binary, scratch});
+  const oracleNames = ['recovery.feature','recovery.steps.mjs'];
+  const inputs = Object.fromEntries(oracleNames.map(name => [name,
+    fs.readFileSync(new URL('recovery-oracle/' + name, import.meta.url),'utf8')]));
   const make = suite.make;
   suite.make = id => {
     const ctx = make(id);
+    const file = path.join(ctx.phaseDir,'adopted-contract.json');
+    const adopt = (contract, args = []) => {
+      fs.writeFileSync(file,JSON.stringify(contract));
+      return suite.success(ctx.command(node,[path.join(scripts,'kbd-contract-adopt.mjs'),file,...args]),'Mini contract adoption');
+    };
+    for (const [name, bytes] of Object.entries(inputs)) fs.writeFileSync(path.join(ctx.project,name),bytes);
+    const originalScenario = ctx.scenario;
+    ctx.scenario = (id,owner,control) => {
+      const scenario = originalScenario(id,owner,control);
+      if (id !== 'RECOVERY-001') return scenario;
+      return {...scenario, oracleFiles:{features:{'recovery.feature':suite.hash(inputs['recovery.feature'])},
+        steps:{'recovery.steps.mjs':suite.hash(inputs['recovery.steps.mjs'])}},
+        oracle:{expectedTruthSource:'The frozen physical-start order in recovery.feature.', comparator:'output-regex',
+          observation:'^ACCEPT ordered physical starts$'},
+        negativeControl:{commandRef:control,input:'Reverse the observed case and prerequisite starts.',
+          expectedRejection:'^REJECT reversed physical starts$',exitCode:0}};
+    };
+    // Bind the independent checker while the original owner task is still pending.
+    // The pinned helper registers its sibling and starts work before calling adopt.
+    const focus = ctx.scenario('RECOVERY-001','C1/T1','control');
+    const commands = [['prepare','run'],['case','scenario'],['control','negativeControl']].map(([id,kind]) =>
+      ({id,kind,argv:[path.basename(node),id === 'prepare' ? 'runner.mjs' : 'recovery.steps.mjs',id],scenarioIds:[focus.id]}));
+    adopt(ctx.contract({scenarios:[focus],commands}));
     ctx.adopt = contract => {
-      const file = path.join(ctx.phaseDir, 'adopted-contract.json');
-      fs.writeFileSync(file, JSON.stringify(contract));
-      return suite.success(ctx.command(node, [path.join(scripts, 'kbd-contract-adopt.mjs'), file]), 'Mini contract adoption');
+      fs.writeFileSync(file,JSON.stringify(contract));
+      const previous = ctx.json(['phase','disposition','--id',ctx.phase,'--json']).binding;
+      const template = suite.success(ctx.command(node,[path.join(scripts,'kbd-scope-authority-template.mjs'),
+        'amend-contract','--phase',ctx.phase,'--contract',path.relative(ctx.project,file),'--approver',suite.operator,
+        '--reason','Add the registered sibling without changing the frozen recovery oracle.']),'template fixture amendment');
+      const signed = ctx.sign(JSON.parse(template),'recover-contract');
+      return adopt(contract,['--supersedes',previous.adoptionDecisionId,'--amendment',signed.authorization,'--signature',signed.signature]);
     };
     return ctx;
   };
-  const world = await recoveryWorld(suite, 'mini-recovery');
+  const world = await recoveryWorld(suite,'mini-recovery',{setupInputs:inputs,behaviorEntry:'recovery.steps.mjs'});
   const {ctx, originalGrantSha256:original, failedGateId} = world;
   const before = ctx.inspect();
   const priorAttempt = world.attempt(original);
@@ -74,8 +104,11 @@ try {
   suite.success(world.runItem(corrected), 'dispatch corrected Mini work item');
   const operations = world.oracle();
   assert.deepEqual(operations.map(row => row.operation), ['prepare','case','control']);
-  world.record(corrected,'PASS','Each corrected command launched and completed once in order.');
-  assert.equal(world.observation(corrected).entry.status,'PASS');
+  world.record(corrected,'PASS','Each corrected command launched once in order; the same oracle rejected the reversed start sequence.');
+  const correctedObservation = world.observation(corrected);
+  assert.equal(correctedObservation.entry.status,'PASS');
+  assert.equal(correctedObservation.controlResult.matches,true);
+  assert.equal(correctedObservation.controlResult.gateId,world.attempt(corrected).commands[2].gateId);
   suite.refuse(world.runItem(corrected), /not an open item/, 'replay corrected Mini work item');
   const after = ctx.inspect();
   const audit = ctx.audit();
@@ -105,6 +138,7 @@ try {
     adapterSha256:suite.hash(fs.readFileSync(path.join(scripts,'kbd-item-run.mjs'))),
     original, corrected, failedGateId, correctedReceipts, advertisedAction:action,
     membershipSha256:after.membershipSha256, originalObservation:priorObservation.entry.status,
+    correctedObservation:correctedObservation.entry.status, controlComparison:correctedObservation.controlResult,
     originalPhysicalStarts:0, correctedPhysicalStarts:operations.map(row => row.operation), replayPhysicalStarts:0,
     recoveryEvents:1, retainedOriginalReceipt:true, siblingTask:'pending', refusals:['wrong owner','duplicate recovery','wrong predecessor','replay']};
   fs.writeFileSync(output, JSON.stringify(report,null,2)+'\n',{flag:'wx'});

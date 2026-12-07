@@ -164,6 +164,16 @@ source and fixture files at the project root. Include nested and custom inputs e
 Existing workspace-only events need owner reauthorization before their first dispatch. Existing
 focused grants and enrolled checker receipts use their native admission route.
 
+When upgrading an in-flight phase, use the existing `record --verdict FAIL` or `BLOCKED`
+command for a dispatched legacy attempt that lacks its observation. The recorder checks the
+exact run, item, bound commands and native finishes, then seals the negative observation.
+A historic run cannot earn a new PASS. For untouched siblings the enrolled owner reruns
+`kbd-boundary-authorize.mjs --phase <id> --authorizer <owner> --upgrade-legacy` on the
+current candidate. The grant lists only items with no prior attempt, shared build failure,
+result or native gate. An unused legacy repair also accepts `--upgrade-legacy --boundary B5
+--item <id>` after checking its current independently signed owner amendment and its spend
+history. The grant retains the previous authorization for inspection.
+
 Pre-tool enforcement defaults to `enforce` in a managed project. Set `PROMETHEUS_VLBV_GATE`,
 `.prometheus/vlbv-gate` in the project, or `.prometheus/config/vlbv-gate` under the user home,
 in that order. `observe` records and allows. `off` disables host interception. The audit at
@@ -172,6 +182,11 @@ phase projection allows the request and records a gap. The operator can set `PRO
 and `PROMETHEUS_VLBV_METHOD_PHASE` in the harness launch environment for one phase. After a signed
 KBD-METHOD decision, refresh the phase selection using `kbd-method-context.mjs --write`.
 The runner retains its native authority checks independently of hook configuration.
+For typed item dispatch, the pack records a canonical decision covering each completed command,
+its gate identity, exit and captured stdout/stderr digests. Recording compares the retained bytes
+and receipt facts with that decision. A separate canonical seal covers the recorded verdict.
+Worklist, goal and closure readers reject missing or changed sealed evidence. Native checker
+admission continues to use the enrolled checker's signed receipt.
 
 Claude and Codex packages register the hook through their platform manifest. Codex requires host
 trust. From the installed pack, run `node scripts/kbd-vlbv-adapter.mjs <harness>` to print an

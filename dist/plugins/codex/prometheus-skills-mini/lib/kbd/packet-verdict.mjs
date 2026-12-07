@@ -5,7 +5,8 @@ import { mergeAccounting } from './goal-accounting.mjs';
 import { classicEntries } from './worklist.mjs';
 import { acquireLock } from '../platform/lock.mjs';
 import { atomicWrite } from '../platform/atomic-write.mjs';
-import { checkGrant, consumeGrant } from './execution-gate/authority.mjs';
+import { checkGrant, consumeGrant, persistEvidenceSeal } from './execution-gate/authority.mjs';
+import { packetSeal } from './execution-gate/seals.mjs';
 import { stableJson, readJson, hashFile, sha256, isDigest, gateId } from './item-contract.mjs';
 import { projectFile, verdictFlags } from './item-verdict-flags.mjs';
 
@@ -35,14 +36,15 @@ function readPacket(ctx, file) {
 
 // The whole-packet spelling can reference the item's actual recorded output files.
 export function packetItemEntry(ctx, attempt, dir, argv, positive, control) {
-  if (!positive || !control) throw new Error('PASS requires --positive-evidence and --control-evidence');
   const original = verdictFlags(ctx.root, argv);
+  if (original.status === 'PASS' && (!positive || !control)) throw new Error('PASS requires --positive-evidence and --control-evidence');
   const files = new Map();
+  const captureDir = fs.realpathSync(dir);
   for (const command of attempt.commands) {
     for (const stream of ['stdout', 'stderr']) {
       const output = command[stream];
       if (output?.path === stream + '-' + command.commandId + '.txt') {
-        files.set(fs.realpathSync(path.join(dir, output.path)), { name: output.path, kind: command.kind, stream });
+        files.set(path.join(captureDir, output.path), { name: output.path, kind: command.kind, stream });
       }
     }
   }
@@ -51,12 +53,13 @@ export function packetItemEntry(ctx, attempt, dir, argv, positive, control) {
     if (!file) throw new Error('whole-packet evidence must cite the item runner capture: ' + name);
     return file;
   };
-  const good = reference(positive);
-  const bad = reference(control);
-  if (good.kind !== 'scenario' || bad.kind !== 'negativeControl' || good.stream !== 'stdout' || bad.stream !== 'stdout') {
-    throw new Error('PASS requires distinct positive and negative stdout captures from the adopted commands');
+  for (const [name, kind] of [[positive, 'scenario'], [control, 'negativeControl']]) {
+    if (!name) continue;
+    const output = reference(name);
+    if (output.kind !== kind || output.stream !== 'stdout') throw new Error('expected the adopted ' + kind + ' stdout capture');
   }
-  return { ...original, evidence: [...new Set([...original.evidence, positive, control].map(name => reference(name).name))] };
+  const evidence = [...original.evidence, positive, control].filter(Boolean).map(name => reference(name).name);
+  return { ...original, evidence: [...new Set(evidence)] };
 }
 
 export function recordPacket(ctx, argv, { item, failedBuild, receipt }) {
@@ -121,6 +124,10 @@ export function recordPacket(ctx, argv, { item, failedBuild, receipt }) {
     packet.sourceDigests = { ...packet.sourceDigests, ...values.sourceDigests };
     if (values.executedBy) packet.executedBy = values.executedBy;
     if (values.budgetConsumption) packet.budgetConsumption = mergeAccounting([packet.budgetConsumption, values.budgetConsumption], values.budgetConsumption.source);
+    for (const id of affected) {
+      const row = packet.scenarios.find(scenario => scenario.id === id && scenario.attemptId === attemptId);
+      persistEvidenceSeal(ctx, packetSeal(ctx.status, ctx.phase, ctx.binding.contractDigest, row));
+    }
     if (retained.size !== affected.length) atomicWrite(file, stableJson(packet));
     return { attemptId, ids: affected };
   } finally {

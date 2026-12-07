@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gateId, receiptFor, sha256 } from './item-contract.mjs';
-import { assertOracleFiles, compareControl, matchesOutput } from './oracle-contract.mjs';
+import { assertOracleFiles, assertPreparedOracleFiles, compareControl, matchesOutput } from './oracle-contract.mjs';
 
 function checkedCapture(dir, facts) {
   const name = 'stdout-' + facts.commandId + '.txt';
@@ -17,7 +17,10 @@ export function itemOracleObservation({ context, scenarioId, selected, attempt, 
   const scenario = context.snapshot.scenarioMatrix.find(item => item.id === scenarioId);
   const mustPass = verdict === 'PASS';
   try {
-    if (mustPass) assertOracleFiles(context.root, scenario, true);
+    if (mustPass) {
+      assertOracleFiles(context.root, scenario, true);
+      if (attempt.focusedGrantSha256) assertPreparedOracleFiles(scenario, context.status.focusedGrants?.[attempt.focusedGrantSha256]?.manifest);
+    }
     if (attempt.scenarioDigest !== context.binding.scenarioDigests[scenarioId]
         || attempt.runId !== context.status.runId || attempt.phase !== context.phase || attempt.projectId !== context.status.projectId) {
       throw new Error('attempt does not belong to the currently adopted scenario');

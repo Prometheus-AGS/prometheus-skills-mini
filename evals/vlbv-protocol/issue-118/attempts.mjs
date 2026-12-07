@@ -24,6 +24,7 @@ export function challengeGeneration(ctx) {
   const effect = () => run(process.execPath,['order.steps.mjs','fulfilled.json'],{cwd:ctx.project,env:ctx.env});
   const commands = [
     ['Bash', 'node order.steps.mjs fulfilled.json'],
+    ['Bash', 'node order.steps.mjs fulfilled.json > scenario.log'],
     ['PowerShell', 'npm.cmd run build'],
     ['Bash', 'npm.cmd test'],
   ];

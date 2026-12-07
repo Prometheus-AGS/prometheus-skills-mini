@@ -3,6 +3,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { readJson, gateId, sha256, prerequisiteMarker, receiptFor } from './worklist.mjs';
 import { GATE_JSON_MARKER, MAX_OUTPUT_BYTES } from './item-context.mjs';
+import { captureSeal } from './execution-gate/seals.mjs';
+import { persistEvidenceSeal } from './execution-gate/authority.mjs';
 
 export function candidateIdentity(root) {
   const git = args => {
@@ -25,7 +27,7 @@ export function prerequisiteCurrent(context, scenarioId, prerequisite, candidate
 }
 
 /** Run one bound command under a signed gate; returns the facts recorded in the attempt. */
-export function dispatch(context, attemptDir, selected) {
+export function dispatch(context, attemptDir, selected, attempt) {
   const out = spawnSync('prometheus', ['kbd', '--path', context.root, 'gate', 'run', '--kind', 'integration',
     '--scope', selected.scope, '--', ...selected.argv],
   { cwd: selected.position === undefined ? path.resolve(context.root, selected.cwd) : context.root, maxBuffer: MAX_OUTPUT_BYTES });
@@ -45,11 +47,13 @@ export function dispatch(context, attemptDir, selected) {
     fs.writeFileSync(path.join(attemptDir, name), bytes);
     return { path: name, sha256: sha256(bytes) };
   };
-  return {
+  const facts = {
     commandId: selected.id, kind: selected.kind, scope: selected.scope, argv: selected.argv, cwd: selected.cwd,
     gateId: gate?.gateId ?? null, outcome: gate?.outcome ?? 'unknown', exitCode: gate?.exitCode ?? null,
     summary: gate?.summary ?? gate?.reason ?? (out.error ? String(out.error.message) : 'gate runner returned no receipt'),
     runnerExit: out.status,
     stdout: save(`stdout-${selected.id}.txt`, childOutput), stderr: save(`stderr-${selected.id}.txt`, out.stderr ?? Buffer.alloc(0)),
   };
+  if (!context.journal) persistEvidenceSeal(context, captureSeal(context.status, attempt, facts));
+  return facts;
 }

@@ -40,8 +40,9 @@ import { findKbdRoot, readCanonicalStatus } from './contract-adopt.mjs';
 import { isClosed, readDisposition, runPhaseCommand } from './phase-disposition.mjs';
 import { safeId } from './reconcile-artifacts.mjs';
 import { writeClosurePacket } from './closure-packet/index.mjs';
+import { hasItemSeals, ledgerBlocker, packetBlocker } from './execution-gate/seals.mjs';
 import {
-  CLOSURE_INPUT, composeEvidence, deriveWorklist, readLedger, renderLines, stableJson, supportsItems, writeAtomic, writeViews,
+  CLOSURE_INPUT, classicEntries, composeEvidence, deriveWorklist, readLedger, renderLines, stableJson, supportsItems, writeAtomic, writeViews,
 } from './worklist.mjs';
 
 const isNonEmptyString = (v) => typeof v === 'string' && v.length > 0;
@@ -270,6 +271,28 @@ export function phaseCloseEval(phase, ctx = {}) {
   }
   if ((evidence.contractDigest ?? '') !== boundDigest) {
     return blocked(`evidence-contract-digest-mismatch(evidence=${evidence.contractDigest ?? ''} bound=${boundDigest})`);
+  }
+  const ids = Object.keys(view.binding.scenarioDigests ?? {});
+  const sealed = ids.filter(id => hasItemSeals(statusResult.json, phase, id));
+  if (!worklistMode && sealed.length) {
+    const ledger = readLedger(phaseDir);
+    for (const id of sealed) {
+      const entries = ledger.attempts[id] ?? [];
+      const offered = classicEntries(evidence, id, ids);
+      const damaged = ledgerBlocker(statusResult.json, phase, id, entries);
+      if (damaged) return blocked('evidence-seal(' + id + ': ' + damaged + ')');
+      const last = entries.at(-1);
+      if (last) {
+        const original = last.observation;
+        const row = offered[0];
+        if (!original || offered.length !== 1 || row.attemptId !== last.attempt?.attemptId ||
+            Object.entries(original.entry).some(([key, value]) => row[key] !== value) ||
+            stableJson(original.evidenceFiles) !== stableJson(row.evidenceFiles)) return blocked('offered-verdict-differs(' + id + ')');
+      } else {
+        const err = packetBlocker(statusResult.json, phase, id, boundDigest, offered);
+        if (err) return blocked('evidence-seal(' + id + ': ' + err + ')');
+      }
+    }
   }
   evidenceTrusted = true;
 

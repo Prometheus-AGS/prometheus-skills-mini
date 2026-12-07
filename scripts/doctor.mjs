@@ -12,7 +12,7 @@ import { outcomeConformance, fixOutcomeConformance } from '../lib/doctor/contrac
 import { printProfile } from '../lib/platform/harness-profiles/inspect.mjs';
 
 const USAGE = `Usage: node scripts/doctor.mjs [--human] [--fix <fixId>]
-       node scripts/doctor.mjs profile [<harness>] [--model <model>] [--json | --rules]
+       node scripts/doctor.mjs profile [<harness>] [--model <model>] [--package-root <directory>] [--json | --rules]
 
   (no flags)      run every check, one JSON object per line, then a summary line
   --human         render a table instead of JSON

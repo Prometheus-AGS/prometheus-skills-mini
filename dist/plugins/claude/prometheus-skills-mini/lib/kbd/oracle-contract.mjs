@@ -36,6 +36,14 @@ export function assertOracleFiles(root, scenario, required = false) {
   }
 }
 
+export function assertPreparedOracleFiles(scenario, manifest) {
+  for (const [name, digest] of oracleEntries(scenario)) {
+    if (manifest?.inputDigests?.[name] !== digest) {
+      throw new Error(scenario.id + ': signed focused input differs from the adopted oracle: ' + name);
+    }
+  }
+}
+
 // Require evidence of a planning position, or the untouched canonical task registry.
 // An amendment is independently authorized by bind-contract, which verifies its signature.
 export function checkInitialOraclePosition(contract, state) {

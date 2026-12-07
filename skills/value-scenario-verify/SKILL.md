@@ -155,8 +155,12 @@ an exact gate exit status. If both are declared, both must match. A mismatch
 refuses PASS. Record FAIL for a product mismatch or BLOCKED for an insensitive
 control; the recorded `controlResult` preserves the comparison. The file digests
 in `oracleFiles.features` and `oracleFiles.steps` must still match the
-adopted snapshot. Native admission applies its enrolled checker, signed
-observation and adopted `controlPredicate`.
+adopted snapshot. A focused item's final control can return the expected nonzero
+child exit. Its native gate receipt retains the failed outcome. The item recorder
+checks that signed exit and the frozen predicate before recording a scenario PASS.
+In native scenario admission, the enrolled checker and control must both exit
+zero. The control demonstrates rejection through its signed structured observation
+and the adopted `controlPredicate`.
 For a legacy whole packet, use project-relative paths to the original runner output.
 Supply the observed verdict, what was attempted, and the actual observation.
 
@@ -169,7 +173,8 @@ Repeat `--evidence` for assertions and control observations, and `--source` for
 each relevant production input. For a whole-packet PASS, name the item runner's
 actual captures with `--positive-evidence <project-relative path>` and
 `--control-evidence <project-relative path>`. This records the item against
-its original signed gates. Standalone output files support reporting FAIL or
+its original signed gates. For FAIL or BLOCKED from an item attempt, cite its
+captured output using `--evidence`. Standalone output files support reporting FAIL or
 BLOCKED; a new PASS requires runner provenance. An adopted `output-regex`
 positive comparator must match each scenario stdout and miss the control. An unusable oracle is
 `BLOCKED`. Add `--harness`, `--harness-version`, and

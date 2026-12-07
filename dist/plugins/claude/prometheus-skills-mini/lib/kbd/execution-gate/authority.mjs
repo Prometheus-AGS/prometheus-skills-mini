@@ -52,11 +52,15 @@ const decision = (status, id) => {
   return rows.some(row => row.supersedes === id) ? null : rows.find(row => row.id === id);
 };
 
+export function nativeGrantId(status, phase, event) {
+  return nativeId('boundary-grant', [status.projectId, status.runId, phase, event.boundary,
+    event.contractDigest, event.item ?? null, event.validationRepair ?? event.legacyRepair ?? null]);
+}
+
 export function bindGrant({root, phase, status, event, sources = [], spawn}) {
   requireAuthority(status.activePath?.phaseId === phase, 'Authorization needs the active canonical phase.');
   const files = candidateFiles(root, sources);
-  const id = nativeId('boundary-grant', [status.projectId, status.runId, phase, event.boundary,
-    event.contractDigest, event.item ?? null, event.validationRepair ?? event.legacyRepair ?? null]);
+  const id = nativeGrantId(status, phase, event);
   const prior = decision(status, id);
   const authorizedAt = prior?.summary?.split(' ')[1] ?? event.authorizedAt;
   const grant = { ...event, authorizedAt, projectId: status.projectId, runId: status.runId, phase,
@@ -85,7 +89,8 @@ export function checkGrant(context, grant, item) {
   requireAuthority(context.phase === context.status.activePath?.phaseId && !context.disposition.closure &&
     grant.projectId === context.status.projectId && grant.runId === context.status.runId && grant.phase === context.phase &&
     grant.contractDigest === context.binding.contractDigest && (grant.boundary === 'B4' || grant.boundary === 'B5' && grant.item === item) &&
-    Object.hasOwn(context.binding.scenarioDigests ?? {}, item) && currentGrantDecision(context.status, grant),
+    Object.hasOwn(context.binding.scenarioDigests ?? {}, item) && (!grant.eligibleItems || grant.eligibleItems.includes(item)) &&
+    currentGrantDecision(context.status, grant),
     'No current canonical boundary authorization for this run, phase and item. Request owner authorization.');
   requireAuthority(isDigest(grant.candidate?.digest) && fingerprint(context.root, grant.candidate.files) === grant.candidate.digest,
     'The authorized boundary candidate changed. Request owner review.');
@@ -96,16 +101,13 @@ function consumption(event, item, kind, attemptId) {
   return { id, claim: summary('KBD-BOUNDARY-ITEM', [event.decisionId, item, kind, attemptId]) };
 }
 
-export function sealObservation(context, item, attemptId, entry) {
-  const { root, phase, binding, status } = context;
-  const id = nativeId('boundary-verdict', [status.projectId, status.runId, phase, binding.contractDigest, item, attemptId]);
-  const claim = summary('KBD-BOUNDARY-VERDICT', entry);
-  const live = readCanonicalStatus({ root });
-  requireAuthority(live.status === 0 && live.json.runId === status.runId && live.json.activePath?.phaseId === phase,
-    'Cannot record an observation outside the current phase and run.');
-  const existing = decision(live.json, id);
-  if (existing) requireAuthority(existing.summary === claim, 'The original recorded verdict must be preserved.');
-  else persistReservation(context, { id, claim });
+export function persistEvidenceSeal(context, expected) {
+  const live = readCanonicalStatus({ root: context.root });
+  requireAuthority(live.status === 0 && live.json.runId === context.status.runId && live.json.activePath?.phaseId === context.phase,
+    'Cannot seal evidence outside the current phase and run.');
+  const existing = decision(live.json, expected.id);
+  if (existing) requireAuthority(existing.summary === expected.claim, 'The original canonical evidence must be preserved.');
+  else persistReservation(context, expected);
 }
 
 export function checkRecordedRun(context, event, item, attemptId) {

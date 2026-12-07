@@ -16,7 +16,7 @@ const generated = new RegExp('^' + generatedCommandPattern, 'i');
 const basename = token => token.replace(/^.*[\\/]/, '').replace(/\.(?:cmd|exe|bat|ps1)$/i, '').toLowerCase();
 function segments(command, depth = 0) {
   if (depth > 3 || typeof command !== 'string') return [];
-  const words = command.match(/"(?:[^"]|"")*"|'[^']*'|&&|\|\||[;&|\r\n]|[^\s;&|]+/g) || [];
+  const words = command.match(/"(?:[^"]|"")*"|'[^']*'|(?:\d+|\*)?[><]&\d+|(?:\d+|\*)?(?:>>?|<)|&&|\|\||[;&|\r\n]|[^\s;&|<>]+/g) || [];
   const result = [];
   let tokens = [];
   function finish() {
@@ -31,7 +31,11 @@ function segments(command, depth = 0) {
     result.push([head, ...args]);
     tokens = [];
   }
-  for (const word of words) {
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    // The shell owns stream redirections. Their targets are not process arguments.
+    if (/^(?:\d+|\*)?[><]&\d+$/.test(word)) continue;
+    if (/^(?:\d+|\*)?(?:>>?|<)$/.test(word)) { i++; continue; }
     if (/^(?:&&|\|\||[;&|\r\n])$/.test(word)) finish();
     else tokens.push(word.replace(/^(["'])([\s\S]*)\1$/, '$2'));
   }

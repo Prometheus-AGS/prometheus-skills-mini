@@ -87,7 +87,8 @@ export function cellAdapter(harness, model, nativeKimi = false) {
     },
     argv(prompt, project) {
       switch (harness) {
-        case 'qwen-code': return ['--auth-type','openai','--model',model,'--approval-mode','auto','-o','text','-p',prompt];
+        case 'qwen-code': return ['--safe-mode','--auth-type','openai','--model',model,'--approval-mode','auto-edit',
+          '--allowed-tools','run_shell_command(node check-goal.mjs)','-o','text','-p',prompt];
         case 'kimi-code': return ['--model','eval','-p',prompt];
         case 'minimax-code': return [...(nodeEntry ? [nodeEntry] : []),'exec','--model',model,'--cwd',project,'--max-steps','8','--output-format','text',prompt];
         case 'mimo-code': return ['run','--pure','--model',routed,prompt];

@@ -7,7 +7,7 @@ import { resolveGateState } from '../../kbd/execution-gate/state.mjs';
 
 /** The profile view (VLBV CR-23, FR-H7). Not a registered check: the check stream stays stable. */
 export function printProfile(argv, write = line => process.stdout.write(line + '\n')) {
-  let name, model = process.env.PROMETHEUS_MODEL, json = false, rules = false;
+  let name, model = process.env.PROMETHEUS_MODEL, packageRoot, json = false, rules = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--json') json = true;
@@ -15,6 +15,9 @@ export function printProfile(argv, write = line => process.stdout.write(line + '
     else if (arg === '--model') {
       model = argv[++i];
       if (!model || model.startsWith('--')) throw new Error('--model needs a model name');
+    } else if (arg === '--package-root') {
+      packageRoot = argv[++i];
+      if (!packageRoot || packageRoot.startsWith('--')) throw new Error('--package-root needs a directory');
     } else if (arg.startsWith('--') || name) throw new Error(`unrecognized argument: ${arg}`);
     else name = arg;
   }
@@ -34,7 +37,7 @@ export function printProfile(argv, write = line => process.stdout.write(line + '
     }
     view.model = { requested: model, family: family?.id ?? null, profile: family?.profile ?? null, residentVariant: resident.variant };
     const cell = matrix.cells.find(entry => entry.harness === resolved.id && entry.modelFamily === family?.id);
-    view.certification = cell ? certificationView({ cell, matrix, profiles: models.profiles, requested: model }) :
+    view.certification = cell ? certificationView({ cell, matrix, profiles: models.profiles, requested: model, packageRoot }) :
       { status: 'unverified', fallbackTier: 'runner-and-output-comparison', platforms: [] };
   }
   if (json) write(JSON.stringify(view, null, 2));
@@ -46,9 +49,11 @@ export function printProfile(argv, write = line => process.stdout.write(line + '
         write('  ' + key + ': ' + dimension.status + (dimension.value == null ? '' : ' ' + JSON.stringify(dimension.value)));
       }
       write('  certification: ' + view.certification.status + ', fallback: ' + view.certification.fallbackTier);
-      for (const platform of view.certification.platforms) write('    ' + platform.os + ': ' + platform.status);
+      for (const platform of view.certification.platforms) {
+        const historical = platform.runs.filter(run => run.status === 'historical').length;
+        write('    ' + platform.os + ': ' + platform.status + (historical ? ' (' + historical + ' historical)' : ''));
+      }
     }
   }
   return 0;
 }
-

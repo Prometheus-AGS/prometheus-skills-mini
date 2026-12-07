@@ -22,6 +22,7 @@ import { legacyFailure, legacyRepairApproval, repairBudgetBlocker } from './lega
 import { atomicWrite } from '../platform/atomic-write.mjs';
 import { bindGrant, currentGrantDecision } from './execution-gate/authority.mjs';
 import { phaseDirectory } from './reconcile-artifacts.mjs';
+import { remainingLegacyItems, upgradeableRepair } from './execution-gate/legacy.mjs';
 import { readLedger } from './worklist.mjs';
 import { frozenRepairApproval } from './focused-item.mjs';
 import { findKbdRoot, readCanonicalStatus } from './contract-adopt.mjs';
@@ -51,13 +52,13 @@ function readRecord(file, phase) {
  * Record one authorization. `options`: { phase, authorizer, boundary = 'B4', reason, project,
  * dispositionFile, spawn, now }. Never throws — returns { status, stdout, stderr }.
  */
-export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', item = '', sources = [], describeFailure = false, project, dispositionFile, spawn, now = new Date() } = {}) {
+export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason = '', item = '', sources = [], upgradeLegacy = false, describeFailure = false, project, dispositionFile, spawn, now = new Date() } = {}) {
   if (!phase || !phase.split('::').every(part => PHASE_ID.test(part))) return fail(1, '--phase <id> is required (kebab-case)');
   if (!authorizer && !describeFailure) return fail(1, '--authorizer <who> is required');
   if (!BOUNDARIES.includes(boundary)) return fail(1, '--boundary must be B4 or B5');
   if (item && boundary !== 'B5') return fail(1, '--item scopes a B5 repair authorization only');
   if (describeFailure && boundary !== 'B5') return fail(1, '--describe-failure requires --boundary B5');
-  if (boundary === 'B5' && dispositionFile) return fail(3, 'B5 requires live canonical state; a fixture cannot grant authority');
+  if ((boundary === 'B5' || upgradeLegacy) && dispositionFile) return fail(3, 'B5 and legacy upgrades require live canonical state; a fixture cannot grant authority');
   const start = path.resolve(project ?? process.cwd());
   const root = findKbdRoot(start);
   if (!root) return fail(1, 'no .kbd-orchestrator above the working directory');
@@ -67,7 +68,7 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
   let release;
   try {
     if (!describeFailure) release = acquireLock(path.join(phaseDir, 'boundary-authorization.lock'));
-    return recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, sources, dispositionFile, spawn, now, describeFailure });
+    return recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, sources, upgradeLegacy, dispositionFile, spawn, now, describeFailure });
   } catch (error) {
     return fail(1, error.message);
   } finally {
@@ -75,7 +76,7 @@ export function authorizeBoundary({ phase, authorizer, boundary = 'B4', reason =
   }
 }
 
-function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, sources, dispositionFile, spawn, now, describeFailure }) {
+function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reason, item, sources, upgradeLegacy, dispositionFile, spawn, now, describeFailure }) {
   const disposition = readDisposition({ root, phase, dispositionFile, spawn });
   const digest = disposition.status === 0 ? disposition.json.binding?.contractDigest ?? null : null;
   if (!digest) {
@@ -97,6 +98,8 @@ function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reas
 
   let validationRepair;
   let legacyRepair;
+  let eligibleItems;
+  let upgradedRepair;
   if (boundary === 'B4') {
     if (priorB4 && (dispositionFile || priorB4.decisionId) && priorB4.contractDigest === digest) {
       if (!dispositionFile) {
@@ -111,7 +114,18 @@ function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reas
         stderr: '',
       };
     }
-    if (resultsExist) return fail(3, `an attempt is already recorded for ${phase}; B4 must be authorized before the first attempt`);
+    const oldGrant = priorB4 && !priorB4.decisionId && priorB4.contractDigest === digest && !dispositionFile;
+    if (oldGrant) {
+      if (isClosed(disposition.json.disposition)) return fail(3, 'A closed phase cannot upgrade B4.');
+      const live = readCanonicalStatus({ root, spawn });
+      if (live.status !== 0) return fail(2, live.stderr);
+      eligibleItems = remainingLegacyItems({ root, phase, phaseDir, status: live.json, binding: disposition.json.binding, authorizer, spawn });
+      if ((resultsExist || eligibleItems.length !== Object.keys(disposition.json.binding.scenarioDigests).length) && !upgradeLegacy) {
+        return fail(3, 'The owner must use --upgrade-legacy to authorize the remaining untouched items.');
+      }
+    } else if (resultsExist || upgradeLegacy) {
+      return fail(3, 'B4 must precede the first attempt. Upgrading needs the original pre-gate B4 event for this binding.');
+    }
   } else {
     const binding = disposition.json.binding;
     const journal = binding.scenarioAdmission != null;
@@ -140,9 +154,7 @@ function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reas
         authorizer, ledger: journal ? undefined : readLedger(phaseDir), readiness });
       if (!proof.approval) return fail(3, proof.reason);
       validationRepair = proof.approval;
-      if (record.events.some(event => event.validationRepair?.failedGateId === validationRepair.failedGateId)) {
-        return fail(3, 'a frozen B5 authorization already exists for this failure');
-      }
+      upgradedRepair = record.events.find(event => event.validationRepair?.failedGateId === validationRepair.failedGateId);
     } else {
       const context = { status: status.json, binding, phase, phaseDir, scenarioId: item, authorizer, ledger: readLedger(phaseDir) };
       const proof = legacyRepairApproval(context);
@@ -150,23 +162,28 @@ function recordAuthorization({ phase, phaseDir, root, authorizer, boundary, reas
       const budgetBlocker = repairBudgetBlocker(context);
       if (budgetBlocker) return fail(3, budgetBlocker);
       legacyRepair = proof.approval;
-      if (record.events.some(event => event.legacyRepair?.failureDigest === legacyRepair.failureDigest ||
-          event.legacyRepair?.authoritySha256 === legacyRepair.authoritySha256)) {
-        return fail(3, 'a B5 grant already exists for this signed repair or failure');
-      }
+      upgradedRepair = record.events.find(event => event.legacyRepair?.failureDigest === legacyRepair.failureDigest ||
+        event.legacyRepair?.authoritySha256 === legacyRepair.authoritySha256);
+    }
+    if (upgradeLegacy && !upgradedRepair) return fail(3, 'An upgrade requires the original pre-gate signed repair event.');
+    if (upgradedRepair && (!upgradeLegacy || !upgradeableRepair({ root, phase, phaseDir, status: status.json,
+      spawn, prior: upgradedRepair, proof: validationRepair ?? legacyRepair, item }))) {
+      return fail(3, 'a B5 grant already exists for this signed repair or failure');
     }
   }
 
   // Millisecond precision: the closure scan compares runner-output mtimes against this instant.
   const event = { boundary, authorizedAt: now.toISOString(), authorizer, contractDigest: digest, ...(item ? { item } : {}), ...(reason ? { reason } : {}),
-    ...(validationRepair ? { validationRepair } : {}), ...(legacyRepair ? { legacyRepair } : {}) };
+    ...(validationRepair ? { validationRepair } : {}), ...(legacyRepair ? { legacyRepair } : {}),
+    ...(eligibleItems ? { eligibleItems, previousAuthorization: priorB4 } : {}),
+    ...(upgradedRepair ? { previousAuthorization: upgradedRepair } : {}) };
   let granted = event;
   if (!dispositionFile) {
     const current = readCanonicalStatus({ root, spawn });
     if (current.status !== 0) return fail(2, current.stderr);
     granted = bindGrant({ root, phase, status: current.json, event, sources, spawn });
   }
-  const events = record.events.filter(previous => !(previous === priorB4 && boundary === 'B4' && !previous.decisionId));
+  const events = record.events.filter(previous => previous !== upgradedRepair && !(previous === priorB4 && boundary === 'B4' && !previous.decisionId));
   atomicWrite(file, `${JSON.stringify({ ...record, events: [...events, granted] }, null, 2)}\n`);
   return { status: 0, stdout: `AUTHORIZED phase=${phase} boundary=${boundary} at=${granted.authorizedAt} contract=${digest}\n`, stderr: '' };
 }

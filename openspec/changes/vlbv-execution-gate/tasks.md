@@ -6,4 +6,4 @@
 
 ## 2. End-of-change evidence
 
-- [ ] 2.1 Regenerate payloads, validate the change and run the completed installed behavior scenarios. Record observed platform and harness coverage.
+- [x] 2.1 Regenerate payloads, validate the change and run the completed installed behavior scenarios. Record observed platform and harness coverage. [Receipts](../../../evals/reports/issue-118/README.md)

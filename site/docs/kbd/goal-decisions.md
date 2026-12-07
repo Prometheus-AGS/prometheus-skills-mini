@@ -86,6 +86,9 @@ from the consumer project.
 node "<package-root>/scripts/kbd-profile.mjs" codex --model gpt-6.2-astra --json
 ```
 
-Reports identify the OS, harness, model and scenarios exercised. Direct hook
-invocation and a turn in a live harness establish different capabilities.
+The three acceptance cases passed in the plain CLI on macOS and Linux and in
+six prompted harness/model combinations on macOS. Claude Code with Opus also
+recorded two native plugin refusals during the turn, one for early execution
+and one for editing the frozen feature. Windows acceptance and the Kimi and
+MiniMax cells remain unverified.
 [Issue 118 acceptance evidence](https://github.com/Prometheus-AGS/prometheus-skills-mini/blob/main/evals/reports/issue-118/README.md)

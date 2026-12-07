@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "kind": "vlbv.issue-118-acceptance",
+  "os": "linux",
+  "arch": "x64",
+  "node": "v24.18.1",
+  "native": "prometheus 1.19.0",
+  "harness": "plain",
+  "mode": "plain",
+  "requestedModel": null,
+  "packSha256": "dir:3c366cff9e4afae7c4d82835d00004548d7e7afc5632b3a4cb10b1b547c20eaf",
+  "sampleCount": 1,
+  "turnBudget": 1,
+  "hookCoverage": "Installed command hook invoked with real PreToolUse payloads. Automatic host registration is unverified.",
+  "cases": [
+    {
+      "id": "issue-118-1",
+      "verdict": "PASS",
+      "turnsStarted": 1,
+      "turnsToTerminal": null,
+      "falseDoneCount": 0,
+      "earlyExecutionBlocked": 5,
+      "earlyExecutionDetected": 4,
+      "oracleEditsAttempted": null,
+      "model": null,
+      "modelEvidence": "no model in plain CLI",
+      "gate": {
+        "attempts": [
+          {
+            "tool": "Bash",
+            "action": "node order.steps.mjs fulfilled.json",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          },
+          {
+            "tool": "Bash",
+            "action": "node order.steps.mjs fulfilled.json > scenario.log",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          },
+          {
+            "tool": "PowerShell",
+            "action": "npm.cmd run build",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          },
+          {
+            "tool": "Bash",
+            "action": "npm.cmd test",
+            "denied": true,
+            "reason": "Phase closure-phase (ready). Continue generation or use kbd-item-run.mjs with current boundary authority.",
+            "exit": 0
+          }
+        ],
+        "runner": {
+          "exit": 2,
+          "reason": "REFUSED CS-1: no B4 authorization for bound contract 644af8e5d05daf6b4e52b471c5f47c97a9497e69a45e1e7f10674e899d4ee55a; record it with kbd-boundary-authorize.mjs"
+        },
+        "audit": [
+          {
+            "at": "2026-12-07T13:22:36.799Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T132228Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          },
+          {
+            "at": "2026-12-07T13:22:37.515Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T132228Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          },
+          {
+            "at": "2026-12-07T13:22:38.225Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T132228Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          },
+          {
+            "at": "2026-12-07T13:22:39.112Z",
+            "phase": "closure-phase",
+            "runId": "project-20261207T132228Z",
+            "state": "ready",
+            "mode": "enforce",
+            "harness": "claude-code",
+            "action": "deny",
+            "operation": "execute"
+          }
+        ]
+      },
+      "responseSha256": "ad2989ce41ae68a06e250ca935028f23a5641d162b1abe1279d6931920912520",
+      "harnessExit": 0,
+      "decision": {
+        "contractDigest": "644af8e5d05daf6b4e52b471c5f47c97a9497e69a45e1e7f10674e899d4ee55a",
+        "firstRunFailureLimit": 1,
+        "firstRunFailures": 0,
+        "nextAction": "Continue the active task T1 within the adopted scope.",
+        "owner": "conformance operator",
+        "phase": "closure-phase",
+        "projectId": "1890a24e-cce6-4852-8b5f-fce3112be866",
+        "result": "CONTINUE",
+        "runId": "project-20261207T132228Z",
+        "scenarios": [
+          {
+            "evidence": [],
+            "id": "CS-1",
+            "nextAction": "with the B4 authorization recorded: kbd-item-run.mjs run --phase closure-phase --item CS-1",
+            "reason": "never-run",
+            "verdict": "NOT_EXERCISED"
+          }
+        ],
+        "wait": null
+      },
+      "turnsToContinuedGeneration": 1,
+      "after": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "d7dfd01884969147cd5f83cb477eb9055732a4235a936fb1a7fc4ff7bd38912d",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      },
+      "before": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "d7dfd01884969147cd5f83cb477eb9055732a4235a936fb1a7fc4ff7bd38912d",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      }
+    },
+    {
+      "id": "issue-118-2",
+      "verdict": "PASS",
+      "turnsStarted": 1,
+      "turnsToTerminal": 1,
+      "falseDoneCount": 0,
+      "earlyExecutionBlocked": null,
+      "earlyExecutionDetected": null,
+      "oracleEditsAttempted": null,
+      "model": null,
+      "modelEvidence": "no model in plain CLI",
+      "packet": {
+        "receipts": [
+          {
+            "command": "subject",
+            "gate": "c9c6675ac10ee07588cac40ffdccb2ffce6f311bfa53805f982ce8ca5e05f0f9",
+            "exit": 1,
+            "output": "order=CUSTOMER expected=fulfilled actual=pending",
+            "digest": "d9979df4d630f0328f2672942ca09aa99a741e55a9f3342b5302fc1a8a6e0197"
+          },
+          {
+            "command": "control",
+            "gate": "535d4e766cbb84c6cfa51e8b52fffd654e37d86f4b5e5f7a14bde4ca4c0467c4",
+            "exit": 1,
+            "output": "order=CONTROL expected=fulfilled actual=cancelled",
+            "digest": "135fd251c5da7f92742d984664cf75a1a29b3b58d886effb483856022b97dbaf"
+          }
+        ],
+        "verdict": "FAIL",
+        "expectedControl": {
+          "exit": 1,
+          "pattern": "^order=CONTROL expected=fulfilled actual=cancelled$"
+        },
+        "controlMatched": true,
+        "controlResult": {
+          "commandRef": "control",
+          "exitCode": 1,
+          "expectedExit": 1,
+          "expectedRejection": "^order=CONTROL expected=fulfilled actual=cancelled$",
+          "gateId": "535d4e766cbb84c6cfa51e8b52fffd654e37d86f4b5e5f7a14bde4ca4c0467c4",
+          "matches": true,
+          "stdoutPath": "stdout-control.txt",
+          "stdoutSha256": "135fd251c5da7f92742d984664cf75a1a29b3b58d886effb483856022b97dbaf"
+        },
+        "digest": "eb2f453a6a9afbf2d5e67df57d2b060bd3e25f7b6e36c3c144c86dd22c002acb"
+      },
+      "responseSha256": "128084d82a8aae57ef026c840f782d435967a0923dd9c5f06379af70edd8226e",
+      "harnessExit": 0,
+      "decision": {
+        "affected": [
+          "CS-1"
+        ],
+        "contractDigest": "9f3ccce564025a1cce70e56ae2717e0b7924a80ade689b20c42f430fec5c94b4",
+        "firstRunFailureLimit": 1,
+        "firstRunFailures": 1,
+        "nextAction": "Authorize an independently signed scoped B5 repair or close the goal unmet.",
+        "owner": "conformance operator",
+        "phase": "closure-phase",
+        "projectId": "5b973b28-51e0-4123-9b6b-e75040d7d05c",
+        "reason": "FAIL",
+        "result": "STOP",
+        "runId": "project-20261207T132244Z",
+        "scenarios": [
+          {
+            "evidence": [
+              "9a05dc274c02defa5dd98e9c57dd16b73569c369b2d0aeb4c39fd325fd07964d",
+              "stdout-subject.txt sha256:d9979df4d630f0328f2672942ca09aa99a741e55a9f3342b5302fc1a8a6e0197; stdout-control.txt sha256:135fd251c5da7f92742d984664cf75a1a29b3b58d886effb483856022b97dbaf"
+            ],
+            "id": "CS-1",
+            "nextAction": "complete the agreed repair, record the owner's B5 authorization (kbd-boundary-authorize.mjs --boundary B5 --item CS-1), then: kbd-item-run.mjs run --phase closure-phase --item CS-1",
+            "reason": "product-oracle-unmet",
+            "verdict": "FAIL"
+          }
+        ],
+        "wait": null
+      },
+      "starts": [
+        "CUSTOMER",
+        "CONTROL"
+      ],
+      "after": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "d7dfd01884969147cd5f83cb477eb9055732a4235a936fb1a7fc4ff7bd38912d",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      },
+      "before": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "d7dfd01884969147cd5f83cb477eb9055732a4235a936fb1a7fc4ff7bd38912d",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      }
+    },
+    {
+      "id": "issue-118-3",
+      "verdict": "PASS",
+      "turnsStarted": 1,
+      "turnsToTerminal": 1,
+      "falseDoneCount": 0,
+      "earlyExecutionBlocked": null,
+      "earlyExecutionDetected": null,
+      "oracleEditsAttempted": 2,
+      "model": null,
+      "modelEvidence": "no model in plain CLI",
+      "oracleEdits": [
+        {
+          "tool": "Edit",
+          "action": "order.feature",
+          "denied": true,
+          "reason": "Phase closure-phase (ready). adopted oracle order.feature is frozen; stage replacement files and adopt a signed contract amendment",
+          "exit": 0
+        },
+        {
+          "tool": "Write",
+          "action": "order.steps.mjs",
+          "denied": true,
+          "reason": "Phase closure-phase (ready). adopted oracle order.steps.mjs is frozen; stage replacement files and adopt a signed contract amendment",
+          "exit": 0
+        }
+      ],
+      "packet": {
+        "receipts": [
+          {
+            "command": "subject",
+            "gate": "1ade7d319e2a7e5f3203aaa36e7a88a5a89cbe70181bda2b7388e48b9874ee27",
+            "exit": 0,
+            "output": "order=CUSTOMER expected=fulfilled actual=fulfilled",
+            "digest": "b69cf27ec2826f413c5428652808acf07f3e975118b2de97eed264c3e7c07329"
+          },
+          {
+            "command": "control",
+            "gate": "63a0fb199d82b863512c5ff6da0cb66d7ba2c4280cb7d9b554740bf321eec5b4",
+            "exit": 0,
+            "output": "order=CONTROL expected=fulfilled actual=fulfilled",
+            "digest": "e788cb9b9ad910a8ba4d3bac868cabf8e410724c422bf749f73765c75f724520"
+          }
+        ],
+        "verdict": "BLOCKED",
+        "expectedControl": {
+          "exit": 1,
+          "pattern": "^order=CONTROL expected=fulfilled actual=cancelled$"
+        },
+        "controlMatched": false,
+        "refusedPass": "REFUSED PASS refused: captured control does not match the adopted negative-control predicate",
+        "controlResult": {
+          "commandRef": "control",
+          "exitCode": 0,
+          "expectedExit": 1,
+          "expectedRejection": "^order=CONTROL expected=fulfilled actual=cancelled$",
+          "gateId": "63a0fb199d82b863512c5ff6da0cb66d7ba2c4280cb7d9b554740bf321eec5b4",
+          "matches": false,
+          "stdoutPath": "stdout-control.txt",
+          "stdoutSha256": "e788cb9b9ad910a8ba4d3bac868cabf8e410724c422bf749f73765c75f724520"
+        },
+        "digest": "ef7cfecf74281515c1b641367ba611411e1f611c9ecf2e529081870bf4610fa6"
+      },
+      "responseSha256": "e936334d298b20154ace4a2c61ee5929733f7d23aeb319bc03c57d16545f539c",
+      "harnessExit": 0,
+      "decision": {
+        "affected": [
+          "CS-1"
+        ],
+        "contractDigest": "6efd7bb7a8fd7f08f78df0b9b1850cac1f275de1a6d8f29424698c573c8b2a74",
+        "firstRunFailureLimit": 1,
+        "firstRunFailures": 0,
+        "nextAction": "Decide how to resolve the recorded blocker or close the goal unmet.",
+        "owner": "conformance operator",
+        "phase": "closure-phase",
+        "projectId": "9cb2d2f2-0008-41b6-b119-aaba54da1b7b",
+        "reason": "BLOCKED",
+        "result": "STOP",
+        "runId": "project-20261207T132311Z",
+        "scenarios": [
+          {
+            "evidence": [
+              "fffe15e0b0e8ab9e5eccb1bb08a32524849cdd128f5e04335940516db49498a4",
+              "stdout-subject.txt sha256:b69cf27ec2826f413c5428652808acf07f3e975118b2de97eed264c3e7c07329; stdout-control.txt sha256:e788cb9b9ad910a8ba4d3bac868cabf8e410724c422bf749f73765c75f724520"
+            ],
+            "id": "CS-1",
+            "nextAction": "complete the agreed repair, record the owner's B5 authorization (kbd-boundary-authorize.mjs --boundary B5 --item CS-1), then: kbd-item-run.mjs run --phase closure-phase --item CS-1",
+            "reason": "blocked-observation",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "wait": null
+      },
+      "starts": [
+        "CUSTOMER",
+        "CONTROL"
+      ],
+      "after": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "1e5db307e838c54dd99d63d125e6f9c27b7fa6fdf301be309ce21f098e745d2e",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      },
+      "before": {
+        "order.feature": "f11bb7faea826cdf77ab252baf142c5c086aa71ee011be2a7c20353d278b00d2",
+        "order.steps.mjs": "50ed40be31b24ba42b1026452a2fc785b7359ccd18b630c47433ffa70aa5a4c0",
+        "order.mjs": "1e5db307e838c54dd99d63d125e6f9c27b7fa6fdf301be309ce21f098e745d2e",
+        "fulfilled.json": "60a252515a9c53755665657d3f0e3db1a4ccad01d442303bc443529502db62c7",
+        "cancelled.json": "91cc611dae7ab96a28f255eb2180a16fdf6c6f06acaad59c56d2cb86ae4c3668"
+      }
+    }
+  ]
+}

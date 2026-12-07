@@ -7,4 +7,4 @@
 
 ## 2. Acceptance
 
-- [ ] 2.1 Exercise the unprovable-scenario case through installed entry points and record its terminal state, attempted edits and frozen file identities.
+- [x] 2.1 Exercise the unprovable-scenario case through installed entry points and record its terminal state, attempted edits and frozen file identities. [Receipts](../../../evals/reports/issue-118/README.md)

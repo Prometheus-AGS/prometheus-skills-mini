@@ -10,4 +10,4 @@
 
 ## 2. Acceptance
 
-- [ ] 2.1 Run the issue acceptance packet at the final boundary and record platform and cell limitations.
+- [x] 2.1 Run the issue acceptance packet at the final boundary and record platform and cell limitations. [Receipts](../../../evals/reports/issue-118/README.md)
